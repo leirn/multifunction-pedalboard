@@ -1,5 +1,9 @@
 # Matériel
 
+Schéma électrique complet : [PDF](schema-electrique.pdf) · [SVG](schema-electrique.svg)
+
+![Schéma électrique](schema-electrique.png)
+
 ## Nomenclature
 
 | Qté | Élément | Remarque |
