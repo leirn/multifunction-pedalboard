@@ -28,7 +28,7 @@ with schemdraw.Drawing(show=False) as d:
     ic = d.add(elm.Ic(pins=pins, w=7, pinspacing=1.0, edgepadH=0.8).at((4, -15)).right())
     lnets = {'p3v3': '+3V3', 'p5v': '+5V (VBUS)', 'gnd': 'GND', 'g4': 'SW1', 'g5': 'SW2', 'g6': 'SW3', 'g7': 'SW4', 'g8': 'SW5',
              'g15': 'SW6', 'g16': 'SW7', 'g17': 'SW8', 'g18': 'SW9', 'g9': 'SW10'}
-    rnets = {'g10': 'OLED_CS', 'g11': 'OLED_SDA (MOSI)', 'g12': 'OLED_SCL (SCK)', 'g13': 'OLED_DC', 'g14': 'OLED_RES',
+    rnets = {'g10': 'libre', 'g11': 'OLED_SDA (MOSI)', 'g12': 'OLED_SCL (SCK)', 'g13': 'OLED_DC', 'g14': 'OLED_RES',
              'g40': 'LED_DATA', 'g1': 'EXP1', 'g2': 'EXP2', 'g41': 'KAT_A', 'g42': 'KAT_B', 'usb': 'embase USB-C panneau'}
     for a, n in lnets.items():
         net(d, getattr(ic, a), 'left', 1.2, n)
@@ -56,10 +56,10 @@ with schemdraw.Drawing(show=False) as d:
                       w=4.5, pinspacing=1.0, edgepadH=0.6).at((x0 + 9, y0 - 9)).right())
     d.add(elm.Label().at((ol.cs[0] + 1.6, ol.cs[1] - 1.8)).label('OLED 128×64', fontsize=10, halign='left'))
     onets = {'gnd': 'GND', 'vcc': '+3V3', 'scl': 'OLED_SCL (GPIO12)', 'sda': 'OLED_SDA (GPIO11)',
-             'res': 'OLED_RES (GPIO14)', 'dc': 'OLED_DC (GPIO13)', 'cs': 'OLED_CS (GPIO10)'}
+             'res': 'OLED_RES (GPIO14)', 'dc': 'OLED_DC (GPIO13)', 'cs': 'GND (pont sur le module)'}
     for a, n in onets.items():
         net(d, getattr(ol, a), 'left', 1.2, n)
-    d.add(elm.Label().at((x0, y0 - 11)).label("Module en SPI d'usine (R4 en place).", fontsize=9, halign='left', valign='top'))
+    d.add(elm.Label().at((x0, y0 - 11)).label("Module en SPI d'usine (R4 en place).\nCS relié à GND : nappe 6 fils suffisante.", fontsize=9, halign='left', valign='top'))
 
     # ===================== D. LEDs WS2812 =====================
     x0, y0 = 0, -18
@@ -155,7 +155,7 @@ with schemdraw.Drawing(show=False) as d:
         "• +5V (VBUS) → 1N5817 → LEDs (≈ 4,6 V, signal 3,3 V reconnu).\n"
         "• Consommation : ≈ 150 mA typique, < 450 mA LEDs à fond.\n"
         "• Toutes les masses (GND) sont communes, sauf côté Katana\n   (isolé par les optocoupleurs).\n"
-        "• Libres : GPIO 21, 39, 47.",
+        "• Libres : GPIO 10, 21, 39, 47.\n• Liaisons carte ↔ façade : 5 nappes 6 fils IDC 2×3.",
         fontsize=9, halign='left', valign='top'))
 
     d.save('./schema-electrique.svg')

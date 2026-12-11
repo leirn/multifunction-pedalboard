@@ -12,7 +12,7 @@ Schéma électrique complet : [PDF](schema-electrique.pdf) · [SVG](schema-elect
 | 10 | Footswitch SPST momentané 2 broches « soft touch » | perçage 12 mm (à vérifier) |
 | 1 | OLED 2,42" 128×64 SSD1309 (DIYmore) | SPI (configuration d'usine, R4) ; fixation par 4 trous à 67 × 38,5 mm |
 | 10 | LED WS2812D-F5 (5 mm, traversante) | + 10 clips de montage 5 mm |
-| 10 | Condensateur 100 nF | découplage, un par LED |
+| 10 | Condensateur 100 nF | découplage, un par LED (assortiment en stock) |
 | 1 | Condensateur 470–1000 µF / 10 V | entrée alimentation LEDs |
 | 1 | Diode Schottky 1N5817 | abaisse l'alim LEDs à ~4,6 V |
 | 1 | Résistance 330 Ω | ligne de données LEDs |
@@ -23,7 +23,7 @@ Schéma électrique complet : [PDF](schema-electrique.pdf) · [SVG](schema-elect
 | 2 | Optocoupleur PC817 | sortie Katana FOOT CONTROL |
 | 2 | Résistance 1 kΩ | LED des optocoupleurs |
 | 1 | Rallonge USB-C à embase panneau | vers le port « USB » de la carte |
-| – | Connecteurs JST-XH : 2 × 6 broches (switches, une rangée chacun : 5 + GND), 1 × 3 broches (LEDs), 1 × 7 ou 8 broches (OLED), 3 × 3 broches (EXP1, EXP2, KATANA) | façade démontable |
+| 5 | Nappes 6 fils avec connecteur IDC 2 × 3 (2,54 mm) + 5 embases mâles 2 × 3 sur la plaque | façade démontable, voir « Nappes » ci-dessous (en stock) |
 
 ## Brochage
 
@@ -31,7 +31,7 @@ Schéma électrique complet : [PDF](schema-electrique.pdf) · [SVG](schema-elect
 |---|---|---|
 | SW1 … SW5 | 4, 5, 6, 7, 8 | rangée avant, de gauche à droite |
 | SW6 … SW10 | 15, 16, 17, 18, 9 | rangée arrière ; SW10 = touche de fonction |
-| Écran CS | 10 | |
+| Écran CS | — | relié à GND sur le module (GPIO 10 libre) |
 | Écran SDA (MOSI) | 11 | |
 | Écran SCL (CLK) | 12 | |
 | Écran DC | 13 | |
@@ -41,7 +41,7 @@ Schéma électrique complet : [PDF](schema-electrique.pdf) · [SVG](schema-elect
 | Expression 2 | 2 | ADC1 |
 | Katana contact A (Tip) | 41 | via optocoupleur |
 | Katana contact B (Ring) | 42 | via optocoupleur |
-| Libres | 21, 39, 47 | |
+| Libres | 10, 21, 39, 47 | |
 
 À ne pas utiliser sur la N16R8 : GPIO 26–37 (flash et PSRAM octale), 19–20 (USB natif), 0/3/45/46 (configuration au démarrage). La LED RGB de la carte est sur 38 ou 48 selon la révision.
 
@@ -64,7 +64,7 @@ OLED 2,42" en SPI (résistance R4 en place, R3/R5 absentes : configuration d'usi
 | SDA | GPIO 11 (données SPI) |
 | RES | GPIO 14 |
 | DC | GPIO 13 |
-| CS | GPIO 10 |
+| CS | GND (pont sur le module) |
 
 Malgré les noms SCL/SDA sérigraphiés, le module est bien en SPI.
 Si l'image est décalée de quelques pixels, remplacer `NONAME0` par `NONAME2` dans `display.cpp` ; si elle est à l'envers, passer `OLED_FLIP` à `true` dans `config.h`.
@@ -112,6 +112,22 @@ GPIO 42 ── 1 kΩ ── PC817 #2 (anode)   cathode ── GND
 
 Les optocoupleurs isolent l'ampli du pédalier (pas de masse commune, pas de ronflette).
 Sur le Katana, utiliser un câble jack stéréo (TRS) vers la prise FOOT CONTROL.
+
+### Nappes 6 fils (IDC 2 × 3)
+
+Une extrémité reste enfichée sur une embase mâle 2 × 3 de la plaque, l'autre est coupée et soudée côté façade ou panneau. Fil 1 = liseré rouge.
+
+| Nappe | Fil 1 | Fil 2 | Fil 3 | Fil 4 | Fil 5 | Fil 6 |
+|---|---|---|---|---|---|---|
+| 1 — switches avant | SW1 | SW2 | SW3 | SW4 | SW5 | GND |
+| 2 — switches arrière | SW6 | SW7 | SW8 | SW9 | SW10 | GND |
+| 3 — LEDs | +VLED | +VLED | DATA | GND | GND | — |
+| 4 — OLED | GND | VCC (3V3) | SCL | SDA | RES | DC |
+| 5 — expression | EXP1 (Tip) | EXP2 (Tip) | +3V3 (Ring) | GND (Sleeve) | — | — |
+
+- LEDs : alimentation et masse doublées (fils de nappe fins, jusqu'à ~400 mA).
+- OLED : 7 signaux pour 6 fils, donc **CS relié à GND directement sur le module** (seul périphérique SPI, `PIN_OLED_CS = -1` dans `config.h`).
+- Katana : 3 fils séparés soudés (Tip, Ring, Sleeve), isolés du reste par les optocoupleurs ; ne pas les faire passer dans une nappe partagée avec GND.
 
 ### USB
 

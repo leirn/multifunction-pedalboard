@@ -2,7 +2,7 @@
 #pragma once
 #include <Arduino.h>
 
-#define FW_VERSION "0.5.0"
+#define FW_VERSION "0.5.1"
 
 constexpr const char* DEVICE_NAME = "Pedalier S3";   // nom USB et Bluetooth
 
@@ -19,7 +19,7 @@ constexpr uint16_t MENU_HOLD_MS  = 3000;   // SW10 maintenu : retour au menu (re
 // ---------- Écran OLED 2,42" SSD1309 128x64 (SPI) ----------
 constexpr int8_t  PIN_OLED_MOSI = 11;      // SDA sur le module
 constexpr int8_t  PIN_OLED_SCLK = 12;      // SCL sur le module
-constexpr int8_t  PIN_OLED_CS   = 10;
+constexpr int8_t  PIN_OLED_CS   = -1;      // CS relié à GND sur le module (nappe 6 fils) ; 10 si câblé
 constexpr int8_t  PIN_OLED_DC   = 13;
 constexpr int8_t  PIN_OLED_RST  = 14;
 constexpr bool    OLED_FLIP     = false;   // true = image retournée de 180°

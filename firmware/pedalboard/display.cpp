@@ -6,7 +6,8 @@
 namespace {
   // Si l'image est décalée de quelques pixels, essayer la variante NONAME2.
   U8G2_SSD1309_128X64_NONAME0_F_4W_HW_SPI oled(OLED_FLIP ? U8G2_R2 : U8G2_R0,
-                                               PIN_OLED_CS, PIN_OLED_DC, PIN_OLED_RST);
+                                               PIN_OLED_CS < 0 ? U8X8_PIN_NONE : PIN_OLED_CS,
+                                               PIN_OLED_DC, PIN_OLED_RST);
 
   void centered(const char* s, int y) {
     oled.drawStr((128 - oled.getStrWidth(s)) / 2, y, s);
