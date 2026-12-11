@@ -20,7 +20,8 @@ WIN_W, WIN_H = 58, 30
 
 FACADE_SCREWS = [(8, 8), (W - 8, 8), (8, D - 8), (W - 8, D - 8), (8, D / 2), (W - 8, D / 2), (150, 8), (270, 8), (150, D - 8), (270, D - 8)]
 TRAVERSE_Y = (ROW_BACK + ROW_FRONT - LED_OFF) / 2
-TRAVERSE_SCREWS = [(72.5, TRAVERSE_Y), (150, TRAVERSE_Y), (207.5, TRAVERSE_Y), (272.5, TRAVERSE_Y), (337.5, TRAVERSE_Y)]
+TRAVERSE_SCREWS = [(207.5, TRAVERSE_Y), (272.5, TRAVERSE_Y), (337.5, TRAVERSE_Y)]
+BOARD = (20, 66, 132, 66)               # plaque électronique sous la façade (x, y, l, p)
 
 def cross(ax, x, y, d, label=None, lw=0.4, c="black", lab_dy=None, size=6):
     r = d / 2
@@ -66,7 +67,10 @@ def draw(ax):
     for (x, y) in FACADE_SCREWS:
         cross(ax, x, y, SCREW_D, c="0.3")
     ax.text(8 + 3, 8 + 4.5, f"vis de façade Ø{SCREW_D} fraisées", fontsize=5, color="0.3")
-    ax.plot([0, W], [TRAVERSE_Y, TRAVERSE_Y], lw=0.3, ls=(0, (6, 3)), color="0.5")
+    ax.plot([150, W], [TRAVERSE_Y, TRAVERSE_Y], lw=0.3, ls=(0, (6, 3)), color="0.5")
+    bx, by, bw, bh = BOARD
+    ax.add_patch(Rectangle((bx, by), bw, bh, fill=False, lw=0.4, ls=(0, (1, 2)), color="0.45"))
+    ax.text(bx + 2, by + 5, "emplacement de la plaque électronique (sous la façade, 132 × 66)", fontsize=4.8, color="0.45")
     ax.text(W - 3, TRAVERSE_Y - 1.5, "axe de la traverse bois", fontsize=5, color="0.5", ha="right")
     for (x, y) in TRAVERSE_SCREWS:
         cross(ax, x, y, SCREW_D, c="0.3")

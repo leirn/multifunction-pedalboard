@@ -7,8 +7,8 @@ from matplotlib.patches import Rectangle, Circle, FancyBboxPatch
 W, H = 400, 55          # paroi arrière, hors patins
 YC = 25                 # axe des prises depuis le bas
 JACK_D = 9.5
-JACKS = [(35, "EXP 1", "pédale d'expression"), (65, "EXP 2", "pédale d'expression"), (100, "KATANA", "FOOT CONTROL")]
-USBS = [(320, "USB", "PC / Katana USB"), (360, "COM", "alimentation\nmise à jour")]
+JACKS = [(210, "EXP 1", "pédale d'expression"), (240, "EXP 2", "pédale d'expression"), (270, "KATANA", "FOOT CONTROL")]
+USBS = [(330, "USB", "PC / Katana USB"), (370, "COM", "alimentation\nmise à jour")]
 
 def draw(ax):
     ax.add_patch(Rectangle((0, 0), W, H, fill=True, fc="#f3ead9", ec="black", lw=0.9))

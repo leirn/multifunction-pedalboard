@@ -2,6 +2,10 @@
 
 Schéma électrique complet : [PDF](schema-electrique.pdf) · [SVG](schema-electrique.svg)
 
+Implantation sur plaque à pastilles 2,54 mm (132 × 66 mm, découpée dans une plaque 15 × 20 cm) : [PDF](fabrication/implantation-plaque.pdf)
+
+![Implantation](fabrication/implantation-plaque.png)
+
 ![Schéma électrique](schema-electrique.png)
 
 ## Nomenclature

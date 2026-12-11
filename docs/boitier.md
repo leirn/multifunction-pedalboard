@@ -11,7 +11,7 @@ Gabarit de perçage à l'échelle 1:1 : [A3](fabrication/gabarit-facade-A3.pdf) 
  │  ┌───────────┐                                        │
  │  │ OLED 2,42"│       ○        ○        ○        ○      │  LEDs SW5–8  y = 42
  │  └───────────┘       ●        ●        ●        ●      │  SW5–SW8     y = 60
- │ - - - - - - - - - - - traverse bois - - - - - - - - - -│              y ≈ 98
+ │  [plaque électronique]  - - - - traverse bois - - - - - -│              y ≈ 98
  │    ○       ○         ○        ○        ○        ○      │  LEDs        y = 137
  │    ●       ●         ●        ●        ●        ●      │  FN1 FN2 | SW1–SW4  y = 155
  └──────────────────────────────────────────────────────┘  ← avant (y = 200)
@@ -23,6 +23,8 @@ Gabarit de perçage à l'échelle 1:1 : [A3](fabrication/gabarit-facade-A3.pdf) 
 - 70 mm entre FN2 et SW1 pour séparer visuellement les deux groupes.
 - LEDs **18 mm** derrière chaque switch.
 - Fenêtre d'écran **58 × 30 mm**, centrée 2 mm vers l'avant par rapport aux trous de fixation (estimé d'après photo : connecteur à droite, bande noire large vers l'arrière). **Vérifier avant découpe** : découper la fenêtre dans le papier, présenter le module derrière avec ses vis, contrôler que l'affichage est centré.
+- **Plaque électronique** (132 × 66 mm) sous la zone gauche : x = 20…152, y = 66…132, entre l'OLED et les LEDs de FN1/FN2. Rien n'y dépasse sous la façade, contrairement au bloc d'action où les corps des switches descendent de 30–35 mm.
+- **Traverse bois** seulement sous le bloc d'action (x ≥ 150) : à gauche, la façade est tenue par le cadre et la plaque reste libre.
 - SW8 est à 30 mm du bord droit : avec un cadre de 18 mm, il reste ~2 mm autour du corps du switch.
 - **Contrainte : hauteur totale ≤ 80 mm** (rangement sous un meuble), patins et dessus des switches compris.
 - Façade à peine inclinée : ~45 mm à l'avant, ~55 mm à l'arrière (hors patins de 4 mm).
@@ -40,6 +42,8 @@ Vu de l'arrière, de gauche à droite :
 
 | Prise | Rôle |
 |---|---|
+Toutes les prises sont regroupées côté plaque électronique (à gauche vu de face, à droite vu de l'arrière) pour des câbles courts.
+
 | EXP 1, EXP 2 | jacks 6,35 stéréo, pédales d'expression |
 | KATANA | jack 6,35 stéréo vers la prise FOOT CONTROL de l'ampli |
 | USB | USB-C → port « USB » de la carte : USB MIDI vers le PC (plus tard : hôte vers le Katana) |
