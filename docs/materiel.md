@@ -118,6 +118,12 @@ GPIO 42 ── 1 kΩ ── PC817 #2 (anode)   cathode ── GND
 Les optocoupleurs isolent l'ampli du pédalier (pas de masse commune, pas de ronflette).
 Sur le Katana, utiliser un câble jack stéréo (TRS) vers la prise FOOT CONTROL.
 
+### Plaque à pastilles
+
+Implantation : [PDF](fabrication/implantation-plaque.pdf) · câblage fil à fil : [PDF](fabrication/implantation-cablage.pdf)
+
+![Câblage de la plaque](fabrication/implantation-cablage.png)
+
 ### Liaisons : 3 nappes 6 fils
 
 La chaîne de LEDs est câblée **sur la façade**, LED à LED, et une seule nappe la relie à la plaque. Les switches partagent un **fil de masse commun** sur la façade et arrivent par 2 nappes de 5 signals + GND. Côté plaque, les nappes s'enfichent sur des embases 2 × 3 ; côté façade, elles sont coupées et les fils soudés.
