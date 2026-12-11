@@ -1,0 +1,112 @@
+# Matériel
+
+## Nomenclature
+
+| Qté | Élément | Remarque |
+|---|---|---|
+| 1 | ESP32-S3-DevKitC-1 N16R8 | 16 Mo flash, 8 Mo PSRAM octale |
+| 8 | Footswitch SPST momentané 2 broches « soft touch » | perçage 12 mm (à vérifier) |
+| 1 | Waveshare 1,9" LCD Module 170×320 ST7789 | SPI, livré avec câble 8 fils |
+| 8 | LED WS2812D-F5 (5 mm, traversante) | + 8 clips de montage 5 mm |
+| 8 | Condensateur 100 nF | découplage, un par LED |
+| 1 | Condensateur 470–1000 µF / 10 V | entrée alimentation LEDs |
+| 1 | Diode Schottky 1N5817 | abaisse l'alim LEDs à ~4,6 V |
+| 1 | Résistance 330 Ω | ligne de données LEDs |
+| 3 | Embase jack 6,35 mm stéréo (TRS) | 2 expression + 1 Katana |
+| 2 | Résistance 1 kΩ | série entrées expression |
+| 2 | Résistance 100 kΩ | rappel à la masse, entrées expression |
+| 2 | Condensateur 100 nF | filtrage entrées expression |
+| 2 | Optocoupleur PC817 | sortie Katana FOOT CONTROL |
+| 2 | Résistance 1 kΩ | LED des optocoupleurs |
+| 1 | Rallonge USB-C à embase panneau | vers le port « USB » de la carte |
+| – | Connecteurs JST-XH ou Dupont, fil souple | façade démontable |
+
+## Brochage
+
+| Fonction | GPIO | Remarque |
+|---|---|---|
+| SW1 … SW4 | 4, 5, 6, 7 | rangée avant |
+| SW5 … SW8 | 15, 16, 17, 18 | rangée arrière |
+| Écran CS | 10 | |
+| Écran DIN (MOSI) | 11 | |
+| Écran CLK | 12 | |
+| Écran DC | 13 | |
+| Écran RST | 14 | |
+| Écran BL | 21 | PWM, luminosité |
+| LEDs WS2812 (DIN) | 40 | via 330 Ω |
+| Expression 1 | 1 | ADC1 |
+| Expression 2 | 2 | ADC1 |
+| Katana contact A (Tip) | 41 | via optocoupleur |
+| Katana contact B (Ring) | 42 | via optocoupleur |
+| Libres | 8, 9, 39, 47 | |
+
+À ne pas utiliser sur la N16R8 : GPIO 26–37 (flash et PSRAM octale), 19–20 (USB natif), 0/3/45/46 (configuration au démarrage). La LED RGB de la carte est sur 38 ou 48 selon la révision.
+
+## Câblage
+
+### Footswitches
+
+Une cosse sur le GPIO, l'autre sur GND. Pull-up interne, pas de résistance.
+Au-delà de 30–40 cm de fil, ajouter 100 nF entre le GPIO et GND en cas de déclenchements parasites.
+
+### Écran
+
+| Écran | ESP32-S3 |
+|---|---|
+| VCC | 3V3 |
+| GND | GND |
+| DIN | GPIO 11 |
+| CLK | GPIO 12 |
+| CS | GPIO 10 |
+| DC | GPIO 13 |
+| RST | GPIO 14 |
+| BL | GPIO 21 |
+
+### LEDs WS2812
+
+```
+5V (VBUS) ──►|── +LEDs (≈4,6 V)          1N5817 : anode côté 5V
+                │
+              470–1000 µF
+                │
+GND ────────────┴── GND LEDs
+
+GPIO 40 ── 330 Ω ── DIN LED1 → DOUT LED1 ── DIN LED2 → … → LED8
+```
+
+- Chaîne dans l'ordre SW1 → SW8.
+- Un 100 nF au plus près de chaque LED, entre + et GND.
+- Abaisser l'alimentation à ~4,6 V permet au signal 3,3 V de l'ESP32 d'être reconnu de façon fiable.
+- Si rouge et vert sont inversés, passer `LED_TYPE` à `NEO_RGB` dans `config.h`.
+
+### Pédales d'expression
+
+```
+Jack TRS                     ESP32-S3
+Ring   ── 3V3
+Tip    ── 1 kΩ ──┬── GPIO 1 (ou 2)
+                 ├── 100 nF ── GND
+                 └── 100 kΩ ── GND
+Sleeve ── GND
+```
+
+- Convention Boss/Roland (Tip = curseur). Sur une M-Audio EX-P, régler le sélecteur en conséquence.
+- **Jamais de 5 V** sur ces prises.
+- Le 100 kΩ maintient l'entrée à 0 quand aucune pédale n'est branchée.
+
+### Katana FOOT CONTROL
+
+```
+GPIO 41 ── 1 kΩ ── PC817 #1 (anode)   cathode ── GND
+                   PC817 #1 collecteur ── Tip    émetteur ── Sleeve
+GPIO 42 ── 1 kΩ ── PC817 #2 (anode)   cathode ── GND
+                   PC817 #2 collecteur ── Ring   émetteur ── Sleeve
+```
+
+Les optocoupleurs isolent l'ampli du pédalier (pas de masse commune, pas de ronflette).
+Sur le Katana, utiliser un câble jack stéréo (TRS) vers la prise FOOT CONTROL.
+
+### USB
+
+- Port **« USB »** (natif, GPIO 19/20) : USB MIDI vers l'ordinateur. Le relier à l'embase USB-C du panneau arrière.
+- Port **« COM »** : téléversement et alimentation de secours. Prévoir un accès pour reflasher sans ouvrir.
