@@ -30,10 +30,22 @@ Gabarit de perçage à l'échelle 1:1 : [A3](fabrication/gabarit-facade-A3.pdf) 
 
 ## Panneau arrière
 
-- 2 × jack 6,35 mm stéréo : EXP 1, EXP 2
-- 1 × jack 6,35 mm stéréo : KATANA
-- 1 × embase USB-C (port « USB » de la carte)
-- accès au port « COM » pour la mise à jour du firmware
+Plan coté : [PDF A3 1:1](fabrication/panneau-arriere-A3.pdf)
+
+![Panneau arrière](fabrication/panneau-arriere.png)
+
+Vu de l'arrière, de gauche à droite :
+
+| Prise | Rôle |
+|---|---|
+| EXP 1, EXP 2 | jacks 6,35 stéréo, pédales d'expression |
+| KATANA | jack 6,35 stéréo vers la prise FOOT CONTROL de l'ampli |
+| USB | USB-C → port « USB » de la carte : USB MIDI vers le PC (plus tard : hôte vers le Katana) |
+| COM | USB-C → port « COM » de la carte : alimentation par chargeur, mise à jour du firmware |
+
+- Axe des prises à 25 mm du bas, paroi de 55 mm.
+- Bois de 15–18 mm trop épais pour les écrous : lamer Ø 25 côté intérieur en laissant 3 mm, ou insérer une plaque alu de 3 mm.
+- Rallonges USB-C **complètes (24 broches)**, sinon certains chargeurs USB-C n'alimentent pas.
 
 ## Fabrication
 
