@@ -1,0 +1,223 @@
+/*
+  Pédalier multifonction — ESP32-S3-DevKitC-1 N16R8
+  https://github.com/leirn/multifunction-pedalboard
+
+  Au démarrage, l'écran demande le mode :
+    SW1 = USB MIDI + Bluetooth (Gig Performer, DAW…)
+    SW2 = Katana (prise FOOT CONTROL)
+    SW3 = Calibration des pédales d'expression
+  Dans tous les modes, SW8 maintenu 3 s ramène au menu.
+
+  Réglages Arduino IDE et câblage : voir README.md et docs/.
+*/
+
+#include "config.h"
+#include "banks.h"
+#include "buttons.h"
+#include "display.h"
+#include "leds.h"
+#include "midi_out.h"
+#include "expression.h"
+#include "katana_fc.h"
+
+enum class Mode : uint8_t { Menu, Pc, Katana, Calibration };
+
+Mode mode = Mode::Menu;
+bool dirty = true;
+uint32_t lastCalDraw = 0;
+Buttons buttons;
+BtnEvent events[NUM_SWITCHES];
+
+const Display::MenuItem MENU[] = {
+  {"SW1", "USB MIDI + BT", COL_BLUE},
+  {"SW2", "KATANA", COL_ORANGE},
+  {"SW3", "CALIBRATION", COL_VIOLET},
+};
+constexpr uint8_t MENU_SIZE = sizeof(MENU) / sizeof(MENU[0]);
+
+// SW8 agit au relâchement (appui court), car son appui long a d'autres usages.
+constexpr uint8_t SW8 = NUM_SWITCHES - 1;
+bool shortPress(uint8_t i) {
+  if (i == SW8) return events[i] == BtnEvent::Release && !buttons.wasLong(i);
+  return events[i] == BtnEvent::Press;
+}
+
+// ======================= Mode USB MIDI + Bluetooth =======================
+uint8_t bankIdx = 0;
+bool active[NB_BANKS][NUM_SWITCHES] = {};
+
+void pcPress(uint8_t i) {
+  const Bank& b = BANKS[bankIdx];
+  const Pad& p = b.pads[i];
+  bool* st = active[bankIdx];
+  switch (p.kind) {
+    case PC:
+      for (uint8_t j = 0; j < NUM_SWITCHES; j++) if (b.pads[j].kind == PC) st[j] = false;
+      st[i] = true;
+      MidiOut::pc(b.channel, p.num);
+      break;
+    case CC_TOGGLE:
+      st[i] = !st[i];
+      MidiOut::cc(b.channel, p.num, st[i] ? 127 : 0);
+      break;
+    case CC_MOMENT:
+      st[i] = true;
+      MidiOut::cc(b.channel, p.num, 127);
+      break;
+    case CC_RADIO:
+      for (uint8_t j = 0; j < NUM_SWITCHES; j++)
+        if (j != i && st[j] && b.pads[j].kind == CC_RADIO && b.pads[j].group == p.group) {
+          st[j] = false;
+          MidiOut::cc(b.channel, b.pads[j].num, 0);
+        }
+      st[i] = true;
+      MidiOut::cc(b.channel, p.num, 127);
+      break;
+  }
+}
+
+void pcRelease(uint8_t i) {
+  const Bank& b = BANKS[bankIdx];
+  if (b.pads[i].kind == CC_MOMENT && active[bankIdx][i]) {
+    active[bankIdx][i] = false;
+    MidiOut::cc(b.channel, b.pads[i].num, 0);
+  }
+}
+
+void handlePc() {
+  for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
+    if (i == SW8) {
+      if (events[i] == BtnEvent::LongPress) { bankIdx = (bankIdx + 1) % NB_BANKS; dirty = true; }
+      if (shortPress(i)) { pcPress(i); pcRelease(i); }
+    } else {
+      if (events[i] == BtnEvent::Press) pcPress(i);
+      if (events[i] == BtnEvent::Release) pcRelease(i);
+    }
+  }
+  for (uint8_t e = 0; e < NUM_EXP; e++) {
+    uint8_t v;
+    if (Expression::consume(e, v)) MidiOut::cc(EXP_CHANNEL, EXP_CC[e], v);
+  }
+  if (MidiOut::consumeChanged()) dirty = true;
+}
+
+void renderPc() {
+  const Bank& b = BANKS[bankIdx];
+  Display::Cell cells[NUM_SWITCHES];
+  for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
+    const Pad& p = b.pads[i];
+    cells[i].label = p.label;
+    snprintf(cells[i].info, sizeof(cells[i].info), "%s%u", p.kind == PC ? "PC" : "CC", p.num);
+    cells[i].color = kindColor(p.kind);
+    cells[i].active = active[bankIdx][i];
+    Leds::set(i, cells[i].color, cells[i].active);
+  }
+  char title[24];
+  snprintf(title, sizeof(title), "%s %u/%u", b.name, bankIdx + 1, NB_BANKS);
+  Display::drawGrid(title, MidiOut::usbConnected(), MidiOut::bleConnected(), cells, MidiOut::lastMessage());
+}
+
+// ======================= Mode Katana (prise FOOT CONTROL) =======================
+// SW1 = bascule BANK A/B, SW2 = bascule CH1/CH2 (servent aussi à se resynchroniser)
+// SW5..SW8 = sélection directe A1, A2, B1, B2
+void handleKatana() {
+  const uint8_t direct[4][2] = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
+  for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
+    if (!shortPress(i)) continue;
+    if (i == 0) KatanaFC::toggleBank();
+    else if (i == 1) KatanaFC::toggleChannel();
+    else if (i >= 4) KatanaFC::select(direct[i - 4][0], direct[i - 4][1]);
+    else continue;
+    dirty = true;
+  }
+}
+
+void renderKatana() {
+  static const char* labels[NUM_SWITCHES] = {"BANK", "CH", "-", "-", "A1", "A2", "B1", "B2"};
+  uint8_t sel = KatanaFC::bank() * 2 + KatanaFC::channel();
+  Display::Cell cells[NUM_SWITCHES];
+  for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
+    cells[i].label = labels[i];
+    cells[i].info[0] = 0;
+    cells[i].color = i >= 4 ? COL_ORANGE : (i < 2 ? COL_BLUE : COL_GREY);
+    cells[i].active = (i >= 4 && i - 4 == sel);
+    Leds::set(i, cells[i].color, cells[i].active);
+  }
+  strcpy(cells[0].info, KatanaFC::bank() ? "B" : "A");
+  strcpy(cells[1].info, KatanaFC::channel() ? "CH2" : "CH1");
+  Leds::setLevel(2, 0, 0);   // SW3 et SW4 inutilisés dans ce mode
+  Leds::setLevel(3, 0, 0);
+  Display::drawGrid("KATANA", false, false, cells, "Foot Control | Ampli suppose en A/CH1 au demarrage");
+}
+
+// ======================= Mode calibration =======================
+void handleCalibration() {
+  if (events[0] == BtnEvent::Press) { Expression::calSave(); mode = Mode::Menu; dirty = true; }
+  else if (shortPress(SW8))         { Expression::calCancel(); mode = Mode::Menu; dirty = true; }
+  else if (millis() - lastCalDraw > 66) dirty = true;   // ~15 images/s
+}
+
+void renderCalibration() {
+  lastCalDraw = millis();
+  Leds::clear();
+  Leds::set(0, COL_GREEN, true);
+  Leds::set(SW8, COL_RED, true);
+  Display::drawCalibration();
+}
+
+// ======================= Menu =======================
+void enterMode(Mode m) {
+  mode = m;
+  dirty = true;
+  if (m == Mode::Pc) MidiOut::begin();
+  if (m == Mode::Calibration) Expression::calStart();
+}
+
+void handleMenu() {
+  if (events[0] == BtnEvent::Press) enterMode(Mode::Pc);
+  else if (events[1] == BtnEvent::Press) enterMode(Mode::Katana);
+  else if (events[2] == BtnEvent::Press) enterMode(Mode::Calibration);
+}
+
+void renderMenu() {
+  Leds::clear();
+  for (uint8_t i = 0; i < MENU_SIZE; i++) Leds::set(i, MENU[i].color, true);
+  Display::drawMenu(MENU, MENU_SIZE);
+}
+
+// ======================= Setup / loop =======================
+void setup() {
+  buttons.begin();
+  Leds::begin();
+  Display::begin();
+  Expression::begin();
+  KatanaFC::begin();
+}
+
+void loop() {
+  buttons.update(events);
+  Expression::update();
+  KatanaFC::update();
+
+  // SW8 maintenu 3 s : retour au menu. Redémarrage complet, l'USB ne pouvant pas changer de rôle à chaud.
+  if (mode != Mode::Menu && buttons.heldMs(SW8) >= MENU_HOLD_MS) ESP.restart();
+
+  switch (mode) {
+    case Mode::Menu:        handleMenu(); break;
+    case Mode::Pc:          handlePc(); break;
+    case Mode::Katana:      handleKatana(); break;
+    case Mode::Calibration: handleCalibration(); break;
+  }
+
+  if (dirty) {
+    dirty = false;
+    switch (mode) {
+      case Mode::Menu:        renderMenu(); break;
+      case Mode::Pc:          renderPc(); break;
+      case Mode::Katana:      renderKatana(); break;
+      case Mode::Calibration: renderCalibration(); break;
+    }
+    Leds::show();
+  }
+  delay(1);
+}
