@@ -20,8 +20,11 @@ Structure bois, façade en aluminium composite (type Dibond) 3 mm.
 
 - **70 mm** entre centres de switches sur une rangée (largeur d'une chaussure).
 - **90–100 mm** entre rangées.
-- Hauteur : ~40 mm à l'avant, 65–70 mm à l'arrière (façade inclinée).
+- **Contrainte : hauteur totale ≤ 80 mm** (rangement sous un meuble), patins et dessus des switches compris.
+- Façade à peine inclinée : ~45 mm à l'avant, ~55 mm à l'arrière (hors patins de 4 mm).
+- Budget en hauteur à la rangée arrière : patins 4 + caisse ~52 + switch au-dessus de la façade ~22 ≈ 78 mm. **À revérifier avec la hauteur réelle des switches** au-dessus de l'écrou.
 - Hauteur intérieure ≥ 40 mm sous la façade (corps + cosses des switches ≈ 30–35 mm, à vérifier).
+- Écran : module de **50 × 27 mm** (circuit) ; entraxe des trous et position de la zone active à relever.
 
 ## Panneau arrière
 
