@@ -4,11 +4,11 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, FancyBboxPatch
 
-W, H = 290, 55          # paroi arrière, hors patins
+W, H = 400, 55          # paroi arrière, hors patins
 YC = 25                 # axe des prises depuis le bas
 JACK_D = 9.5
 JACKS = [(35, "EXP 1", "pédale d'expression"), (65, "EXP 2", "pédale d'expression"), (100, "KATANA", "FOOT CONTROL")]
-USBS = [(215, "USB", "PC / Katana USB"), (255, "COM", "alimentation\nmise à jour")]
+USBS = [(320, "USB", "PC / Katana USB"), (360, "COM", "alimentation\nmise à jour")]
 
 def draw(ax):
     ax.add_patch(Rectangle((0, 0), W, H, fill=True, fc="#f3ead9", ec="black", lw=0.9))
@@ -34,10 +34,10 @@ def draw(ax):
     xs = [0] + [j[0] for j in JACKS] + [u[0] for u in USBS] + [W]
     for a, b in zip(xs, xs[1:]):
         dh(a, b, -6, f"{b - a:g}")
-    ax.annotate("", (W + 6, 0), (W + 6, YC), arrowprops=dict(arrowstyle="<->", lw=0.35, shrinkA=0, shrinkB=0))
-    ax.text(W + 7, YC / 2, f"{YC}", fontsize=5.5, va="center")
-    ax.annotate("", (W + 12, 0), (W + 12, H), arrowprops=dict(arrowstyle="<->", lw=0.35, shrinkA=0, shrinkB=0))
-    ax.text(W + 13, H / 2, f"{H}", fontsize=5.5, va="center")
+    ax.annotate("", (W - 14, 0), (W - 14, YC), arrowprops=dict(arrowstyle="<->", lw=0.35, shrinkA=0, shrinkB=0))
+    ax.text(W - 13, YC / 2, f"{YC}", fontsize=5.5, va="center")
+    ax.annotate("", (W - 6, 0), (W - 6, H), arrowprops=dict(arrowstyle="<->", lw=0.35, shrinkA=0, shrinkB=0))
+    ax.text(W - 5, H / 2, f"{H}", fontsize=5.5, va="center")
     ax.text(W / 2, H + 4, "PANNEAU ARRIÈRE — vu de l'arrière (gauche/droite inversées par rapport à la façade)",
             ha="center", fontsize=7.5, weight="bold")
     notes = ("Jacks 6,35 stéréo (TRS) : perçage Ø 9,5 (à confirmer sur les embases). Cercle pointillé = lamage intérieur Ø 25.\n"
@@ -48,16 +48,16 @@ def draw(ax):
 
 def page(path, pw, ph, ox, oy, dpi=None):
     fig = plt.figure(figsize=(pw / 25.4, ph / 25.4))
-    x0, x1, y0, y1 = -5, W + 22, -40, H + 10
+    x0, x1, y0, y1 = -3, W + 3, -40, H + 10
     ax = fig.add_axes([ox / pw, oy / ph, (x1 - x0) / pw, (y1 - y0) / ph])
     ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.axis("off"); ax.set_aspect("equal")
     draw(ax)
     if dpi: fig.savefig(path, dpi=dpi, facecolor="white")
     else:
-        fig.text(ox / pw, 1 - 10 / ph, "Imprimer à 100 % (taille réelle). Contrôle : la paroi mesure 290 mm.", fontsize=7)
+        fig.text(ox / pw, 1 - 10 / ph, "Imprimer à 100 % (taille réelle). Contrôle : la paroi mesure 400 mm.", fontsize=7)
         fig.savefig(path)
     plt.close(fig)
 
-page("./panneau-arriere-A3.pdf", 420, 297, 45, 100)
-page("./panneau-arriere.png", 340, 110, 2, 2, dpi=170)
+page("./panneau-arriere-A3.pdf", 420, 297, 7, 100)
+page("./panneau-arriere.png", 410, 110, 2, 2, dpi=150)
 print("ok")

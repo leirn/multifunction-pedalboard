@@ -1,6 +1,6 @@
 # Pédalier multifonction
 
-Pédalier DIY à 8 footswitches basé sur un **ESP32-S3**, avec écran OLED, LEDs d'état et deux entrées pour pédales d'expression.
+Pédalier DIY à 10 footswitches basé sur un **ESP32-S3**, avec écran OLED, LEDs d'état et deux entrées pour pédales d'expression.
 
 Il sert à :
 
@@ -20,7 +20,7 @@ Au démarrage, l'écran demande le mode ; on choisit avec un footswitch :
 | SW2 | **Katana** | Émule un footswitch Boss FS-6/FS-7 sur la prise FOOT CONTROL (BANK A/B, CH1/CH2) |
 | SW3 | **Calibration** | Mesure la course des pédales d'expression et l'enregistre en flash |
 
-Dans tous les modes, **SW8 maintenu 3 s** ramène au menu.
+Dans tous les modes, **SW10 maintenu 3 s** ramène au menu.
 
 Détail de l'utilisation : [docs/utilisation.md](docs/utilisation.md).
 
@@ -29,12 +29,12 @@ Détail de l'utilisation : [docs/utilisation.md](docs/utilisation.md).
 | Élément | Référence |
 |---|---|
 | Microcontrôleur | ESP32-S3-DevKitC-1 **N16R8** |
-| Footswitches | 8 × SPST momentanés « soft touch » 2 broches (GUUZI) |
+| Footswitches | 10 × SPST momentanés « soft touch » 2 broches |
 | Écran | OLED 2,42" 128×64, SSD1309, SPI (DIYmore) |
-| LEDs | 8 × WS2812D-F5 (5 mm, adressables) |
+| LEDs | 10 × WS2812D-F5 (5 mm, adressables) |
 | Expression | 2 × jack 6,35 mm stéréo |
 | Katana | 1 × jack 6,35 mm stéréo + 2 optocoupleurs PC817 |
-| Boîtier | structure bois, façade aluminium composite 3 mm |
+| Boîtier | structure bois, façade aluminium composite 3 mm, 400 × 200 mm |
 
 Brochage, schémas et nomenclature complète : [docs/materiel.md](docs/materiel.md).
 Dimensions et fabrication du boîtier : [docs/boitier.md](docs/boitier.md).

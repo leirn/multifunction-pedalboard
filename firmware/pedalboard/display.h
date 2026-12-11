@@ -9,7 +9,7 @@ namespace Display {
   void begin();
   void drawMenu(const MenuItem* items, uint8_t n);
   // title : banque / mode ; big : action en gros, lisible de loin ;
-  // states : état des 8 switches (2 rangées comme sur le pédalier) ; footer : détail
+  // states : état des switches (2 rangées comme sur le pédalier) ; footer : détail
   void drawStatus(const char* title, bool usb, bool bt, const char* big,
                   const bool states[NUM_SWITCHES], const char* footer);
   void drawCalibration();

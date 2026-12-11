@@ -6,7 +6,7 @@
     SW1 = USB MIDI + Bluetooth (Gig Performer, DAW…)
     SW2 = Katana (prise FOOT CONTROL)
     SW3 = Calibration des pédales d'expression
-  Dans tous les modes, SW8 maintenu 3 s ramène au menu.
+  Dans tous les modes, SW10 maintenu 3 s ramène au menu.
 
   Réglages Arduino IDE et câblage : voir README.md et docs/.
 */
@@ -37,10 +37,9 @@ const Display::MenuItem MENU[] = {
 };
 constexpr uint8_t MENU_SIZE = sizeof(MENU) / sizeof(MENU[0]);
 
-// SW8 agit au relâchement (appui court), car son appui long a d'autres usages.
-constexpr uint8_t SW8 = NUM_SWITCHES - 1;
+// SW10 (SW_FN) agit au relâchement (appui court), car son appui long a d'autres usages.
 bool shortPress(uint8_t i) {
-  if (i == SW8) return events[i] == BtnEvent::Release && !buttons.wasLong(i);
+  if (i == SW_FN) return events[i] == BtnEvent::Release && !buttons.wasLong(i);
   return events[i] == BtnEvent::Press;
 }
 
@@ -90,7 +89,7 @@ void pcRelease(uint8_t i) {
 
 void handlePc() {
   for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
-    if (i == SW8) {
+    if (i == SW_FN) {
       if (events[i] == BtnEvent::LongPress) { bankIdx = (bankIdx + 1) % NB_BANKS; lastLabel = nullptr; dirty = true; }
       if (shortPress(i)) { pcPress(i); pcRelease(i); }
     } else {
@@ -120,14 +119,14 @@ void renderPc() {
 
 // ======================= Mode Katana (prise FOOT CONTROL) =======================
 // SW1 = bascule BANK A/B, SW2 = bascule CH1/CH2 (servent aussi à se resynchroniser)
-// SW5..SW8 = sélection directe A1, A2, B1, B2
+// SW6..SW9 = sélection directe A1, A2, B1, B2 ; SW10 = touche de fonction uniquement
 void handleKatana() {
   const uint8_t direct[4][2] = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
   for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
     if (!shortPress(i)) continue;
     if (i == 0) KatanaFC::toggleBank();
     else if (i == 1) KatanaFC::toggleChannel();
-    else if (i >= 4) KatanaFC::select(direct[i - 4][0], direct[i - 4][1]);
+    else if (i >= 5 && i <= 8) KatanaFC::select(direct[i - 5][0], direct[i - 5][1]);
     else continue;
     dirty = true;
   }
@@ -138,18 +137,18 @@ void renderKatana() {
   uint8_t sel = KatanaFC::bank() * 2 + KatanaFC::channel();
   bool states[NUM_SWITCHES] = {};
   for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
-    states[i] = (i >= 4 && i - 4 == sel);
-    if (i < 2)       Leds::set(i, COL_BLUE, false);    // bascules BANK / CH
-    else if (i < 4)  Leds::setLevel(i, 0, 0);          // SW3 et SW4 inutilisés
-    else             Leds::set(i, COL_ORANGE, states[i]);
+    states[i] = (i >= 5 && i <= 8 && i - 5 == sel);
+    if (i < 2)                Leds::set(i, COL_BLUE, false);    // bascules BANK / CH
+    else if (i >= 5 && i <= 8) Leds::set(i, COL_ORANGE, states[i]);
+    else                      Leds::setLevel(i, 0, 0);          // SW3-5 et SW10 inutilisés
   }
-  Display::drawStatus("KATANA", false, false, names[sel], states, "1:BANK 2:CH 5-8:direct");
+  Display::drawStatus("KATANA", false, false, names[sel], states, "1:BANK 2:CH 6-9:direct");
 }
 
 // ======================= Mode calibration =======================
 void handleCalibration() {
   if (events[0] == BtnEvent::Press) { Expression::calSave(); mode = Mode::Menu; dirty = true; }
-  else if (shortPress(SW8))         { Expression::calCancel(); mode = Mode::Menu; dirty = true; }
+  else if (shortPress(SW_FN))         { Expression::calCancel(); mode = Mode::Menu; dirty = true; }
   else if (millis() - lastCalDraw > 66) dirty = true;   // ~15 images/s
 }
 
@@ -157,7 +156,7 @@ void renderCalibration() {
   lastCalDraw = millis();
   Leds::clear();
   Leds::set(0, COL_GREEN, true);
-  Leds::set(SW8, COL_RED, true);
+  Leds::set(SW_FN, COL_RED, true);
   Display::drawCalibration();
 }
 
@@ -206,8 +205,8 @@ void loop() {
   }
   KatanaFC::update();
 
-  // SW8 maintenu 3 s : retour au menu. Redémarrage complet, l'USB ne pouvant pas changer de rôle à chaud.
-  if (mode != Mode::Menu && buttons.heldMs(SW8) >= MENU_HOLD_MS) ESP.restart();
+  // SW_FN maintenu 3 s : retour au menu. Redémarrage complet, l'USB ne pouvant pas changer de rôle à chaud.
+  if (mode != Mode::Menu && buttons.heldMs(SW_FN) >= MENU_HOLD_MS) ESP.restart();
 
   switch (mode) {
     case Mode::Menu:        handleMenu(); break;

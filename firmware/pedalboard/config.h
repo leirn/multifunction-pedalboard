@@ -2,16 +2,19 @@
 #pragma once
 #include <Arduino.h>
 
-#define FW_VERSION "0.4.0"
+#define FW_VERSION "0.5.0"
 
 constexpr const char* DEVICE_NAME = "Pedalier S3";   // nom USB et Bluetooth
 
 // ---------- Footswitches (SPST momentanés, entre GPIO et GND) ----------
-constexpr uint8_t NUM_SWITCHES = 8;
-constexpr uint8_t SW_PINS[NUM_SWITCHES] = {4, 5, 6, 7, 15, 16, 17, 18};
+// 2 rangées de 5 : SW1-SW5 à l'avant (gauche → droite), SW6-SW10 à l'arrière.
+constexpr uint8_t NUM_SWITCHES = 10;
+constexpr uint8_t SW_PER_ROW   = 5;
+constexpr uint8_t SW_PINS[NUM_SWITCHES] = {4, 5, 6, 7, 8, 15, 16, 17, 18, 9};
+constexpr uint8_t SW_FN = NUM_SWITCHES - 1;   // SW10 : touche de fonction (banque / menu)
 constexpr uint16_t DEBOUNCE_MS   = 15;
-constexpr uint16_t LONG_PRESS_MS = 600;    // SW8 maintenu : banque suivante
-constexpr uint16_t MENU_HOLD_MS  = 3000;   // SW8 maintenu : retour au menu (redémarrage)
+constexpr uint16_t LONG_PRESS_MS = 600;    // SW10 maintenu : banque suivante
+constexpr uint16_t MENU_HOLD_MS  = 3000;   // SW10 maintenu : retour au menu (redémarrage)
 
 // ---------- Écran OLED 2,42" SSD1309 128x64 (SPI) ----------
 constexpr int8_t  PIN_OLED_MOSI = 11;      // SDA sur le module

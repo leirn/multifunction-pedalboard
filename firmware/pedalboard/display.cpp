@@ -54,11 +54,12 @@ namespace Display {
     oled.setFont(u8g2_font_logisoso22_tr);
     centered(big, 38);
 
-    // État des switches : SW5-8 en haut, SW1-4 en bas
+    // État des switches : rangée arrière en haut, rangée avant en bas
+    const int w = 128 / SW_PER_ROW;
     for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
-      int x = (i % 4) * 32 + 1, y = (i < 4) ? 50 : 43;
-      if (states[i]) oled.drawBox(x, y, 30, 5);
-      else           oled.drawFrame(x, y, 30, 5);
+      int x = (i % SW_PER_ROW) * w + 1, y = (i < SW_PER_ROW) ? 50 : 43;
+      if (states[i]) oled.drawBox(x, y, w - 2, 5);
+      else           oled.drawFrame(x, y, w - 2, 5);
     }
 
     oled.setFont(u8g2_font_5x7_tf);
@@ -89,7 +90,7 @@ namespace Display {
       oled.drawBox(max(bx, xr - 1), y - 2, 3, bh + 4);
       oled.drawStr(112, y + 7, Expression::calValid(i) ? "OK" : "--");
     }
-    oled.drawStr(0, 63, "SW1 enregistrer  SW8 annuler");
+    oled.drawStr(0, 63, "SW1 enregistrer  SW10 annuler");
     oled.sendBuffer();
   }
 }

@@ -2,26 +2,27 @@
 
 Structure bois, façade en aluminium composite (type Dibond) 3 mm.
 
-## Disposition (façade 290 × 222 mm)
+## Disposition (façade 400 × 200 mm)
 
-Gabarit de perçage à l'échelle 1:1 : [A3](fabrication/gabarit-facade-A3.pdf) ou [2 × A4 à assembler](fabrication/gabarit-facade-2xA4.pdf).
+Gabarit de perçage à l'échelle 1:1 : [A3](fabrication/gabarit-facade-A3.pdf) ou [3 × A4 à assembler](fabrication/gabarit-facade-3xA4.pdf).
 
 ```
- ┌────────────────────────────────────┐  ← arrière
- │           [ OLED 2,42" ]           │  circuit y = 20…62, trous à y = 21,75 et 60,25
- │    ○        ○        ○        ○    │  LEDs 5–8   y = 74
- │    ●        ●        ●        ●    │  SW5–SW8    y = 94
- │ - - - - - - traverse bois - - - - -│             y ≈ 131
- │    ○        ○        ○        ○    │  LEDs 1–4   y = 169
- │    ●        ●        ●        ●    │  SW1–SW4    y = 189
- └────────────────────────────────────┘  ← avant (y = 222)
-   x = 40     110      180      250        largeur 290
+ ┌──────────────────────────────────────────────┐  ← arrière
+ │               [ OLED 2,42" ]                 │  circuit y = 20…62, trous à y = 21,75 et 60,25
+ │    ○       ○       ○       ○       ○         │  LEDs 6–10  y = 68
+ │    ●       ●       ●       ●       ●         │  SW6–SW10   y = 86
+ │ - - - - - - - - traverse bois - - - - - - - -│             y ≈ 119
+ │    ○       ○       ○       ○       ○         │  LEDs 1–5   y = 153
+ │    ●       ●       ●       ●       ●         │  SW1–SW5    y = 171
+ └──────────────────────────────────────────────┘  ← avant (y = 200)
+   x = 50     125     200     275     350            largeur 400
 ```
 
-- **70 mm** entre centres de switches sur une rangée (largeur d'une chaussure), **95 mm** entre rangées.
-- LEDs **20 mm** derrière chaque switch.
-- OLED centré (x = 145), décalé de 20 mm du bord arrière pour laisser passer le cadre bois (18 mm).
+- **75 mm** entre centres de switches sur une rangée, **85 mm** entre rangées (un peu moins que l'idéal de 90–100 mm, imposé par la planche de 200 mm).
+- LEDs **18 mm** derrière chaque switch.
+- OLED centré (x = 200), à 20 mm du bord arrière pour laisser passer le cadre bois (18 mm). La LED de SW8 passe à ~2 mm sous le circuit de l'OLED : vérifier au montage.
 - Fenêtre d'écran **58 × 30 mm**, centrée 2 mm vers l'avant par rapport aux trous de fixation (estimé d'après photo : connecteur à droite, bande noire large vers l'arrière). **Vérifier avant découpe** : découper la fenêtre dans le papier, présenter le module derrière avec ses vis, contrôler que l'affichage est centré.
+- Rangée avant à 29 mm du bord : avec un cadre de 18 mm, il reste ~1 mm entre le corps du switch et le bois. Prendre un cadre avant de 15 mm ou entailler légèrement.
 - **Contrainte : hauteur totale ≤ 80 mm** (rangement sous un meuble), patins et dessus des switches compris.
 - Façade à peine inclinée : ~45 mm à l'avant, ~55 mm à l'arrière (hors patins de 4 mm).
 - Budget en hauteur à la rangée arrière : patins 4 + caisse ~52 + switch au-dessus de la façade ~22 ≈ 78 mm. **À revérifier avec la hauteur réelle des switches** au-dessus de l'écrou.
