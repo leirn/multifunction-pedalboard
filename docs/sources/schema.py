@@ -64,7 +64,7 @@ with schemdraw.Drawing(show=False) as d:
 
     # ===================== D. LEDs WS2812 =====================
     x0, y0 = 0, -18
-    T(d, (x0, y0), "D. LEDs WS2812D-F5 (×10, chaîne SW1 → SW8 → FN1 → FN2, refermée sur la plaque)")
+    T(d, (x0, y0), "D. LEDs WS2812D-F5 (×12, chaîne câblée sur la façade, 1 nappe vers la plaque)")
     p5 = d.add(elm.Dot(open=True).at((x0 + 0.5, y0 - 2)).label('+5V (VBUS)', loc='left', fontsize=9))
     dio = d.add(elm.Schottky().at(p5.center).right(3).label('1N5817', loc='top', fontsize=9))
     vled = dio.end
@@ -76,10 +76,10 @@ with schemdraw.Drawing(show=False) as d:
     rr = d.add(elm.Resistor().at(dat.center).right(3).label('330 Ω', fontsize=9))
     prev_dout = rr.end
     xs = [x0 + 9, x0 + 15.5, None, x0 + 25]
-    labels = ['SW1', 'SW2', None, 'FN2']
+    labels = ['USB', 'BT', None, 'SW5']
     for k, (xl, lab) in enumerate(zip(xs, labels)):
         if xl is None:
-            d.add(elm.Label().at((x0 + 21.2, y0 - 7)).label('…  SW3 … SW8, FN1  …', fontsize=10))
+            d.add(elm.Label().at((x0 + 21.2, y0 - 7)).label('… FN1 FN2 SW1–4 SW8–6 …', fontsize=10))
             prev_dout = None
             continue
         led = d.add(elm.Ic(pins=[elm.IcPin(name='DIN', side='left', anchorname='din'),
@@ -156,7 +156,7 @@ with schemdraw.Drawing(show=False) as d:
         "• +5V (VBUS) → 1N5817 → LEDs (≈ 4,6 V, signal 3,3 V reconnu).\n"
         "• Consommation : ≈ 150 mA typique, < 450 mA LEDs à fond.\n"
         "• Toutes les masses (GND) sont communes, sauf côté Katana\n   (isolé par les optocoupleurs).\n"
-        "• Libres : GPIO 10, 21, 39, 47.\n• Liaisons : 1 nappe 6 fils par switch + LED\n   (SW, GND, +VLED, GND, DIN, DOUT), 1 pour l'OLED.",
+        "• Libres : GPIO 10, 21, 39, 47.\n• Liaisons : 3 nappes 6 fils (LEDs ; switches A et B :\n   5 signaux + GND), 1 pour l'OLED.",
         fontsize=9, halign='left', valign='top'))
 
     d.save('./schema-electrique.svg')

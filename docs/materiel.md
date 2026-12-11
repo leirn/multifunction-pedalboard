@@ -27,7 +27,7 @@ Implantation sur plaque à pastilles 2,54 mm (132 × 66 mm, découpée dans une 
 | 2 | Optocoupleur PC817 | sortie Katana FOOT CONTROL |
 | 2 | Résistance 1 kΩ | LED des optocoupleurs |
 | 1 | Rallonge USB-C à embase panneau | vers le port « USB » de la carte |
-| 10 | Nappes 6 fils 30 cm à connecteur IDC 2 × 3 (5 en stock, 5 à acheter) + 11 embases 2 × 3 | une par switch + LED, voir « Liaisons » |
+| 3 | Nappes 6 fils 30 cm à connecteur IDC 2 × 3 (en stock) + 4 embases 2 × 3 | 1 pour la chaîne de LEDs, 2 pour les switches (+ OLED), voir « Liaisons » |
 
 ## Brochage
 
@@ -86,7 +86,7 @@ GND ────────────┴── GND LEDs
 GPIO 40 ── 330 Ω ── DIN LED1 → DOUT LED1 ── DIN LED2 → … (10 LEDs)
 ```
 
-- La chaîne passe par la plaque (voir « Liaisons ») : SW1 → … → SW8 → FN1 → FN2 → témoin USB → témoin BT (ordre défini par `LED_CHAIN_POS` dans `config.h`).
+- La chaîne est câblée sur la façade, en serpentin : USB → BT → FN1 → FN2 → SW1 → SW2 → SW3 → SW4 → SW8 → SW7 → SW6 → SW5 (ordre défini par `LED_CHAIN_POS` dans `config.h`).
 - Un 100 nF au plus près de chaque LED, entre + et GND.
 - Abaisser l'alimentation à ~4,6 V permet au signal 3,3 V de l'ESP32 d'être reconnu de façon fiable.
 - Si rouge et vert sont inversés, passer `LED_TYPE` à `NEO_RGB` dans `config.h`.
@@ -118,22 +118,37 @@ GPIO 42 ── 1 kΩ ── PC817 #2 (anode)   cathode ── GND
 Les optocoupleurs isolent l'ampli du pédalier (pas de masse commune, pas de ronflette).
 Sur le Katana, utiliser un câble jack stéréo (TRS) vers la prise FOOT CONTROL.
 
-### Liaisons : une nappe 6 fils par switch
+### Liaisons : 3 nappes 6 fils
 
-Chaque position de la façade (switch + LED) a **sa propre nappe 6 fils de 30 cm** (IDC 2 × 3). Le côté plaque s'enfiche sur une embase 2 × 3, le côté façade est coupé et soudé sur le switch et la LED. Les 10 nappes sont identiques et interchangeables.
+La chaîne de LEDs est câblée **sur la façade**, LED à LED, et une seule nappe la relie à la plaque. Les switches partagent un **fil de masse commun** sur la façade et arrivent par 2 nappes de 5 signals + GND. Côté plaque, les nappes s'enfichent sur des embases 2 × 3 ; côté façade, elles sont coupées et les fils soudés.
+
+**Nappe LEDs**
 
 | Fil (1 = liseré rouge) | Signal | Côté façade |
 |---|---|---|
-| 1 | SWn (GPIO) | cosse 1 du switch |
-| 2 | GND | cosse 2 du switch |
-| 3 | +VLED (≈ 4,6 V) | VDD de la LED |
-| 4 | GND | GND de la LED |
-| 5 | DIN | DIN de la LED (arrivée des données) |
-| 6 | DOUT | DOUT de la LED (retour des données vers la plaque) |
+| 1, 2 | +VLED (≈ 4,6 V) | VDD de la première LED (témoin USB) |
+| 3, 4 | GND | GND de la première LED |
+| 5 | DIN (GPIO 40 via 330 Ω) | DIN du témoin USB |
+| 6 | libre | — |
 
-- Sur la plaque, le **fil 6 d'une embase rejoint le fil 5 de l'embase suivante** : la chaîne de LEDs est refermée sur la plaque, dans l'ordre SW1 → SW8 → FN1 → FN2. Le fil 5 de la première embase reçoit LED_DATA (GPIO 40 via 330 Ω) ; le fil 6 de la dernière reste libre.
+Chaîne sur la façade (fil 3 conducteurs : +VLED, GND, DOUT → DIN suivant, ≈ 75 cm au total) :
+**USB → BT → FN1 → FN2 → SW1 → SW2 → SW3 → SW4 → SW8 → SW7 → SW6 → SW5.**
+
+**Nappes switches**
+
+| Fil | Nappe A | Nappe B |
+|---|---|---|
+| 1 | FN1 (GPIO 8) | SW3 (GPIO 6) |
+| 2 | FN2 (GPIO 9) | SW4 (GPIO 7) |
+| 3 | SW1 (GPIO 4) | SW6 (GPIO 16) |
+| 4 | SW2 (GPIO 5) | SW7 (GPIO 17) |
+| 5 | SW5 (GPIO 15) | SW8 (GPIO 18) |
+| 6 | GND | GND |
+
+- Sur chaque switch : une cosse vers son fil de nappe, l'autre sur le **bus de masse** de la façade (un fil nu ou isolé qui passe de switch en switch). Chaque nappe ramène ce GND à la plaque.
+- La nappe B va le plus loin (SW8, ≈ 22 cm de la plaque) : séparer les fils en éventail sur les derniers centimètres.
 - Un **100 nF soudé directement sur les pattes de chaque LED** (VDD–GND), côté façade.
-- Le WS2812 régénère le signal à chaque LED : ~60 cm de nappe entre deux LEDs ne pose pas de problème.
+- **Tester la chaîne au fur et à mesure du soudage** : une LED morte ou une soudure ratée éteint toutes celles qui suivent.
 
 Autres liaisons :
 
@@ -142,9 +157,8 @@ Autres liaisons :
 | OLED | 6 fils détachés d'une nappe 12 fils + connecteur IDC 2 × 3 serti : GND, VCC (3V3), SCL, SDA, RES, DC | CS relié à GND sur le module |
 | EXP1, EXP2 | câbles 4 fils à connecteur (3 fils utilisés : Tip, Ring = +3V3, Sleeve = GND) | courts : plaque près du panneau arrière |
 | KATANA | câble 4 fils à connecteur (Tip, Ring, Sleeve) | isolé du reste par les optocoupleurs |
-| Témoins USB / BT | câble 4 fils à connecteur : +VLED, GND, DIN (depuis le DOUT de FN2), entre les 2 LEDs un fil soudé DOUT→DIN | juste au-dessus de la plaque |
 
-Embases sur la plaque : **11 × 2 × 3** (10 switches + OLED) et 3 embases pour les câbles des jacks.
+Embases sur la plaque : **4 × 2 × 3** (LEDs, switches A, switches B, OLED) et 3 embases pour les câbles des jacks.
 
 ### USB
 

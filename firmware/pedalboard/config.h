@@ -2,7 +2,7 @@
 #pragma once
 #include <Arduino.h>
 
-#define FW_VERSION "0.7.0"
+#define FW_VERSION "0.7.1"
 
 constexpr const char* DEVICE_NAME = "Pedalier S3";   // nom USB et Bluetooth
 
@@ -37,10 +37,10 @@ constexpr uint8_t PIN_LEDS = 40;
 constexpr uint8_t NUM_LEDS = NUM_SWITCHES + 2;
 constexpr uint8_t LED_USB  = NUM_SWITCHES;       // témoin 1 sous l'écran : état USB / liaison Katana
 constexpr uint8_t LED_BT   = NUM_SWITCHES + 1;   // témoin 2 sous l'écran : état Bluetooth
-// Position de chaque LED dans la chaîne. Chaque switch a sa propre nappe (DIN aller, DOUT retour) :
-// la chaîne est refermée sur la plaque, dans l'ordre SW1 → … → SW8 → FN1 → FN2 → USB → BT.
+// Position de chaque LED dans la chaîne. La chaîne est câblée sur la façade, en serpentin, et reliée
+// à la plaque par une seule nappe : USB → BT → FN1 → FN2 → SW1 → SW2 → SW3 → SW4 → SW8 → SW7 → SW6 → SW5.
 //                                          SW1 SW2 SW3 SW4 SW5 SW6 SW7 SW8 FN1 FN2 USB  BT
-constexpr uint8_t LED_CHAIN_POS[NUM_LEDS] = {  0,  1,  2,  3,  4,  5,  6,  7,  8,  9, 10, 11};
+constexpr uint8_t LED_CHAIN_POS[NUM_LEDS] = {  4,  5,  6,  7, 11, 10,  9,  8,  2,  3,  0,  1};
 #define LED_TYPE (NEO_GRB + NEO_KHZ800)    // passer en NEO_RGB si les couleurs sont inversées
 constexpr uint8_t LED_LEVEL_ON  = 90;      // intensité d'une action active (0..255)
 constexpr uint8_t LED_LEVEL_OFF = 8;       // intensité « veille »

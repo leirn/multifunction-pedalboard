@@ -35,21 +35,19 @@ ax.annotate("ports USB / COM\n→ vers rallonges\npanneau arrière", (1.6, 7), (
 ax.text(28.0, 7, "antenne →\n(rien de métallique\nau-dessus)", fontsize=6.3, va="center", color="#1565c0")
 
 # Embases 2x3 pour les nappes
-names = ["SW1", "SW2", "SW3", "SW4", "SW5", "SW6", "SW7", "SW8", "FN1", "FN2"]
-for k, n in enumerate(names):
-    cx = 3 + (k % 5) * 6
-    cy = 15 if k < 5 else 20
-    part(cx, cy, 3, 2, n, "#ffe082", fs=7)
-    pins(cx, cy, 3); pins(cx, cy + 1, 3)
-part(33, 15, 3, 2, "OLED", "#ce93d8", fs=7); pins(33, 15, 3); pins(33, 16, 3)
-ax.text(3, 23.4, "Embases 2 × 3 (détrompeur vers le bas). Fil 1 SW · 2 GND · 3 +VLED · 4 GND · 5 DIN · 6 DOUT.\n"
-                 "Chaînage LED : fil 6 d'une embase → fil 5 de la suivante (SW1 → … → SW8 → FN1 → FN2).", fontsize=6.8, va="top")
+for cx, n, col in ((3, "LEDS", "#ffe082"), (9, "SW A", "#ffe082"), (15, "SW B", "#ffe082"), (21, "OLED", "#ce93d8")):
+    part(cx, 16, 3, 2, n, col, fs=7)
+    pins(cx, 16, 3); pins(cx, 17, 3)
+ax.text(3, 20.2, "Embases 2 × 3 (détrompeur vers le bas).\n"
+                 "LEDS : 1-2 +VLED · 3-4 GND · 5 DIN (GPIO40 via 330 Ω) · 6 libre\n"
+                 "SW A : FN1 FN2 SW1 SW2 SW5 GND   ·   SW B : SW3 SW4 SW6 SW7 SW8 GND\n"
+                 "Chaîne LED câblée sur la façade : USB → BT → FN1 → FN2 → SW1…SW4 → SW8…SW5", fontsize=6.8, va="top", bbox=dict(fc="white", ec="none", alpha=0.9), zorder=5)
 
 # Alimentation LEDs
 part(35, 2.5, 5, 1, "1N5817", "#bdbdbd", fs=6.5)
 part(41, 2.5, 2, 2, "470µF", "#80cbc4", fs=6)
 part(35, 5, 5, 1, "330 Ω", "#bdbdbd", fs=6.5)
-ax.text(44, 4.0, "+5V → diode → +VLED\nGPIO40 → 330 Ω → DIN SW1", fontsize=6.3, va="center")
+ax.text(44, 4.0, "+5V → diode → +VLED\nGPIO40 → 330 Ω → embase LEDS", fontsize=6.3, va="center")
 
 # Katana : optocoupleurs
 for i, x in enumerate((36, 42)):
