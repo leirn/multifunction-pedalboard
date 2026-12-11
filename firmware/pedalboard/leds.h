@@ -1,4 +1,4 @@
-// LEDs WS2812 au-dessus des footswitches.
+// LEDs WS2812 : une au-dessus de chaque footswitch, plus 2 témoins (USB, BT) sous l'écran.
 #pragma once
 #include <Arduino.h>
 

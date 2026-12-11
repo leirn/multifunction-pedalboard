@@ -16,6 +16,7 @@ SW_D, LED_D, SCREW_D, OLED_D = 12, 6, 3.5, 2.5
 OLED_C = (72.5, 43)            # circuit de y=20 à 62, hors du cadre bois arrière (18 mm)
 OLED_HOLES = [(OLED_C[0] + sx * 33.5, OLED_C[1] + sy * 19.25) for sx in (-1, 1) for sy in (-1, 1)]
 WIN_C = (OLED_C[0], OLED_C[1] + 2.0)
+STATUS_Y = 76                          # 2 LEDs témoins (USB, BT) sous l'écran
 WIN_W, WIN_H = 58, 30
 
 FACADE_SCREWS = [(8, 8), (W - 8, 8), (8, D - 8), (W - 8, D - 8), (8, D / 2), (W - 8, D / 2), (150, 8), (270, 8), (150, D - 8), (270, D - 8)]
@@ -62,6 +63,8 @@ def draw(ax):
     for (x, y) in OLED_HOLES:
         cross(ax, x, y, OLED_D)
     ax.text(OLED_HOLES[0][0] - 2, OLED_HOLES[0][1] - 1.5, f"4 × Ø{OLED_D} (vis M2)", fontsize=5, ha="right")
+    for name, x in (("USB", OLED_C[0] - 15), ("BT", OLED_C[0] + 15)):
+        cross(ax, x, STATUS_Y, LED_D, f"témoin {name} Ø{LED_D}", size=5)
 
     # Vis de façade (fraisées) et traverse
     for (x, y) in FACADE_SCREWS:
@@ -70,7 +73,7 @@ def draw(ax):
     ax.plot([150, W], [TRAVERSE_Y, TRAVERSE_Y], lw=0.3, ls=(0, (6, 3)), color="0.5")
     bx, by, bw, bh = BOARD
     ax.add_patch(Rectangle((bx, by), bw, bh, fill=False, lw=0.4, ls=(0, (1, 2)), color="0.45"))
-    ax.text(bx + 2, by + 5, "emplacement de la plaque électronique (sous la façade, 132 × 66)", fontsize=4.8, color="0.45")
+    ax.text(bx + 2, by + bh - 3, "emplacement de la plaque électronique (sous la façade, 132 × 66)", fontsize=4.8, color="0.45")
     ax.text(W - 3, TRAVERSE_Y - 1.5, "axe de la traverse bois", fontsize=5, color="0.5", ha="right")
     for (x, y) in TRAVERSE_SCREWS:
         cross(ax, x, y, SCREW_D, c="0.3")

@@ -3,7 +3,7 @@
 #include <Adafruit_NeoPixel.h>
 
 namespace {
-  Adafruit_NeoPixel strip(NUM_SWITCHES, PIN_LEDS, LED_TYPE);
+  Adafruit_NeoPixel strip(NUM_LEDS, PIN_LEDS, LED_TYPE);
 
   uint32_t scale(uint32_t rgb, uint8_t level) {
     uint8_t r = ((rgb >> 16) & 0xFF) * level / 255;

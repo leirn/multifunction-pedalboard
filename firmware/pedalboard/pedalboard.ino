@@ -49,6 +49,25 @@ bool shortPress(uint8_t i) {
   return events[i] == BtnEvent::Press;
 }
 
+// Témoins sous l'écran
+void setStatusLeds() {
+  switch (mode) {
+    case Mode::Pc:
+      Leds::set(LED_USB, MidiOut::usbConnected() ? COL_GREEN : COL_RED, true);
+      if (MidiOut::bleConnected()) Leds::set(LED_BT, COL_BLUE, true);
+      else                         Leds::setLevel(LED_BT, 0, 0);
+      break;
+    case Mode::Katana:   // orange faible = liaison jack, flash vif à chaque impulsion
+      Leds::set(LED_USB, COL_ORANGE, KatanaFC::pulsing());
+      Leds::setLevel(LED_BT, 0, 0);
+      break;
+    default:
+      Leds::setLevel(LED_USB, 0, 0);
+      Leds::setLevel(LED_BT, 0, 0);
+      break;
+  }
+}
+
 void setFnLeds() {
   Leds::set(SW_FN1, COL_WHITE, false);
   Leds::set(SW_FN2, COL_WHITE, false);
@@ -236,6 +255,14 @@ void loop() {
     case Mode::Calibration: handleCalibration(); break;
   }
 
+  // Flash du témoin à chaque impulsion envoyée au Katana
+  static bool lastPulse = false;
+  if (mode == Mode::Katana && KatanaFC::pulsing() != lastPulse) {
+    lastPulse = KatanaFC::pulsing();
+    setStatusLeds();
+    Leds::show();
+  }
+
   if (dirty) {
     dirty = false;
     switch (mode) {
@@ -244,6 +271,7 @@ void loop() {
       case Mode::Katana:      renderKatana(); break;
       case Mode::Calibration: renderCalibration(); break;
     }
+    setStatusLeds();
     Leds::show();
   }
   delay(1);

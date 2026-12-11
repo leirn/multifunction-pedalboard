@@ -5,6 +5,14 @@
 L'OLED affiche en gros la dernière action (lisible depuis la position debout), la banque en haut, l'état des 8 switches du bloc en bas (deux rangées, comme sur le pédalier) et le dernier message MIDI.
 Après 5 minutes sans appui, la luminosité baisse pour éviter le marquage ; n'importe quel switch la rétablit.
 
+## Témoins sous l'écran
+
+| Mode | Témoin 1 (USB) | Témoin 2 (BT) |
+|---|---|---|
+| Menu, calibration | éteint | éteint |
+| USB MIDI + BT | vert = PC connecté, rouge = non connecté | bleu = appareil Bluetooth appairé |
+| Katana | orange faible = liaison jack, flash vif à chaque impulsion envoyée à l'ampli | éteint |
+
 ## Menu de démarrage
 
 À la mise sous tension, l'écran affiche les modes :

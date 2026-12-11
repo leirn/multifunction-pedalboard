@@ -12,4 +12,5 @@ namespace KatanaFC {
   void select(uint8_t bank, uint8_t ch);  // bank 0 = A, 1 = B ; ch 0 = CH1, 1 = CH2
   uint8_t bank();
   uint8_t channel();
+  bool pulsing();                         // vrai pendant une impulsion vers l'ampli
 }

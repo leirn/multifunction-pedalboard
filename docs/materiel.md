@@ -15,7 +15,7 @@ Implantation sur plaque à pastilles 2,54 mm (132 × 66 mm, découpée dans une 
 | 1 | ESP32-S3-DevKitC-1 N16R8 | 16 Mo flash, 8 Mo PSRAM octale |
 | 10 | Footswitch SPST momentané 2 broches « soft touch » | perçage 12 mm (à vérifier) |
 | 1 | OLED 2,42" 128×64 SSD1309 (DIYmore) | SPI (configuration d'usine, R4) ; fixation par 4 trous à 67 × 38,5 mm |
-| 10 | LED WS2812D-F5 (5 mm, traversante) | + 10 clips de montage 5 mm |
+| 12 | LED WS2812D-F5 (5 mm, traversante) | 10 au-dessus des switches + 2 témoins USB/BT sous l'écran ; + 12 clips de montage 5 mm |
 | 10 | Condensateur 100 nF | découplage, un par LED (assortiment en stock) |
 | 1 | Condensateur 470–1000 µF / 10 V | entrée alimentation LEDs |
 | 1 | Diode Schottky 1N5817 | abaisse l'alim LEDs à ~4,6 V |
@@ -86,7 +86,7 @@ GND ────────────┴── GND LEDs
 GPIO 40 ── 330 Ω ── DIN LED1 → DOUT LED1 ── DIN LED2 → … (10 LEDs)
 ```
 
-- La chaîne passe par la plaque (voir « Liaisons ») : SW1 → … → SW8 → FN1 → FN2 (ordre défini par `LED_CHAIN_POS` dans `config.h`).
+- La chaîne passe par la plaque (voir « Liaisons ») : SW1 → … → SW8 → FN1 → FN2 → témoin USB → témoin BT (ordre défini par `LED_CHAIN_POS` dans `config.h`).
 - Un 100 nF au plus près de chaque LED, entre + et GND.
 - Abaisser l'alimentation à ~4,6 V permet au signal 3,3 V de l'ESP32 d'être reconnu de façon fiable.
 - Si rouge et vert sont inversés, passer `LED_TYPE` à `NEO_RGB` dans `config.h`.
@@ -142,6 +142,7 @@ Autres liaisons :
 | OLED | 6 fils détachés d'une nappe 12 fils + connecteur IDC 2 × 3 serti : GND, VCC (3V3), SCL, SDA, RES, DC | CS relié à GND sur le module |
 | EXP1, EXP2 | câbles 4 fils à connecteur (3 fils utilisés : Tip, Ring = +3V3, Sleeve = GND) | courts : plaque près du panneau arrière |
 | KATANA | câble 4 fils à connecteur (Tip, Ring, Sleeve) | isolé du reste par les optocoupleurs |
+| Témoins USB / BT | câble 4 fils à connecteur : +VLED, GND, DIN (depuis le DOUT de FN2), entre les 2 LEDs un fil soudé DOUT→DIN | juste au-dessus de la plaque |
 
 Embases sur la plaque : **11 × 2 × 3** (10 switches + OLED) et 3 embases pour les câbles des jacks.
 

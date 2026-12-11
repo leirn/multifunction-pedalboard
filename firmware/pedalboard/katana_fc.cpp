@@ -51,4 +51,5 @@ namespace KatanaFC {
 
   uint8_t bank() { return curBank; }
   uint8_t channel() { return curCh; }
+  bool pulsing() { return phase == Phase::Pulse; }
 }

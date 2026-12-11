@@ -19,6 +19,7 @@ Gabarit de perçage à l'échelle 1:1 : [A3](fabrication/gabarit-facade-A3.pdf) 
 ```
 
 - **Bloc d'action 4 × 2 à droite** : 65 mm entre switches, **95 mm entre rangées**.
+- **2 témoins (USB, BT)** sous l'écran, y = 76, à x = 57,5 et 87,5.
 - **Écran en haut à gauche** (circuit x = 37…108, y = 22…64), **FN1 et FN2 dessous**, alignés sur la rangée avant.
 - 70 mm entre FN2 et SW1 pour séparer visuellement les deux groupes.
 - LEDs **18 mm** derrière chaque switch.
