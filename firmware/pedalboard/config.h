@@ -2,7 +2,7 @@
 #pragma once
 #include <Arduino.h>
 
-#define FW_VERSION "0.6.0"
+#define FW_VERSION "0.6.1"
 
 constexpr const char* DEVICE_NAME = "Pedalier S3";   // nom USB et Bluetooth
 
@@ -34,10 +34,10 @@ constexpr uint32_t OLED_DIM_AFTER_MS = 5UL * 60 * 1000;   // veille après 5 min
 
 // ---------- LEDs WS2812 (une au-dessus de chaque switch, chaînées) ----------
 constexpr uint8_t PIN_LEDS = 40;
-// Position de chaque switch dans la chaîne (câblage en serpentin, fils courts) :
-// FN1 → FN2 → SW1 → SW2 → SW3 → SW4 → SW8 → SW7 → SW6 → SW5
+// Position de chaque switch dans la chaîne. Chaque LED a sa propre nappe (DIN aller, DOUT retour) :
+// la chaîne est refermée sur la plaque, dans l'ordre SW1 → … → SW8 → FN1 → FN2.
 //                                               SW1 SW2 SW3 SW4 SW5 SW6 SW7 SW8 FN1 FN2
-constexpr uint8_t LED_CHAIN_POS[NUM_SWITCHES] = {  2,  3,  4,  5,  9,  8,  7,  6,  0,  1};
+constexpr uint8_t LED_CHAIN_POS[NUM_SWITCHES] = {  0,  1,  2,  3,  4,  5,  6,  7,  8,  9};
 #define LED_TYPE (NEO_GRB + NEO_KHZ800)    // passer en NEO_RGB si les couleurs sont inversées
 constexpr uint8_t LED_LEVEL_ON  = 90;      // intensité d'une action active (0..255)
 constexpr uint8_t LED_LEVEL_OFF = 8;       // intensité « veille »

@@ -23,7 +23,7 @@ Schéma électrique complet : [PDF](schema-electrique.pdf) · [SVG](schema-elect
 | 2 | Optocoupleur PC817 | sortie Katana FOOT CONTROL |
 | 2 | Résistance 1 kΩ | LED des optocoupleurs |
 | 1 | Rallonge USB-C à embase panneau | vers le port « USB » de la carte |
-| 5 | Nappes 6 fils avec connecteur IDC 2 × 3 (2,54 mm) + 5 embases mâles 2 × 3 sur la plaque | façade démontable, voir « Nappes » ci-dessous (en stock) |
+| 10 | Nappes 6 fils 30 cm à connecteur IDC 2 × 3 (5 en stock, 5 à acheter) + 11 embases 2 × 3 | une par switch + LED, voir « Liaisons » |
 
 ## Brochage
 
@@ -82,7 +82,7 @@ GND ────────────┴── GND LEDs
 GPIO 40 ── 330 Ω ── DIN LED1 → DOUT LED1 ── DIN LED2 → … (10 LEDs)
 ```
 
-- Chaîne en serpentin pour des fils courts : FN1 → FN2 → SW1 → SW2 → SW3 → SW4 → SW8 → SW7 → SW6 → SW5 (ordre défini par `LED_CHAIN_POS` dans `config.h`).
+- La chaîne passe par la plaque (voir « Liaisons ») : SW1 → … → SW8 → FN1 → FN2 (ordre défini par `LED_CHAIN_POS` dans `config.h`).
 - Un 100 nF au plus près de chaque LED, entre + et GND.
 - Abaisser l'alimentation à ~4,6 V permet au signal 3,3 V de l'ESP32 d'être reconnu de façon fiable.
 - Si rouge et vert sont inversés, passer `LED_TYPE` à `NEO_RGB` dans `config.h`.
@@ -114,21 +114,32 @@ GPIO 42 ── 1 kΩ ── PC817 #2 (anode)   cathode ── GND
 Les optocoupleurs isolent l'ampli du pédalier (pas de masse commune, pas de ronflette).
 Sur le Katana, utiliser un câble jack stéréo (TRS) vers la prise FOOT CONTROL.
 
-### Nappes 6 fils (IDC 2 × 3)
+### Liaisons : une nappe 6 fils par switch
 
-Une extrémité reste enfichée sur une embase mâle 2 × 3 de la plaque, l'autre est coupée et soudée côté façade ou panneau. Fil 1 = liseré rouge.
+Chaque position de la façade (switch + LED) a **sa propre nappe 6 fils de 30 cm** (IDC 2 × 3). Le côté plaque s'enfiche sur une embase 2 × 3, le côté façade est coupé et soudé sur le switch et la LED. Les 10 nappes sont identiques et interchangeables.
 
-| Nappe | Fil 1 | Fil 2 | Fil 3 | Fil 4 | Fil 5 | Fil 6 |
-|---|---|---|---|---|---|---|
-| 1 — switches avant gauche | FN1 | FN2 | SW1 | SW2 | SW3 | GND |
-| 2 — switches droite | SW4 | SW5 | SW6 | SW7 | SW8 | GND |
-| 3 — LEDs | +VLED | +VLED | DATA | GND | GND | — |
-| 4 — OLED | GND | VCC (3V3) | SCL | SDA | RES | DC |
-| 5 — expression | EXP1 (Tip) | EXP2 (Tip) | +3V3 (Ring) | GND (Sleeve) | — | — |
+| Fil (1 = liseré rouge) | Signal | Côté façade |
+|---|---|---|
+| 1 | SWn (GPIO) | cosse 1 du switch |
+| 2 | GND | cosse 2 du switch |
+| 3 | +VLED (≈ 4,6 V) | VDD de la LED |
+| 4 | GND | GND de la LED |
+| 5 | DIN | DIN de la LED (arrivée des données) |
+| 6 | DOUT | DOUT de la LED (retour des données vers la plaque) |
 
-- LEDs : alimentation et masse doublées (fils de nappe fins, jusqu'à ~400 mA).
-- OLED : 7 signaux pour 6 fils, donc **CS relié à GND directement sur le module** (seul périphérique SPI, `PIN_OLED_CS = -1` dans `config.h`).
-- Katana : 3 fils séparés soudés (Tip, Ring, Sleeve), isolés du reste par les optocoupleurs ; ne pas les faire passer dans une nappe partagée avec GND.
+- Sur la plaque, le **fil 6 d'une embase rejoint le fil 5 de l'embase suivante** : la chaîne de LEDs est refermée sur la plaque, dans l'ordre SW1 → SW8 → FN1 → FN2. Le fil 5 de la première embase reçoit LED_DATA (GPIO 40 via 330 Ω) ; le fil 6 de la dernière reste libre.
+- Un **100 nF soudé directement sur les pattes de chaque LED** (VDD–GND), côté façade.
+- Le WS2812 régénère le signal à chaque LED : ~60 cm de nappe entre deux LEDs ne pose pas de problème.
+
+Autres liaisons :
+
+| Liaison | Câble | Remarque |
+|---|---|---|
+| OLED | 6 fils détachés d'une nappe 12 fils + connecteur IDC 2 × 3 serti : GND, VCC (3V3), SCL, SDA, RES, DC | CS relié à GND sur le module |
+| EXP1, EXP2 | câbles 4 fils à connecteur (3 fils utilisés : Tip, Ring = +3V3, Sleeve = GND) | courts : plaque près du panneau arrière |
+| KATANA | câble 4 fils à connecteur (Tip, Ring, Sleeve) | isolé du reste par les optocoupleurs |
+
+Embases sur la plaque : **11 × 2 × 3** (10 switches + OLED) et 3 embases pour les câbles des jacks.
 
 ### USB
 
