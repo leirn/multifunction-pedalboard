@@ -7,8 +7,8 @@ from matplotlib.patches import Rectangle, Circle, FancyBboxPatch
 W, H = 400, 55          # paroi arrière, hors patins
 YC = 25                 # axe des prises depuis le bas
 JACK_D = 9.5
-JACKS = [(210, "EXP 1", "pédale d'expression"), (240, "EXP 2", "pédale d'expression"), (270, "KATANA", "FOOT CONTROL")]
-USBS = [(330, "USB", "PC / Katana USB"), (370, "COM", "alimentation\nmise à jour")]
+JACKS = [(307, "EXP 1", "pédale d'expression"), (333, "EXP 2", "pédale d'expression"), (359, "KATANA", "FOOT CONTROL")]
+USBS = [(242, "COM", "alimentation\nmise à jour"), (280, "USB", "PC / Katana USB")]
 
 def draw(ax):
     ax.add_patch(Rectangle((0, 0), W, H, fill=True, fc="#f3ead9", ec="black", lw=0.9))
@@ -31,7 +31,7 @@ def draw(ax):
     def dh(x0, x1, y, t):
         ax.annotate("", (x0, y), (x1, y), arrowprops=dict(arrowstyle="<->", lw=0.35, shrinkA=0, shrinkB=0))
         ax.text((x0 + x1) / 2, y + 0.8, t, ha="center", fontsize=5.5)
-    xs = [0] + [j[0] for j in JACKS] + [u[0] for u in USBS] + [W]
+    xs = [0] + [u[0] for u in USBS] + [j[0] for j in JACKS] + [W]
     for a, b in zip(xs, xs[1:]):
         dh(a, b, -6, f"{b - a:g}")
     ax.annotate("", (W - 14, 0), (W - 14, YC), arrowprops=dict(arrowstyle="<->", lw=0.35, shrinkA=0, shrinkB=0))

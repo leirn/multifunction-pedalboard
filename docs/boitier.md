@@ -25,7 +25,7 @@ Gabarit de perçage à l'échelle 1:1 : [A3](fabrication/gabarit-facade-A3.pdf) 
 - LEDs **18 mm** derrière chaque switch.
 - Fenêtre d'écran **58 × 30 mm**, centrée 2 mm vers l'avant par rapport aux trous de fixation (estimé d'après photo : connecteur à droite, bande noire large vers l'arrière). **Vérifier avant découpe** : découper la fenêtre dans le papier, présenter le module derrière avec ses vis, contrôler que l'affichage est centré.
 - **Plaque électronique** (132 × 66 mm) sous la zone gauche : x = 20…152, y = 66…132, entre l'OLED et les LEDs de FN1/FN2. Rien n'y dépasse sous la façade, contrairement au bloc d'action où les corps des switches descendent de 30–35 mm.
-- **Traverse bois** seulement sous le bloc d'action (x ≥ 150) : à gauche, la façade est tenue par le cadre et la plaque reste libre.
+- **Traverse bois** seulement sous le bloc d'action (x ≥ 158, le DevKit arrive à x = 152) : à gauche, la façade est tenue par le cadre et la plaque reste libre.
 - SW8 est à 30 mm du bord droit : avec un cadre de 18 mm, il reste ~2 mm autour du corps du switch.
 - **Contrainte : hauteur totale ≤ 80 mm** (rangement sous un meuble), patins et dessus des switches compris.
 - Façade à peine inclinée : ~45 mm à l'avant, ~55 mm à l'arrière (hors patins de 4 mm).
@@ -39,17 +39,17 @@ Plan coté : [PDF A3 1:1](fabrication/panneau-arriere-A3.pdf)
 
 ![Panneau arrière](fabrication/panneau-arriere.png)
 
-Vu de l'arrière, de gauche à droite :
+Vu de l'arrière, de gauche à droite (entre parenthèses : x vu de face) :
 
-| Prise | Rôle |
-|---|---|
-Toutes les prises sont regroupées côté plaque électronique (à gauche vu de face, à droite vu de l'arrière) pour des câbles courts.
+| Prise | Position vue de l'arrière | Rôle |
+|---|---|---|
+| COM | 242 (158) | USB-C → port « COM » de la carte : alimentation par chargeur, mise à jour du firmware |
+| USB | 280 (120) | USB-C → port « USB » de la carte : USB MIDI vers le PC (plus tard : hôte vers le Katana) |
+| EXP 1 | 307 (93) | jack 6,35 stéréo, pédale d'expression |
+| EXP 2 | 333 (67) | jack 6,35 stéréo, pédale d'expression |
+| KATANA | 359 (41) | jack 6,35 stéréo vers la prise FOOT CONTROL de l'ampli |
 
-| EXP 1, EXP 2 | jacks 6,35 stéréo, pédales d'expression |
-| KATANA | jack 6,35 stéréo vers la prise FOOT CONTROL de l'ampli |
-| USB | USB-C → port « USB » de la carte : USB MIDI vers le PC (plus tard : hôte vers le Katana) |
-| COM | USB-C → port « COM » de la carte : alimentation par chargeur, mise à jour du firmware |
-
+- Le DevKit est **tourné d'un quart de tour, ports USB vers le panneau arrière** (x ≈ 127…152 vu de face) : les deux USB-C du panneau sont juste derrière lui, à 48 mm des ports de la carte, ce qui laisse la place aux fiches des rallonges. Les jacks sont à côté, au-dessus de leurs connecteurs sur la plaque.
 - Axe des prises à 25 mm du bas, paroi de 55 mm.
 - Bois de 15–18 mm trop épais pour les écrous : lamer Ø 25 côté intérieur en laissant 3 mm, ou insérer une plaque alu de 3 mm.
 - Rallonges USB-C **complètes (24 broches)**, sinon certains chargeurs USB-C n'alimentent pas.
@@ -71,5 +71,5 @@ Toutes les prises sont regroupées côté plaque électronique (à gauche vu de 
 
 ### Électronique
 
-- ESP32 sur entretoises, **antenne contre une paroi bois**, jamais sous la façade alu (sinon le Bluetooth est atténué).
+- ESP32 sur entretoises, USB vers l'arrière. L'antenne se retrouve sous la façade alu, côté avant : **tester la portée Bluetooth** avant de fermer. Si elle est insuffisante, variante DevKitC-1U (antenne externe sur connecteur U.FL) avec l'antenne collée contre une paroi bois.
 - Connecteurs entre façade et carte pour démonter sans dessouder.

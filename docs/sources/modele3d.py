@@ -42,7 +42,7 @@ SW = {  # nom : (x, y)
     "FN1": (40, ROW_FRONT), "FN2": (105, ROW_FRONT),
 }
 # Panneau arrière : position x vue de face (vue de l'arrière : 400 − x)
-REAR = {"EXP1": 190, "EXP2": 160, "KATANA": 130, "USB": 70, "COM": 30}
+REAR = {"EXP1": 93, "EXP2": 67, "KATANA": 41, "USB": 120, "COM": 158}
 REAR_Z = FEET + 25.0
 
 def Y(y):            # coordonnée façade → Blender
@@ -210,7 +210,7 @@ back = box("Paroi arriere", WALL, D - WALL, Z0, W - WALL, D, underside(D - WALL)
 for name, x0 in (("Cote gauche", 0), ("Cote droit", W - WALL)):
     prism(name, [(0, Z0), (D, Z0), (D, underside(D)), (0, underside(0))], x0, x0 + WALL, M_WOOD, C_BOX)
 yt = Y(98)
-box("Traverse", 150, yt - 10, Z0, W - WALL, yt + 10, underside(yt + 10), M_WOOD, C_BOX)
+box("Traverse", 158, yt - 10, Z0, W - WALL, yt + 10, underside(yt + 10), M_WOOD, C_BOX)
 
 # perçages panneau arrière
 cutters = []
@@ -349,38 +349,48 @@ zt = z_b + 1.6
 def at(col, row):   # pastille (col, row) → coordonnées Blender
     return bx + 1.3 + col * PITCH, Y(by + 1.3 + row * PITCH)
 
-# barrettes femelles + DevKit
-for row in (2, 11):
-    x0, yy = at(4, row); x1, _ = at(25, row)
-    box("Barrette femelle 22", x0 - 1.27, yy - 1.27, zt, x1 + 1.27, yy + 1.27, zt + 8.5, M_BLACK, C_ELEC)
-x0, ya = at(4, 2); x1, yb2 = at(25, 11)
-kx0, kx1 = (x0 + x1) / 2 - 31.5, (x0 + x1) / 2 + 31.5
-yc = (ya + yb2) / 2
+# DevKit tourné d'un quart de tour : barrettes en colonnes 42 et 51, rangées 3…24, USB vers l'arrière (+Y)
+xl, _ = at(42, 0); xr, _ = at(51, 0)
+_, yf = at(0, 24); _, yr = at(0, 3)
+for xx in (xl, xr):
+    box("Barrette femelle 22", xx - 1.27, yf - 1.27, zt, xx + 1.27, yr + 1.27, zt + 8.5, M_BLACK, C_ELEC)
+kxc = (xl + xr) / 2
+kyc = (yf + yr) / 2 + 2.0
 zk = zt + 8.5 + 2.5
-box("ESP32-S3-DevKitC-1", kx0, yc - 12.75, zk, kx1, yc + 12.75, zk + 1.6, M_PCB, C_ELEC)
-box("Module WROOM", kx1 - 26, yc - 9, zk + 1.6, kx1 - 1, yc + 9, zk + 2.4, M_PCB, C_ELEC)
-box("Blindage WROOM", kx1 - 24, yc - 8, zk + 2.4, kx1 - 7.5, yc + 8, zk + 5.2, M_STEEL, C_ELEC)
-for i, dy in enumerate((-6, 6)):
-    box(f"USB-C carte {i+1}", kx0 - 1, yc + dy - 4.5, zk + 1.6, kx0 + 7, yc + dy + 4.5, zk + 4.8, M_STEEL, C_ELEC)
-# embases nappes
-for col, name in ((3, "LEDS"), (9, "SW A"), (15, "SW B"), (21, "OLED")):
-    x, yy = at(col + 1, 16.5)
-    box(f"Embase {name}", x - 5, yy - 4.4, zt, x + 5, yy + 4.4, zt + 9, M_BLACK, C_ELEC)
-# alim LEDs, optos, filtres
-x, yy = at(41.5, 3)
-cyl("Condensateur 470uF", x, yy, zt, zt + 12, 8, M_CAP, C_ELEC)
-for col, row, l in ((35, 2.5, 5), (35, 5, 5)):
-    x, yy = at(col + 2, row)
-    cyl("Diode/Resistance", x, yy, zt + 1, zt + 3, 2.2, M_WHITE, C_ELEC)
-for col in (36, 42):
-    x, yy = at(col + 0.5, 9.5)
-    box("PC817", x - 3.2, yy - 2.3, zt, x + 3.2, yy + 2.3, zt + 3.5, M_BLACK, C_ELEC)
-for col in (35, 40, 45):
-    x, yy = at(col + 1.5, 0.3)
-    box("Connecteur jack", x - 4, yy - 2.5, zt, x + 4, yy + 2.5, zt + 6, M_WHITE, C_ELEC)
+ky0, ky1 = kyc - 31.5, kyc + 31.5          # ky1 = bout USB (arrière)
+box("ESP32-S3-DevKitC-1", kxc - 12.75, ky0, zk, kxc + 12.75, ky1, zk + 1.6, M_PCB, C_ELEC)
+box("Module WROOM", kxc - 9, ky0 + 1, zk + 1.6, kxc + 9, ky0 + 26, zk + 2.4, M_PCB, C_ELEC)
+box("Blindage WROOM", kxc - 8, ky0 + 7.5, zk + 2.4, kxc + 8, ky0 + 24, zk + 5.2, M_STEEL, C_ELEC)
+usb_ports = {}
+for name, dx in (("USB", -6), ("COM", 6)):
+    box(f"USB-C carte {name}", kxc + dx - 4.5, ky1 - 7, zk + 1.6, kxc + dx + 4.5, ky1 + 1, zk + 4.8, M_STEEL, C_ELEC)
+    usb_ports[name] = Vector((kxc + dx, ky1 + 1, zk + 3.2))
 
-# nappes (simplifiées) entre la plaque et la façade
-def ribbon(name, pts, width=7.6):
+def part_at(name, col, row, w, h, ht, material, cyl_d=None):
+    x0, y0 = at(col, row); x1, y1 = at(col + w - 1, row + h - 1)
+    return box(name, x0 - 1.1, y1 - 1.1, zt, x1 + 1.1, y0 + 1.1, zt + ht, material, C_ELEC)
+
+emb = {}
+for col, row, name in ((19, 10.5, "LEDS"), (27, 19, "SW A"), (33, 19, "SW B"), (34, 3, "OLED")):
+    o = part_at(f"Embase {name}", col, row, 3, 2, 9, M_BLACK)
+    x, yy = at(col + 1, row + 0.5)
+    emb[name] = Vector((x, yy, zt + 9))
+for col, name in ((8, "KATANA"), (18, "EXP2"), (28, "EXP1")):
+    part_at(f"Connecteur {name}", col - 1.5, 0, 4, 1, 6, M_WHITE)
+for c in (3, 9):
+    part_at("PC817", c, 3, 2, 4, 3.5, M_BLACK)
+    part_at("Resistance 1k", c + 2.4, 3, 1, 4, 2.5, M_WHITE)
+for r in (3, 6):
+    part_at("Resistance 1k", 17, r, 4, 1, 2.5, M_WHITE)
+    part_at("Condensateur 100nF", 22, r, 1, 2, 5, M_CAP)
+    part_at("Resistance 100k", 24, r, 4, 1, 2.5, M_WHITE)
+part_at("1N5817", 3, 11, 5, 1, 2.5, M_BLACK)
+part_at("Resistance 330", 12, 11, 5, 1, 2.5, M_WHITE)
+x, yy = at(9.5, 11)
+cyl("Condensateur 470uF", x, yy, zt, zt + 12, 8, M_CAP, C_ELEC)
+
+# câbles (simplifiés)
+def cable(name, pts, width=7.6, round_d=None, material=None):
     cu = bpy.data.curves.new(name, "CURVE")
     cu.dimensions = "3D"
     sp = cu.splines.new("BEZIER")
@@ -388,23 +398,34 @@ def ribbon(name, pts, width=7.6):
     for bp, p in zip(sp.bezier_points, pts):
         bp.co = p
         bp.handle_left_type = bp.handle_right_type = "AUTO"
-    cu.extrude = width / 2
-    cu.bevel_depth = 0.0
-    cu.twist_mode = "Z_UP"
+    if round_d:
+        cu.bevel_depth = round_d / 2
+        cu.bevel_resolution = 3
+    else:
+        cu.extrude = width / 2
+        cu.twist_mode = "Z_UP"
     o = bpy.data.objects.new(name, cu)
     C_ELEC.objects.link(o)
-    o.data.materials.append(M_WHITE if "OLED" in name else mat(name, (0.55, 0.55, 0.6), rough=0.6))
+    o.data.materials.append(material or mat(name, (0.55, 0.55, 0.6), rough=0.6))
     return o
 
 def under_fac(x, y, dz=-6):
     yb = Y(y)
     return Vector((x, yb, Z_FRONT_TOP + yb * math.tan(THETA) - T_FAC + dz))
 
-ex = lambda col: at(col + 1, 16.5)
-x, yy = ex(3);  ribbon("Nappe LEDs", [(x, yy, zt + 9), (x + 8, yy - 12, zt + 14), under_fac(57.5, 82, -12)])
-x, yy = ex(9);  ribbon("Nappe switches A", [(x, yy, zt + 9), (x + 20, yy - 25, zt + 6), under_fac(150, 150, -40), under_fac(175, 140, -40)])
-x, yy = ex(15); ribbon("Nappe switches B", [(x, yy, zt + 9), (x + 40, yy, zt + 5), under_fac(230, 100, -40), under_fac(305, 78, -40)])
-x, yy = ex(21); ribbon("Nappe OLED", [(x, yy, zt + 9), (x + 6, yy + 25, zt + 14), under_fac(103, 46, -10)])
+up = Vector((0, 0, 6))
+cable("Nappe LEDs", [emb["LEDS"], emb["LEDS"] + Vector((0, 4, 10)), under_fac(57.5, 76, -12)])
+cable("Nappe switches A", [emb["SW A"], emb["SW A"] + Vector((10, -12, 6)), under_fac(150, 150, -40), under_fac(175, 142, -40)])
+cable("Nappe switches B", [emb["SW B"], emb["SW B"] + Vector((14, -14, 8)), under_fac(200, 135, -42), under_fac(240, 110, -42), under_fac(305, 78, -40)])
+cable("Nappe OLED", [emb["OLED"], emb["OLED"] + Vector((0, 10, 8)), under_fac(103, 43, -12)], material=M_WHITE)
+for name in ("USB", "COM"):
+    p0 = usb_ports[name]
+    p3 = Vector((REAR[name], D - WALL - 12, REAR_Z))
+    cable(f"Rallonge {name}", [p0, p0 + Vector((0, 14, 0)), p3 - Vector((0, 10, 0)), p3], round_d=4.5, material=M_BLACK)
+for name in ("KATANA", "EXP2", "EXP1"):
+    col = {"KATANA": 8, "EXP2": 18, "EXP1": 28}[name]
+    x, yy = at(col, 0)
+    cable(f"Cable {name}", [Vector((x, yy, zt + 6)), Vector((REAR[name], D - WALL - 28, REAR_Z))], round_d=3, material=M_WHITE)
 
 # ---------------------------------------------------------------- panneau arrière
 for name, x in REAR.items():
@@ -484,7 +505,7 @@ if os.environ.get("RENDER", "1") == "1":
     for o in fac_objs + [pivot]:
         if o.users_collection and o.users_collection[0] == C_FAC:
             o.hide_render = True
-    aim((200, -170, 520), (200, 95, 20), lens=40)
+    aim((150, -150, 380), (120, 120, 20), lens=35)
     scene.render.filepath = os.path.join(OUT, "rendu-interieur.png")
     bpy.ops.render.render(write_still=True)
     # arrière
