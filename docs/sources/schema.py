@@ -26,8 +26,8 @@ with schemdraw.Drawing(show=False) as d:
     pins = [elm.IcPin(name=n, side='left', anchorname=a) for n, a in reversed(left)] + \
            [elm.IcPin(name=n, side='right', anchorname=a) for n, a in reversed(right)]
     ic = d.add(elm.Ic(pins=pins, w=7, pinspacing=1.0, edgepadH=0.8).at((4, -15)).right())
-    lnets = {'p3v3': '+3V3', 'p5v': '+5V (VBUS)', 'gnd': 'GND', 'g4': 'SW1', 'g5': 'SW2', 'g6': 'SW3', 'g7': 'SW4', 'g8': 'SW5',
-             'g15': 'SW6', 'g16': 'SW7', 'g17': 'SW8', 'g18': 'SW9', 'g9': 'SW10'}
+    lnets = {'p3v3': '+3V3', 'p5v': '+5V (VBUS)', 'gnd': 'GND', 'g4': 'SW1', 'g5': 'SW2', 'g6': 'SW3', 'g7': 'SW4', 'g8': 'FN1',
+             'g15': 'SW5', 'g16': 'SW6', 'g17': 'SW7', 'g18': 'SW8', 'g9': 'FN2'}
     rnets = {'g10': 'libre', 'g11': 'OLED_SDA (MOSI)', 'g12': 'OLED_SCL (SCK)', 'g13': 'OLED_DC', 'g14': 'OLED_RES',
              'g40': 'LED_DATA', 'g1': 'EXP1', 'g2': 'EXP2', 'g41': 'KAT_A', 'g42': 'KAT_B', 'usb': 'embase USB-C panneau'}
     for a, n in lnets.items():
@@ -38,12 +38,13 @@ with schemdraw.Drawing(show=False) as d:
 
     # ===================== B. Footswitches =====================
     x0, y0 = 22, 2
-    T(d, (x0, y0), "B. Footswitches SPST momentanés (×10)")
+    T(d, (x0, y0), "B. Footswitches SPST momentanés : bloc SW1–SW8 + FN1, FN2")
     gp = ['GPIO4', 'GPIO5', 'GPIO6', 'GPIO7', 'GPIO8', 'GPIO15', 'GPIO16', 'GPIO17', 'GPIO18', 'GPIO9']
+    nm = ['SW1', 'SW2', 'SW3', 'SW4', 'FN1', 'SW5', 'SW6', 'SW7', 'SW8', 'FN2']
     for i in range(10):
         x = x0 + 1 + (i % 5) * 3.0
         y = y0 - 1.5 - (i // 5) * 6.5
-        d.add(elm.Dot(open=True).at((x, y)).label(f'SW{i+1}', loc='top', fontsize=9))
+        d.add(elm.Dot(open=True).at((x, y)).label(nm[i], loc='top', fontsize=9))
         sw = d.add(elm.Button().at((x, y)).down(2.5).label(gp[i], loc='bottom', fontsize=8, ofst=0.25))
         d.add(elm.Ground().at(sw.end))
     d.add(elm.Label().at((x0, y0 - 14.3)).label("Pull-up interne (INPUT_PULLUP) : aucune résistance.\nFils > 40 cm : 100 nF entre SWn et GND si parasites.", fontsize=9, halign='left', valign='top'))
@@ -63,7 +64,7 @@ with schemdraw.Drawing(show=False) as d:
 
     # ===================== D. LEDs WS2812 =====================
     x0, y0 = 0, -18
-    T(d, (x0, y0), "D. LEDs WS2812D-F5 (×10, chaînées SW1 → SW10)")
+    T(d, (x0, y0), "D. LEDs WS2812D-F5 (×10, chaîne : FN1 → FN2 → SW1…SW4 → SW8…SW5)")
     p5 = d.add(elm.Dot(open=True).at((x0 + 0.5, y0 - 2)).label('+5V (VBUS)', loc='left', fontsize=9))
     dio = d.add(elm.Schottky().at(p5.center).right(3).label('1N5817', loc='top', fontsize=9))
     vled = dio.end
@@ -75,10 +76,10 @@ with schemdraw.Drawing(show=False) as d:
     rr = d.add(elm.Resistor().at(dat.center).right(3).label('330 Ω', fontsize=9))
     prev_dout = rr.end
     xs = [x0 + 9, x0 + 15.5, None, x0 + 25]
-    labels = ['LED1', 'LED2', None, 'LED10']
+    labels = ['FN1', 'FN2', None, 'SW5']
     for k, (xl, lab) in enumerate(zip(xs, labels)):
         if xl is None:
-            d.add(elm.Label().at((x0 + 21.2, y0 - 7)).label('…  LED3 … LED9  …', fontsize=10))
+            d.add(elm.Label().at((x0 + 21.2, y0 - 7)).label('…  SW1 … SW4, SW8 … SW6  …', fontsize=10))
             prev_dout = None
             continue
         led = d.add(elm.Ic(pins=[elm.IcPin(name='DIN', side='left', anchorname='din'),

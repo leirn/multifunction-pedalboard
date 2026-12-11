@@ -2,20 +2,17 @@
 
 ## Écran
 
-L'OLED affiche en gros la dernière action (lisible depuis la position debout), la banque en haut, l'état des 10 switches en bas (deux rangées, comme sur le pédalier) et le dernier message MIDI.
+L'OLED affiche en gros la dernière action (lisible depuis la position debout), la banque en haut, l'état des 8 switches du bloc en bas (deux rangées, comme sur le pédalier) et le dernier message MIDI.
 Après 5 minutes sans appui, la luminosité baisse pour éviter le marquage ; n'importe quel switch la rétablit.
 
 ## Menu de démarrage
 
-À la mise sous tension, l'écran affiche les modes et les LEDs de SW1 à SW3 s'allument :
+À la mise sous tension, l'écran affiche les modes :
 
-| Switch | Mode |
-|---|---|
-| SW1 | USB MIDI + Bluetooth |
-| SW2 | Katana |
-| SW3 | Calibration des pédales d'expression |
+- **FN1** fait défiler, **FN2** valide ;
+- raccourcis directs : **SW1** USB MIDI + Bluetooth, **SW2** Katana, **SW3** Calibration.
 
-**SW10 maintenu 3 s** : retour au menu depuis n'importe quel mode (le pédalier redémarre).
+**FN2 maintenu 3 s** : retour au menu depuis n'importe quel mode (le pédalier redémarre).
 
 ## Mode USB MIDI + Bluetooth
 
@@ -26,13 +23,14 @@ Le pédalier apparaît comme **« Pedalier S3 »** en USB MIDI et en Bluetooth M
 
 ### Banques
 
-**SW10 maintenu 0,6 s** : banque suivante. SW10 en appui court déclenche son action normale (au relâchement).
+**FN1** : banque précédente, **FN2** (appui court) : banque suivante. Les 8 switches du bloc d'action agissent selon la banque :
 
-| Banque | SW1–SW5 (rangée avant) | SW6–SW10 (rangée arrière) |
+| Banque | SW1–SW4 (rangée avant) | SW5–SW8 (rangée arrière) |
 |---|---|---|
-| RACKSPACES | PC 0–4 (Metallica, Bodom, Gary Moore, Green Day, GNR) | PC 5–9 (Pink Floyd, Ozzy, Pantera, Steve Vai, Van Halen) |
-| DUO | Guitare 1 : Clean / Sat / Solo (CC20–22, exclusifs), Boost (CC23), FX (CC24) | Guitare 2 : CC30–32, Boost CC33, FX CC34 |
-| EFFETS | Delay, Reverb, Chorus (CC40–42), Tap (CC43, momentané), Wah (CC44) | CC45–49 |
+| RIGS 1 | PC 0–3 : Metallica, Bodom, Gary Moore, Green Day | PC 4–7 : GNR, Pink Floyd, Ozzy, Pantera |
+| RIGS 2 | PC 8–11 : Steve Vai, Van Halen, libres | PC 12–15 : libres |
+| DUO | Guitare 1 : Clean / Sat / Solo (CC20–22, exclusifs), Boost (CC23) | Guitare 2 : CC30–32, Boost CC33 |
+| EFFETS | Delay, Reverb, Chorus (CC40–42), Tap (CC43, momentané) | Wah, Octave, Looper, Mute (CC44–47) |
 
 Les banques se modifient dans `firmware/pedalboard/banks.h`.
 
@@ -43,7 +41,9 @@ Types d'action et couleur des LEDs / cases :
 | `PC` | bleu | Program Change, un seul actif dans la banque |
 | `CC_TOGGLE` | vert | 127 / 0 à chaque appui |
 | `CC_RADIO` | orange | 127 sur ce switch, 0 sur les autres du même groupe |
-| `CC_MOMENT` | violet | 127 à l'appui, 0 au relâchement (pas sur SW10) |
+| `CC_MOMENT` | violet | 127 à l'appui, 0 au relâchement |
+
+Les LEDs de FN1 et FN2 restent en blanc atténué.
 
 ### Gig Performer
 
@@ -62,7 +62,7 @@ Le pédalier se comporte comme un footswitch Boss FS-6/FS-7 en mode FS-5L, branc
 |---|---|
 | SW1 | bascule BANK A / BANK B |
 | SW2 | bascule CH1 / CH2 |
-| SW6 – SW9 | sélection directe A-CH1, A-CH2, B-CH1, B-CH2 |
+| SW5 – SW8 | sélection directe A-CH1, A-CH2, B-CH1, B-CH2 |
 
 L'ampli ne renvoie pas son état. Le pédalier suppose **BANK A / CH1 au démarrage** ; si l'affichage et l'ampli ne correspondent plus, utiliser SW1 / SW2 pour les remettre d'accord.
 
@@ -70,6 +70,6 @@ L'ampli ne renvoie pas son état. Le pédalier suppose **BANK A / CH1 au démarr
 
 1. Choisir SW3 au démarrage.
 2. Amener chaque pédale branchée en butée basse puis en butée haute.
-3. **SW1** enregistre, **SW10** annule. Une pédale dont la course n'a pas été parcourue (ou absente) est désactivée.
+3. **FN2** enregistre, **FN1** annule. Une pédale dont la course n'a pas été parcourue (ou absente) est désactivée.
 
 La calibration est conservée en flash.

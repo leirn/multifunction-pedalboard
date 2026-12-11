@@ -29,8 +29,9 @@ Schéma électrique complet : [PDF](schema-electrique.pdf) · [SVG](schema-elect
 
 | Fonction | GPIO | Remarque |
 |---|---|---|
-| SW1 … SW5 | 4, 5, 6, 7, 8 | rangée avant, de gauche à droite |
-| SW6 … SW10 | 15, 16, 17, 18, 9 | rangée arrière ; SW10 = touche de fonction |
+| SW1 … SW4 | 4, 5, 6, 7 | bloc d'action, rangée avant (gauche → droite) |
+| SW5 … SW8 | 15, 16, 17, 18 | bloc d'action, rangée arrière |
+| FN1, FN2 | 8, 9 | sous l'écran : défiler / valider, banque − / + |
 | Écran CS | — | relié à GND sur le module (GPIO 10 libre) |
 | Écran SDA (MOSI) | 11 | |
 | Écran SCL (CLK) | 12 | |
@@ -78,10 +79,10 @@ Si l'image est décalée de quelques pixels, remplacer `NONAME0` par `NONAME2` d
                 │
 GND ────────────┴── GND LEDs
 
-GPIO 40 ── 330 Ω ── DIN LED1 → DOUT LED1 ── DIN LED2 → … → LED10
+GPIO 40 ── 330 Ω ── DIN LED1 → DOUT LED1 ── DIN LED2 → … (10 LEDs)
 ```
 
-- Chaîne dans l'ordre SW1 → SW10.
+- Chaîne en serpentin pour des fils courts : FN1 → FN2 → SW1 → SW2 → SW3 → SW4 → SW8 → SW7 → SW6 → SW5 (ordre défini par `LED_CHAIN_POS` dans `config.h`).
 - Un 100 nF au plus près de chaque LED, entre + et GND.
 - Abaisser l'alimentation à ~4,6 V permet au signal 3,3 V de l'ESP32 d'être reconnu de façon fiable.
 - Si rouge et vert sont inversés, passer `LED_TYPE` à `NEO_RGB` dans `config.h`.
@@ -119,8 +120,8 @@ Une extrémité reste enfichée sur une embase mâle 2 × 3 de la plaque, l'autr
 
 | Nappe | Fil 1 | Fil 2 | Fil 3 | Fil 4 | Fil 5 | Fil 6 |
 |---|---|---|---|---|---|---|
-| 1 — switches avant | SW1 | SW2 | SW3 | SW4 | SW5 | GND |
-| 2 — switches arrière | SW6 | SW7 | SW8 | SW9 | SW10 | GND |
+| 1 — switches avant gauche | FN1 | FN2 | SW1 | SW2 | SW3 | GND |
+| 2 — switches droite | SW4 | SW5 | SW6 | SW7 | SW8 | GND |
 | 3 — LEDs | +VLED | +VLED | DATA | GND | GND | — |
 | 4 — OLED | GND | VCC (3V3) | SCL | SDA | RES | DC |
 | 5 — expression | EXP1 (Tip) | EXP2 (Tip) | +3V3 (Ring) | GND (Sleeve) | — | — |

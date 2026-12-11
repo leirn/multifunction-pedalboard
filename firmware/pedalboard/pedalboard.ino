@@ -2,11 +2,15 @@
   Pédalier multifonction — ESP32-S3-DevKitC-1 N16R8
   https://github.com/leirn/multifunction-pedalboard
 
+  Façade : écran en haut à gauche, FN1 et FN2 dessous, bloc d'action 4 x 2 à droite.
+
   Au démarrage, l'écran demande le mode :
-    SW1 = USB MIDI + Bluetooth (Gig Performer, DAW…)
-    SW2 = Katana (prise FOOT CONTROL)
-    SW3 = Calibration des pédales d'expression
-  Dans tous les modes, SW10 maintenu 3 s ramène au menu.
+    FN1 = défiler, FN2 = valider (ou raccourcis : SW1 / SW2 / SW3)
+    - USB MIDI + Bluetooth (Gig Performer, DAW…)
+    - Katana (prise FOOT CONTROL)
+    - Calibration des pédales d'expression
+  En jeu : FN1 = banque précédente, FN2 = banque suivante.
+  Dans tous les modes, FN2 maintenu 3 s ramène au menu.
 
   Réglages Arduino IDE et câblage : voir README.md et docs/.
 */
@@ -36,16 +40,23 @@ const Display::MenuItem MENU[] = {
   {"SW3", "CALIBRATION", COL_VIOLET},
 };
 constexpr uint8_t MENU_SIZE = sizeof(MENU) / sizeof(MENU[0]);
+uint8_t menuSel = 0;
 
-// SW10 (SW_FN) agit au relâchement (appui court), car son appui long a d'autres usages.
+// FN2 agit au relâchement (appui court), car son maintien ramène au menu.
+// Tous les autres switches agissent à l'appui.
 bool shortPress(uint8_t i) {
-  if (i == SW_FN) return events[i] == BtnEvent::Release && !buttons.wasLong(i);
+  if (i == SW_FN2) return events[i] == BtnEvent::Release && !buttons.wasLong(i);
   return events[i] == BtnEvent::Press;
+}
+
+void setFnLeds() {
+  Leds::set(SW_FN1, COL_WHITE, false);
+  Leds::set(SW_FN2, COL_WHITE, false);
 }
 
 // ======================= Mode USB MIDI + Bluetooth =======================
 uint8_t bankIdx = 0;
-bool active[NB_BANKS][NUM_SWITCHES] = {};
+bool active[NB_BANKS][NUM_ACTION] = {};
 const char* lastLabel = nullptr;   // dernière action, affichée en gros
 
 void pcPress(uint8_t i) {
@@ -55,7 +66,7 @@ void pcPress(uint8_t i) {
   lastLabel = p.label;
   switch (p.kind) {
     case PC:
-      for (uint8_t j = 0; j < NUM_SWITCHES; j++) if (b.pads[j].kind == PC) st[j] = false;
+      for (uint8_t j = 0; j < NUM_ACTION; j++) if (b.pads[j].kind == PC) st[j] = false;
       st[i] = true;
       MidiOut::pc(b.channel, p.num);
       break;
@@ -68,7 +79,7 @@ void pcPress(uint8_t i) {
       MidiOut::cc(b.channel, p.num, 127);
       break;
     case CC_RADIO:
-      for (uint8_t j = 0; j < NUM_SWITCHES; j++)
+      for (uint8_t j = 0; j < NUM_ACTION; j++)
         if (j != i && st[j] && b.pads[j].kind == CC_RADIO && b.pads[j].group == p.group) {
           st[j] = false;
           MidiOut::cc(b.channel, b.pads[j].num, 0);
@@ -87,16 +98,19 @@ void pcRelease(uint8_t i) {
   }
 }
 
+void changeBank(int delta) {
+  bankIdx = (bankIdx + NB_BANKS + delta) % NB_BANKS;
+  lastLabel = nullptr;
+  dirty = true;
+}
+
 void handlePc() {
-  for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
-    if (i == SW_FN) {
-      if (events[i] == BtnEvent::LongPress) { bankIdx = (bankIdx + 1) % NB_BANKS; lastLabel = nullptr; dirty = true; }
-      if (shortPress(i)) { pcPress(i); pcRelease(i); }
-    } else {
-      if (events[i] == BtnEvent::Press) pcPress(i);
-      if (events[i] == BtnEvent::Release) pcRelease(i);
-    }
+  for (uint8_t i = 0; i < NUM_ACTION; i++) {
+    if (events[i] == BtnEvent::Press) pcPress(i);
+    if (events[i] == BtnEvent::Release) pcRelease(i);
   }
+  if (shortPress(SW_FN1)) changeBank(-1);
+  if (shortPress(SW_FN2)) changeBank(+1);
   for (uint8_t e = 0; e < NUM_EXP; e++) {
     uint8_t v;
     if (Expression::consume(e, v)) MidiOut::cc(EXP_CHANNEL, EXP_CC[e], v);
@@ -106,11 +120,12 @@ void handlePc() {
 
 void renderPc() {
   const Bank& b = BANKS[bankIdx];
-  bool states[NUM_SWITCHES];
-  for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
+  bool states[NUM_ACTION];
+  for (uint8_t i = 0; i < NUM_ACTION; i++) {
     states[i] = active[bankIdx][i];
     Leds::set(i, kindColor(b.pads[i].kind), states[i]);
   }
+  setFnLeds();
   char title[24];
   snprintf(title, sizeof(title), "%s %u/%u", b.name, bankIdx + 1, NB_BANKS);
   Display::drawStatus(title, MidiOut::usbConnected(), MidiOut::bleConnected(),
@@ -119,14 +134,14 @@ void renderPc() {
 
 // ======================= Mode Katana (prise FOOT CONTROL) =======================
 // SW1 = bascule BANK A/B, SW2 = bascule CH1/CH2 (servent aussi à se resynchroniser)
-// SW6..SW9 = sélection directe A1, A2, B1, B2 ; SW10 = touche de fonction uniquement
+// SW5..SW8 = sélection directe A1, A2, B1, B2
 void handleKatana() {
   const uint8_t direct[4][2] = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
-  for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
-    if (!shortPress(i)) continue;
+  for (uint8_t i = 0; i < NUM_ACTION; i++) {
+    if (events[i] != BtnEvent::Press) continue;
     if (i == 0) KatanaFC::toggleBank();
     else if (i == 1) KatanaFC::toggleChannel();
-    else if (i >= 5 && i <= 8) KatanaFC::select(direct[i - 5][0], direct[i - 5][1]);
+    else if (i >= 4) KatanaFC::select(direct[i - 4][0], direct[i - 4][1]);
     else continue;
     dirty = true;
   }
@@ -135,49 +150,55 @@ void handleKatana() {
 void renderKatana() {
   static const char* names[4] = {"A1", "A2", "B1", "B2"};
   uint8_t sel = KatanaFC::bank() * 2 + KatanaFC::channel();
-  bool states[NUM_SWITCHES] = {};
-  for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
-    states[i] = (i >= 5 && i <= 8 && i - 5 == sel);
-    if (i < 2)                Leds::set(i, COL_BLUE, false);    // bascules BANK / CH
-    else if (i >= 5 && i <= 8) Leds::set(i, COL_ORANGE, states[i]);
-    else                      Leds::setLevel(i, 0, 0);          // SW3-5 et SW10 inutilisés
+  bool states[NUM_ACTION] = {};
+  for (uint8_t i = 0; i < NUM_ACTION; i++) {
+    states[i] = (i >= 4 && i - 4 == sel);
+    if (i < 2)       Leds::set(i, COL_BLUE, false);    // bascules BANK / CH
+    else if (i < 4)  Leds::setLevel(i, 0, 0);          // SW3 et SW4 inutilisés
+    else             Leds::set(i, COL_ORANGE, states[i]);
   }
-  Display::drawStatus("KATANA", false, false, names[sel], states, "1:BANK 2:CH 6-9:direct");
+  Leds::setLevel(SW_FN1, 0, 0);
+  Leds::set(SW_FN2, COL_WHITE, false);
+  Display::drawStatus("KATANA", false, false, names[sel], states, "1:BANK 2:CH 5-8:direct");
 }
 
 // ======================= Mode calibration =======================
 void handleCalibration() {
-  if (events[0] == BtnEvent::Press) { Expression::calSave(); mode = Mode::Menu; dirty = true; }
-  else if (shortPress(SW_FN))         { Expression::calCancel(); mode = Mode::Menu; dirty = true; }
+  if (shortPress(SW_FN2))      { Expression::calSave(); mode = Mode::Menu; dirty = true; }
+  else if (shortPress(SW_FN1)) { Expression::calCancel(); mode = Mode::Menu; dirty = true; }
   else if (millis() - lastCalDraw > 66) dirty = true;   // ~15 images/s
 }
 
 void renderCalibration() {
   lastCalDraw = millis();
   Leds::clear();
-  Leds::set(0, COL_GREEN, true);
-  Leds::set(SW_FN, COL_RED, true);
+  Leds::set(SW_FN1, COL_RED, true);
+  Leds::set(SW_FN2, COL_GREEN, true);
   Display::drawCalibration();
 }
 
 // ======================= Menu =======================
-void enterMode(Mode m) {
-  mode = m;
+void enterMode(uint8_t item) {
   dirty = true;
-  if (m == Mode::Pc) MidiOut::begin();
-  if (m == Mode::Calibration) Expression::calStart();
+  switch (item) {
+    case 0: mode = Mode::Pc; MidiOut::begin(); break;
+    case 1: mode = Mode::Katana; break;
+    case 2: mode = Mode::Calibration; Expression::calStart(); break;
+  }
 }
 
 void handleMenu() {
-  if (events[0] == BtnEvent::Press) enterMode(Mode::Pc);
-  else if (events[1] == BtnEvent::Press) enterMode(Mode::Katana);
-  else if (events[2] == BtnEvent::Press) enterMode(Mode::Calibration);
+  for (uint8_t i = 0; i < MENU_SIZE; i++)            // raccourcis SW1..SW3
+    if (events[i] == BtnEvent::Press) { enterMode(i); return; }
+  if (events[SW_FN1] == BtnEvent::Press) { menuSel = (menuSel + 1) % MENU_SIZE; dirty = true; }
+  if (shortPress(SW_FN2)) enterMode(menuSel);
 }
 
 void renderMenu() {
   Leds::clear();
-  for (uint8_t i = 0; i < MENU_SIZE; i++) Leds::set(i, MENU[i].color, true);
-  Display::drawMenu(MENU, MENU_SIZE);
+  for (uint8_t i = 0; i < MENU_SIZE; i++) Leds::set(i, MENU[i].color, i == menuSel);
+  setFnLeds();
+  Display::drawMenu(MENU, MENU_SIZE, menuSel);
 }
 
 // ======================= Setup / loop =======================
@@ -192,6 +213,7 @@ void setup() {
 void loop() {
   buttons.update(events);
   Expression::update();
+  KatanaFC::update();
 
   // Veille de l'écran OLED après quelques minutes sans appui (évite le marquage)
   bool activity = false;
@@ -203,10 +225,9 @@ void loop() {
     dimmed = true;
     Display::setDim(true);
   }
-  KatanaFC::update();
 
-  // SW_FN maintenu 3 s : retour au menu. Redémarrage complet, l'USB ne pouvant pas changer de rôle à chaud.
-  if (mode != Mode::Menu && buttons.heldMs(SW_FN) >= MENU_HOLD_MS) ESP.restart();
+  // FN2 maintenu 3 s : retour au menu. Redémarrage complet, l'USB ne pouvant pas changer de rôle à chaud.
+  if (mode != Mode::Menu && buttons.heldMs(SW_FN2) >= MENU_HOLD_MS) ESP.restart();
 
   switch (mode) {
     case Mode::Menu:        handleMenu(); break;

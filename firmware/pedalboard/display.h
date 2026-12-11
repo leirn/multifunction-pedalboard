@@ -7,11 +7,11 @@ namespace Display {
   struct MenuItem { const char* sw; const char* label; uint32_t color; };
 
   void begin();
-  void drawMenu(const MenuItem* items, uint8_t n);
+  void drawMenu(const MenuItem* items, uint8_t n, uint8_t selected);
   // title : banque / mode ; big : action en gros, lisible de loin ;
-  // states : état des switches (2 rangées comme sur le pédalier) ; footer : détail
+  // states : état des 8 switches du bloc (2 rangées comme sur le pédalier) ; footer : détail
   void drawStatus(const char* title, bool usb, bool bt, const char* big,
-                  const bool states[NUM_SWITCHES], const char* footer);
+                  const bool states[NUM_ACTION], const char* footer);
   void drawCalibration();
   void setDim(bool dim);   // veille anti-marquage
 }

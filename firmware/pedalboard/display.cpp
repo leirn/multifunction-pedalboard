@@ -23,7 +23,7 @@ namespace Display {
 
   void setDim(bool dim) { oled.setContrast(dim ? OLED_CONTRAST_DIM : OLED_CONTRAST); }
 
-  void drawMenu(const MenuItem* items, uint8_t n) {
+  void drawMenu(const MenuItem* items, uint8_t n, uint8_t selected) {
     oled.clearBuffer();
     oled.setFont(u8g2_font_6x10_tf);
     oled.drawStr(0, 9, "Choisir le mode");
@@ -32,15 +32,19 @@ namespace Display {
     oled.drawHLine(0, 11, 128);
     oled.setFont(u8g2_font_7x13B_tf);
     for (uint8_t i = 0; i < n; i++) {
-      int y = 26 + i * 15;
-      oled.drawStr(0, y, items[i].sw);
-      oled.drawStr(30, y, items[i].label);
+      int y = 24 + i * 13;
+      if (i == selected) { oled.drawBox(0, y - 11, 128, 13); oled.setDrawColor(0); }
+      oled.drawStr(2, y, items[i].sw);
+      oled.drawStr(32, y, items[i].label);
+      oled.setDrawColor(1);
     }
+    oled.setFont(u8g2_font_5x7_tf);
+    oled.drawStr(0, 63, "FN1 defiler  FN2 valider");
     oled.sendBuffer();
   }
 
   void drawStatus(const char* title, bool usb, bool bt, const char* big,
-                  const bool states[NUM_SWITCHES], const char* footer) {
+                  const bool states[NUM_ACTION], const char* footer) {
     oled.clearBuffer();
 
     // En-tête : banque + connexions
@@ -56,9 +60,9 @@ namespace Display {
     centered(big, 38);
 
     // État des switches : rangée arrière en haut, rangée avant en bas
-    const int w = 128 / SW_PER_ROW;
-    for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
-      int x = (i % SW_PER_ROW) * w + 1, y = (i < SW_PER_ROW) ? 50 : 43;
+    const int w = 128 / ACTION_PER_ROW;
+    for (uint8_t i = 0; i < NUM_ACTION; i++) {
+      int x = (i % ACTION_PER_ROW) * w + 1, y = (i < ACTION_PER_ROW) ? 50 : 43;
       if (states[i]) oled.drawBox(x, y, w - 2, 5);
       else           oled.drawFrame(x, y, w - 2, 5);
     }
@@ -91,7 +95,7 @@ namespace Display {
       oled.drawBox(max(bx, xr - 1), y - 2, 3, bh + 4);
       oled.drawStr(112, y + 7, Expression::calValid(i) ? "OK" : "--");
     }
-    oled.drawStr(0, 63, "SW1 enregistrer  SW10 annuler");
+    oled.drawStr(0, 63, "FN2 enregistrer  FN1 annuler");
     oled.sendBuffer();
   }
 }

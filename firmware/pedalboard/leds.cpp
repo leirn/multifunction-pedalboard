@@ -15,7 +15,7 @@ namespace {
 
 namespace Leds {
   void begin() { strip.begin(); strip.clear(); strip.show(); }
-  void setLevel(uint8_t i, uint32_t rgb, uint8_t level) { strip.setPixelColor(i, scale(rgb, level)); }
+  void setLevel(uint8_t i, uint32_t rgb, uint8_t level) { strip.setPixelColor(LED_CHAIN_POS[i], scale(rgb, level)); }
   void set(uint8_t i, uint32_t rgb, bool on) { setLevel(i, rgb, on ? LED_LEVEL_ON : LED_LEVEL_OFF); }
   void clear() { strip.clear(); }
   void show() { strip.show(); }
