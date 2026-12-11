@@ -1,6 +1,6 @@
 # Pédalier multifonction
 
-Pédalier DIY à 8 footswitches basé sur un **ESP32-S3**, avec écran couleur, LEDs d'état et deux entrées pour pédales d'expression.
+Pédalier DIY à 8 footswitches basé sur un **ESP32-S3**, avec écran OLED, LEDs d'état et deux entrées pour pédales d'expression.
 
 Il sert à :
 
@@ -30,7 +30,7 @@ Détail de l'utilisation : [docs/utilisation.md](docs/utilisation.md).
 |---|---|
 | Microcontrôleur | ESP32-S3-DevKitC-1 **N16R8** |
 | Footswitches | 8 × SPST momentanés « soft touch » 2 broches (GUUZI) |
-| Écran | Waveshare 1,9" LCD 170×320, ST7789, SPI |
+| Écran | OLED 2,42" 128×64, SSD1309, SPI (DIYmore) |
 | LEDs | 8 × WS2812D-F5 (5 mm, adressables) |
 | Expression | 2 × jack 6,35 mm stéréo |
 | Katana | 1 × jack 6,35 mm stéréo + 2 optocoupleurs PC817 |
@@ -51,7 +51,7 @@ Arduino IDE 2 avec le **core esp32 4.x** (Espressif, la bibliothèque BLE a chan
 | Flash Size | 16MB |
 | PSRAM | OPI PSRAM |
 
-Bibliothèques : *Adafruit ST7735 and ST7789 Library*, *Adafruit GFX Library*, *Adafruit NeoPixel*.
+Bibliothèques : *U8g2*, *Adafruit NeoPixel*.
 
 Ouvrir `firmware/pedalboard/pedalboard.ino`, **téléverser par le port USB-C « COM »**, puis brancher l'ordinateur sur le port **« USB »** pour jouer.
 

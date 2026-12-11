@@ -6,7 +6,7 @@ Structure bois, façade en aluminium composite (type Dibond) 3 mm.
 
 ```
  ┌──────────────────────────────┐
- │        [ écran 1,9" ]        │  ← zone écran ~50 mm
+ │        [ OLED 2,42" ]        │  ← zone écran ~50 mm
  │   ○      ○      ○      ○     │  ← LEDs, 25–30 mm au-dessus des switches
  │   ●      ●      ●      ●     │  SW5–SW8
  │                              │  ↕ 90–100 mm
@@ -24,7 +24,7 @@ Structure bois, façade en aluminium composite (type Dibond) 3 mm.
 - Façade à peine inclinée : ~45 mm à l'avant, ~55 mm à l'arrière (hors patins de 4 mm).
 - Budget en hauteur à la rangée arrière : patins 4 + caisse ~52 + switch au-dessus de la façade ~22 ≈ 78 mm. **À revérifier avec la hauteur réelle des switches** au-dessus de l'écrou.
 - Hauteur intérieure ≥ 40 mm sous la façade (corps + cosses des switches ≈ 30–35 mm, à vérifier).
-- Écran : module de **50 × 27 mm** (circuit) ; entraxe des trous et position de la zone active à relever.
+- Écran : OLED 2,42", partie écran **63 × 40 mm**, **4 trous de fixation à 67 × 38,5 mm d'entraxe** (vis à travers la façade).
 
 ## Panneau arrière
 
@@ -40,7 +40,7 @@ Structure bois, façade en aluminium composite (type Dibond) 3 mm.
 - 3 mm minimum ; ajouter une **traverse bois entre les deux rangées** pour qu'elle ne fléchisse pas.
 - Trous de 12 mm au foret étagé, vitesse lente, film de protection laissé en place.
 - LEDs : trous de 5 mm (ou au diamètre des clips).
-- Fenêtre écran : avant-trou, scie sauteuse lame fine, finition à la lime ; plexi 2 mm collé derrière ; écran fixé par ses 4 trous sur entretoises.
+- Fenêtre écran : avant-trou, scie sauteuse lame fine, finition à la lime ; plexi 2 mm derrière ; écran fixé par ses 4 trous (vis M2/M2,5 et entretoises) à travers la façade.
 
 ### Structure bois
 

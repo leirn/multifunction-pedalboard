@@ -2,7 +2,7 @@
 #pragma once
 #include <Arduino.h>
 
-#define FW_VERSION "0.3.0"
+#define FW_VERSION "0.4.0"
 
 constexpr const char* DEVICE_NAME = "Pedalier S3";   // nom USB et Bluetooth
 
@@ -13,15 +13,16 @@ constexpr uint16_t DEBOUNCE_MS   = 15;
 constexpr uint16_t LONG_PRESS_MS = 600;    // SW8 maintenu : banque suivante
 constexpr uint16_t MENU_HOLD_MS  = 3000;   // SW8 maintenu : retour au menu (redémarrage)
 
-// ---------- Écran Waveshare 1,9" ST7789 170x320 (SPI) ----------
-constexpr int8_t  PIN_TFT_MOSI = 11;
-constexpr int8_t  PIN_TFT_SCLK = 12;
-constexpr int8_t  PIN_TFT_CS   = 10;
-constexpr int8_t  PIN_TFT_DC   = 13;
-constexpr int8_t  PIN_TFT_RST  = 14;
-constexpr int8_t  PIN_TFT_BL   = 21;
-constexpr uint8_t TFT_BACKLIGHT = 255;     // 0..255
-constexpr uint8_t TFT_ROTATION  = 1;       // 1 = paysage, 3 = paysage retourné
+// ---------- Écran OLED 2,42" SSD1309 128x64 (SPI) ----------
+constexpr int8_t  PIN_OLED_MOSI = 11;      // SDA sur le module
+constexpr int8_t  PIN_OLED_SCLK = 12;      // SCL sur le module
+constexpr int8_t  PIN_OLED_CS   = 10;
+constexpr int8_t  PIN_OLED_DC   = 13;
+constexpr int8_t  PIN_OLED_RST  = 14;
+constexpr bool    OLED_FLIP     = false;   // true = image retournée de 180°
+constexpr uint8_t OLED_CONTRAST     = 255; // luminosité normale
+constexpr uint8_t OLED_CONTRAST_DIM = 8;   // veille
+constexpr uint32_t OLED_DIM_AFTER_MS = 5UL * 60 * 1000;   // veille après 5 min sans appui (anti-marquage)
 
 // ---------- LEDs WS2812 (une au-dessus de chaque switch, chaînées) ----------
 constexpr uint8_t PIN_LEDS = 40;
@@ -51,6 +52,3 @@ constexpr uint32_t COL_RED    = 0xF82020;
 constexpr uint32_t COL_GREY   = 0x505050;
 constexpr uint32_t COL_WHITE  = 0xFFFFFF;
 
-constexpr uint16_t rgb565(uint32_t c) {
-  return ((c >> 8) & 0xF800) | ((c >> 5) & 0x07E0) | ((c >> 3) & 0x001F);
-}

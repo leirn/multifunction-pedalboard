@@ -1,104 +1,95 @@
 #include "display.h"
 #include "expression.h"
 #include <SPI.h>
-#include <Adafruit_GFX.h>
-#include <Adafruit_ST7789.h>
+#include <U8g2lib.h>
 
 namespace {
-  constexpr int W = 320, H = 170;
-  Adafruit_ST7789 tft(&SPI, PIN_TFT_CS, PIN_TFT_DC, PIN_TFT_RST);
-  GFXcanvas16* canvas = nullptr;            // tampon complet : pas de scintillement
+  // Si l'image est décalée de quelques pixels, essayer la variante NONAME2.
+  U8G2_SSD1309_128X64_NONAME0_F_4W_HW_SPI oled(OLED_FLIP ? U8G2_R2 : U8G2_R0,
+                                               PIN_OLED_CS, PIN_OLED_DC, PIN_OLED_RST);
 
-  void text(const char* s, int x, int y, uint8_t size, uint32_t color) {
-    canvas->setTextSize(size);
-    canvas->setTextColor(rgb565(color));
-    canvas->setCursor(x, y);
-    canvas->print(s);
+  void centered(const char* s, int y) {
+    oled.drawStr((128 - oled.getStrWidth(s)) / 2, y, s);
   }
-
-  void textCentered(const char* s, int cx, int y, uint8_t size, uint32_t color) {
-    int w = strlen(s) * 6 * size - size;
-    text(s, cx - w / 2, y, size, color);
-  }
-
-  void flush() { tft.drawRGBBitmap(0, 0, canvas->getBuffer(), W, H); }
 }
 
 namespace Display {
   void begin() {
-    ledcAttach(PIN_TFT_BL, 5000, 8);
-    ledcWrite(PIN_TFT_BL, TFT_BACKLIGHT);
-    SPI.begin(PIN_TFT_SCLK, -1, PIN_TFT_MOSI, PIN_TFT_CS);
-    tft.init(170, 320);                       // gère le décalage du 1,9" 170x320
-    tft.setSPISpeed(40000000);
-    tft.setRotation(TFT_ROTATION);
-    canvas = new GFXcanvas16(W, H);
-    canvas->setTextWrap(false);
+    SPI.begin(PIN_OLED_SCLK, -1, PIN_OLED_MOSI, PIN_OLED_CS);
+    oled.begin();
+    oled.setContrast(OLED_CONTRAST);
   }
+
+  void setDim(bool dim) { oled.setContrast(dim ? OLED_CONTRAST_DIM : OLED_CONTRAST); }
 
   void drawMenu(const MenuItem* items, uint8_t n) {
-    canvas->fillScreen(0);
-    text("Choisir le mode", 4, 4, 2, COL_WHITE);
-    text("v" FW_VERSION, W - 40, 8, 1, COL_GREY);
-    canvas->drawFastHLine(0, 22, W, rgb565(COL_GREY));
+    oled.clearBuffer();
+    oled.setFont(u8g2_font_6x10_tf);
+    oled.drawStr(0, 9, "Choisir le mode");
+    oled.setFont(u8g2_font_5x7_tf);
+    oled.drawStr(128 - oled.getStrWidth("v" FW_VERSION), 8, "v" FW_VERSION);
+    oled.drawHLine(0, 11, 128);
+    oled.setFont(u8g2_font_7x13B_tf);
     for (uint8_t i = 0; i < n; i++) {
-      int y = 30 + i * 46;
-      canvas->drawRoundRect(2, y, W - 4, 40, 6, rgb565(items[i].color));
-      text(items[i].sw, 12, y + 13, 2, items[i].color);
-      text(items[i].label, 70, y + 13, 2, COL_WHITE);
+      int y = 26 + i * 15;
+      oled.drawStr(0, y, items[i].sw);
+      oled.drawStr(30, y, items[i].label);
     }
-    flush();
+    oled.sendBuffer();
   }
 
-  void drawGrid(const char* title, bool usb, bool bt, const Cell cells[NUM_SWITCHES], const char* footer) {
-    canvas->fillScreen(0);
-    text(title, 4, 4, 2, COL_WHITE);
-    text("USB", 262, 8, 1, usb ? COL_GREEN : COL_GREY);
-    text("BT", 292, 8, 1, bt ? COL_BLUE : COL_GREY);
-    canvas->drawFastHLine(0, 22, W, rgb565(COL_GREY));
+  void drawStatus(const char* title, bool usb, bool bt, const char* big,
+                  const bool states[NUM_SWITCHES], const char* footer) {
+    oled.clearBuffer();
 
+    // En-tête : banque + connexions
+    oled.setFont(u8g2_font_6x10_tf);
+    oled.drawStr(0, 9, title);
+    oled.setFont(u8g2_font_5x7_tf);
+    if (bt)  oled.drawStr(128 - oled.getStrWidth("BT"), 8, "BT");
+    if (usb) oled.drawStr(128 - oled.getStrWidth("USB BT") , 8, "USB");
+    oled.drawHLine(0, 11, 128);
+
+    // Action en gros
+    oled.setFont(u8g2_font_logisoso22_tr);
+    centered(big, 38);
+
+    // État des switches : SW5-8 en haut, SW1-4 en bas
     for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
-      const Cell& c = cells[i];
-      int x = (i % 4) * 80 + 1, y = (i < 4) ? 92 : 26, w = 78, h = 62;
-      uint16_t col = rgb565(c.color);
-      if (c.active) canvas->fillRoundRect(x, y, w, h, 6, col);
-      else          canvas->drawRoundRect(x, y, w, h, 6, col);
-      textCentered(c.label, x + w / 2, y + 16, 2, c.active ? 0x000000 : COL_WHITE);
-      textCentered(c.info, x + w / 2, y + 42, 1, c.active ? 0x000000 : c.color);
+      int x = (i % 4) * 32 + 1, y = (i < 4) ? 50 : 43;
+      if (states[i]) oled.drawBox(x, y, 30, 5);
+      else           oled.drawFrame(x, y, 30, 5);
     }
-    text(footer, 4, 160, 1, 0xB8B8B8);
-    flush();
+
+    oled.setFont(u8g2_font_5x7_tf);
+    oled.drawStr(0, 63, footer);
+    oled.sendBuffer();
   }
 
   void drawCalibration() {
-    canvas->fillScreen(0);
-    text("CALIBRATION", 4, 4, 2, COL_WHITE);
-    canvas->drawFastHLine(0, 22, W, rgb565(COL_GREY));
-    text("Parcourir toute la course de chaque pedale", 4, 30, 1, 0xB8B8B8);
+    oled.clearBuffer();
+    oled.setFont(u8g2_font_6x10_tf);
+    oled.drawStr(0, 9, "CALIBRATION");
+    oled.drawHLine(0, 11, 128);
 
+    oled.setFont(u8g2_font_5x7_tf);
     for (uint8_t i = 0; i < NUM_EXP; i++) {
-      int y = 50 + i * 50;
-      char buf[32];
+      int y = 17 + i * 17;
+      char buf[8];
       snprintf(buf, sizeof(buf), "EXP%u", i + 1);
-      text(buf, 4, y + 4, 2, COL_WHITE);
-      // Barre 0..4095
-      int bx = 60, bw = 200, bh = 20;
-      canvas->drawRect(bx, y, bw, bh, rgb565(COL_GREY));
+      oled.drawStr(0, y + 7, buf);
+      const int bx = 26, bw = 80, bh = 9;
+      oled.drawFrame(bx, y, bw, bh);
       uint16_t lo = Expression::calMin(i), hi = Expression::calMax(i), r = Expression::raw(i);
-      bool valid = Expression::calValid(i);
-      if (hi > lo) {
-        int x0 = bx + (long)lo * bw / 4095, x1 = bx + (long)hi * bw / 4095;
-        canvas->fillRect(x0, y + 1, max(1, x1 - x0), bh - 2, rgb565(valid ? 0x005020 : 0x403000));
+      if (hi > lo) {                                   // course déjà parcourue
+        int x0 = bx + (long)lo * (bw - 1) / 4095, x1 = bx + (long)hi * (bw - 1) / 4095;
+        for (int x = x0; x <= x1; x += 2) oled.drawVLine(x, y + 2, bh - 4);
       }
-      int xr = bx + (long)r * bw / 4095;
-      canvas->fillRect(xr - 1, y - 3, 3, bh + 6, rgb565(COL_WHITE));
-      text(valid ? "OK" : "--", 270, y + 4, 2, valid ? COL_GREEN : COL_GREY);
-      snprintf(buf, sizeof(buf), "min %u  max %u  val %u", hi > lo ? lo : 0, hi, r);
-      text(buf, bx, y + 26, 1, 0xB8B8B8);
+      int xr = bx + (long)r * (bw - 1) / 4095;      // position actuelle
+      oled.drawBox(max(bx, xr - 1), y - 2, 3, bh + 4);
+      oled.drawStr(112, y + 7, Expression::calValid(i) ? "OK" : "--");
     }
-    text("SW1 : enregistrer", 4, 152, 1, COL_GREEN);
-    text("SW8 : annuler", 4, 162, 1, COL_RED);
-    text("Pedale absente = desactivee", 140, 157, 1, COL_GREY);
-    flush();
+    oled.drawStr(0, 63, "SW1 enregistrer  SW8 annuler");
+    oled.sendBuffer();
   }
 }

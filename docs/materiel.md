@@ -6,7 +6,7 @@
 |---|---|---|
 | 1 | ESP32-S3-DevKitC-1 N16R8 | 16 Mo flash, 8 Mo PSRAM octale |
 | 8 | Footswitch SPST momentané 2 broches « soft touch » | perçage 12 mm (à vérifier) |
-| 1 | Waveshare 1,9" LCD Module 170×320 ST7789 | SPI, livré avec câble 8 fils |
+| 1 | OLED 2,42" 128×64 SSD1309 (DIYmore) | SPI (configuration d'usine, R4) ; fixation par 4 trous à 67 × 38,5 mm |
 | 8 | LED WS2812D-F5 (5 mm, traversante) | + 8 clips de montage 5 mm |
 | 8 | Condensateur 100 nF | découplage, un par LED |
 | 1 | Condensateur 470–1000 µF / 10 V | entrée alimentation LEDs |
@@ -28,17 +28,16 @@
 | SW1 … SW4 | 4, 5, 6, 7 | rangée avant |
 | SW5 … SW8 | 15, 16, 17, 18 | rangée arrière |
 | Écran CS | 10 | |
-| Écran DIN (MOSI) | 11 | |
-| Écran CLK | 12 | |
+| Écran SDA (MOSI) | 11 | |
+| Écran SCL (CLK) | 12 | |
 | Écran DC | 13 | |
-| Écran RST | 14 | |
-| Écran BL | 21 | PWM, luminosité |
+| Écran RES | 14 | |
 | LEDs WS2812 (DIN) | 40 | via 330 Ω |
 | Expression 1 | 1 | ADC1 |
 | Expression 2 | 2 | ADC1 |
 | Katana contact A (Tip) | 41 | via optocoupleur |
 | Katana contact B (Ring) | 42 | via optocoupleur |
-| Libres | 8, 9, 39, 47 | |
+| Libres | 8, 9, 21, 39, 47 | |
 
 À ne pas utiliser sur la N16R8 : GPIO 26–37 (flash et PSRAM octale), 19–20 (USB natif), 0/3/45/46 (configuration au démarrage). La LED RGB de la carte est sur 38 ou 48 selon la révision.
 
@@ -51,16 +50,20 @@ Au-delà de 30–40 cm de fil, ajouter 100 nF entre le GPIO et GND en cas de dé
 
 ### Écran
 
+OLED 2,42" en SPI (résistance R4 en place, R3/R5 absentes : configuration d'usine).
+
 | Écran | ESP32-S3 |
 |---|---|
-| VCC | 3V3 |
 | GND | GND |
-| DIN | GPIO 11 |
-| CLK | GPIO 12 |
-| CS | GPIO 10 |
+| VCC | 3V3 |
+| SCL | GPIO 12 (horloge SPI) |
+| SDA | GPIO 11 (données SPI) |
+| RES | GPIO 14 |
 | DC | GPIO 13 |
-| RST | GPIO 14 |
-| BL | GPIO 21 |
+| CS | GPIO 10 |
+
+Malgré les noms SCL/SDA sérigraphiés, le module est bien en SPI.
+Si l'image est décalée de quelques pixels, remplacer `NONAME0` par `NONAME2` dans `display.cpp` ; si elle est à l'envers, passer `OLED_FLIP` à `true` dans `config.h`.
 
 ### LEDs WS2812
 

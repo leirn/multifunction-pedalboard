@@ -25,6 +25,8 @@ enum class Mode : uint8_t { Menu, Pc, Katana, Calibration };
 Mode mode = Mode::Menu;
 bool dirty = true;
 uint32_t lastCalDraw = 0;
+uint32_t lastActivity = 0;
+bool dimmed = false;
 Buttons buttons;
 BtnEvent events[NUM_SWITCHES];
 
@@ -45,11 +47,13 @@ bool shortPress(uint8_t i) {
 // ======================= Mode USB MIDI + Bluetooth =======================
 uint8_t bankIdx = 0;
 bool active[NB_BANKS][NUM_SWITCHES] = {};
+const char* lastLabel = nullptr;   // dernière action, affichée en gros
 
 void pcPress(uint8_t i) {
   const Bank& b = BANKS[bankIdx];
   const Pad& p = b.pads[i];
   bool* st = active[bankIdx];
+  lastLabel = p.label;
   switch (p.kind) {
     case PC:
       for (uint8_t j = 0; j < NUM_SWITCHES; j++) if (b.pads[j].kind == PC) st[j] = false;
@@ -87,7 +91,7 @@ void pcRelease(uint8_t i) {
 void handlePc() {
   for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
     if (i == SW8) {
-      if (events[i] == BtnEvent::LongPress) { bankIdx = (bankIdx + 1) % NB_BANKS; dirty = true; }
+      if (events[i] == BtnEvent::LongPress) { bankIdx = (bankIdx + 1) % NB_BANKS; lastLabel = nullptr; dirty = true; }
       if (shortPress(i)) { pcPress(i); pcRelease(i); }
     } else {
       if (events[i] == BtnEvent::Press) pcPress(i);
@@ -103,18 +107,15 @@ void handlePc() {
 
 void renderPc() {
   const Bank& b = BANKS[bankIdx];
-  Display::Cell cells[NUM_SWITCHES];
+  bool states[NUM_SWITCHES];
   for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
-    const Pad& p = b.pads[i];
-    cells[i].label = p.label;
-    snprintf(cells[i].info, sizeof(cells[i].info), "%s%u", p.kind == PC ? "PC" : "CC", p.num);
-    cells[i].color = kindColor(p.kind);
-    cells[i].active = active[bankIdx][i];
-    Leds::set(i, cells[i].color, cells[i].active);
+    states[i] = active[bankIdx][i];
+    Leds::set(i, kindColor(b.pads[i].kind), states[i]);
   }
   char title[24];
   snprintf(title, sizeof(title), "%s %u/%u", b.name, bankIdx + 1, NB_BANKS);
-  Display::drawGrid(title, MidiOut::usbConnected(), MidiOut::bleConnected(), cells, MidiOut::lastMessage());
+  Display::drawStatus(title, MidiOut::usbConnected(), MidiOut::bleConnected(),
+                      lastLabel ? lastLabel : "---", states, MidiOut::lastMessage());
 }
 
 // ======================= Mode Katana (prise FOOT CONTROL) =======================
@@ -133,21 +134,16 @@ void handleKatana() {
 }
 
 void renderKatana() {
-  static const char* labels[NUM_SWITCHES] = {"BANK", "CH", "-", "-", "A1", "A2", "B1", "B2"};
+  static const char* names[4] = {"A1", "A2", "B1", "B2"};
   uint8_t sel = KatanaFC::bank() * 2 + KatanaFC::channel();
-  Display::Cell cells[NUM_SWITCHES];
+  bool states[NUM_SWITCHES] = {};
   for (uint8_t i = 0; i < NUM_SWITCHES; i++) {
-    cells[i].label = labels[i];
-    cells[i].info[0] = 0;
-    cells[i].color = i >= 4 ? COL_ORANGE : (i < 2 ? COL_BLUE : COL_GREY);
-    cells[i].active = (i >= 4 && i - 4 == sel);
-    Leds::set(i, cells[i].color, cells[i].active);
+    states[i] = (i >= 4 && i - 4 == sel);
+    if (i < 2)       Leds::set(i, COL_BLUE, false);    // bascules BANK / CH
+    else if (i < 4)  Leds::setLevel(i, 0, 0);          // SW3 et SW4 inutilisés
+    else             Leds::set(i, COL_ORANGE, states[i]);
   }
-  strcpy(cells[0].info, KatanaFC::bank() ? "B" : "A");
-  strcpy(cells[1].info, KatanaFC::channel() ? "CH2" : "CH1");
-  Leds::setLevel(2, 0, 0);   // SW3 et SW4 inutilisés dans ce mode
-  Leds::setLevel(3, 0, 0);
-  Display::drawGrid("KATANA", false, false, cells, "Foot Control | Ampli suppose en A/CH1 au demarrage");
+  Display::drawStatus("KATANA", false, false, names[sel], states, "1:BANK 2:CH 5-8:direct");
 }
 
 // ======================= Mode calibration =======================
@@ -197,6 +193,17 @@ void setup() {
 void loop() {
   buttons.update(events);
   Expression::update();
+
+  // Veille de l'écran OLED après quelques minutes sans appui (évite le marquage)
+  bool activity = false;
+  for (uint8_t i = 0; i < NUM_SWITCHES; i++) if (events[i] != BtnEvent::None) activity = true;
+  if (activity) {
+    lastActivity = millis();
+    if (dimmed) { dimmed = false; Display::setDim(false); }
+  } else if (!dimmed && mode != Mode::Calibration && millis() - lastActivity > OLED_DIM_AFTER_MS) {
+    dimmed = true;
+    Display::setDim(true);
+  }
   KatanaFC::update();
 
   // SW8 maintenu 3 s : retour au menu. Redémarrage complet, l'USB ne pouvant pas changer de rôle à chaud.

@@ -1,5 +1,10 @@
 # Utilisation
 
+## Écran
+
+L'OLED affiche en gros la dernière action (lisible depuis la position debout), la banque en haut, l'état des 8 switches en bas (deux rangées, comme sur le pédalier) et le dernier message MIDI.
+Après 5 minutes sans appui, la luminosité baisse pour éviter le marquage ; n'importe quel switch la rétablit.
+
 ## Menu de démarrage
 
 À la mise sous tension, l'écran affiche les modes et les LEDs de SW1 à SW3 s'allument :
