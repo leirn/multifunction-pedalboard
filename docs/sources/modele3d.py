@@ -371,12 +371,10 @@ def part_at(name, col, row, w, h, ht, material, cyl_d=None):
     return box(name, x0 - 1.1, y1 - 1.1, zt, x1 + 1.1, y0 + 1.1, zt + ht, material, C_ELEC)
 
 emb = {}
-for col, row, name in ((19, 10.5, "LEDS"), (27, 19, "SW A"), (33, 19, "SW B"), (34, 3, "OLED")):
+for col, row, name in ((19, 10.5, "LEDS"), (27, 19, "SW A"), (33, 19, "SW B"), (34, 3, "OLED"), (7, 0, "KATANA"), (20, 0, "EXP")):
     o = part_at(f"Embase {name}", col, row, 3, 2, 9, M_BLACK)
     x, yy = at(col + 1, row + 0.5)
     emb[name] = Vector((x, yy, zt + 9))
-for col, name in ((8, "KATANA"), (18, "EXP2"), (28, "EXP1")):
-    part_at(f"Connecteur {name}", col - 1.5, 0, 4, 1, 6, M_WHITE)
 for c in (3, 9):
     part_at("PC817", c, 3, 2, 4, 3.5, M_BLACK)
     part_at("Resistance 1k", c + 2.4, 3, 1, 4, 2.5, M_WHITE)
@@ -422,10 +420,8 @@ for name in ("USB", "COM"):
     p0 = usb_ports[name]
     p3 = Vector((REAR[name], D - WALL - 12, REAR_Z))
     cable(f"Rallonge {name}", [p0, p0 + Vector((0, 14, 0)), p3 - Vector((0, 10, 0)), p3], round_d=4.5, material=M_BLACK)
-for name in ("KATANA", "EXP2", "EXP1"):
-    col = {"KATANA": 8, "EXP2": 18, "EXP1": 28}[name]
-    x, yy = at(col, 0)
-    cable(f"Cable {name}", [Vector((x, yy, zt + 6)), Vector((REAR[name], D - WALL - 28, REAR_Z))], round_d=3, material=M_WHITE)
+for name, e in (("KATANA", "KATANA"), ("EXP2", "EXP"), ("EXP1", "EXP")):      # nappes 6 fils (EXP1 et EXP2 sur la même)
+    cable(f"Nappe {name}", [emb[e], emb[e] + Vector((0, 8, 6)), Vector((REAR[name], D - WALL - 28, REAR_Z))], width=3.8)
 
 # ---------------------------------------------------------------- panneau arrière
 for name, x in REAR.items():
