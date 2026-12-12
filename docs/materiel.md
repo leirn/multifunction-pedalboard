@@ -27,7 +27,8 @@ Implantation sur plaque à pastilles 2,54 mm (132 × 66 mm, découpée dans une 
 | 2 | Optocoupleur PC817 | sortie Katana FOOT CONTROL |
 | 2 | Résistance 1 kΩ | LED des optocoupleurs |
 | 1 | Rallonge USB-C à embase panneau | vers le port « USB » de la carte |
-| 3 | Nappes 6 fils 30 cm à connecteur IDC 2 × 3 (en stock) + 4 embases 2 × 3 | 1 pour la chaîne de LEDs, 2 pour les switches (+ OLED), voir « Liaisons » |
+| 2 | Nappes 6 fils 30 cm à connecteur IDC 2 × 3 (en stock) + 3 embases 2 × 3 | switches A et B, + 1 nappe pour l'OLED, voir « Liaisons » |
+| 4 | Câbles 4 fils à connecteur (en stock) | 3 jacks + chaîne de LEDs |
 
 ## Brochage
 
@@ -124,18 +125,18 @@ Implantation : [PDF](fabrication/implantation-plaque.pdf) · câblage fil à fil
 
 ![Câblage de la plaque](fabrication/implantation-cablage.png)
 
-### Liaisons : 3 nappes 6 fils
+### Liaisons
 
-La chaîne de LEDs est câblée **sur la façade**, LED à LED, et une seule nappe la relie à la plaque. Les switches partagent un **fil de masse commun** sur la façade et arrivent par 2 nappes de 5 signals + GND. Côté plaque, les nappes s'enfichent sur des embases 2 × 3 ; côté façade, elles sont coupées et les fils soudés.
+La chaîne de LEDs est câblée **sur la façade**, LED à LED, et un seul câble 4 fils (même connecteur que les jacks) la relie à la plaque. Les switches partagent un **fil de masse commun** sur la façade et arrivent par 2 nappes de 5 signals + GND. Côté plaque, les nappes s'enfichent sur des embases 2 × 3 ; côté façade, elles sont coupées et les fils soudés.
 
-**Nappe LEDs**
+**Câble LEDs** (4 fils)
 
-| Fil (1 = liseré rouge) | Signal | Côté façade |
+| Broche | Signal | Côté façade |
 |---|---|---|
-| 1, 2 | +VLED (≈ 4,6 V) | VDD de la première LED (témoin USB) |
-| 3, 4 | GND | GND de la première LED |
-| 5 | DIN (GPIO 40 via 330 Ω) | DIN du témoin USB |
-| 6 | libre | — |
+| 1 | +VLED (≈ 4,6 V) | VDD de la première LED (témoin USB) |
+| 2 | GND | GND de la première LED |
+| 3 | DIN (GPIO 40 via 330 Ω) | DIN du témoin USB |
+| 4 | libre | — |
 
 Chaîne sur la façade (fil 3 conducteurs : +VLED, GND, DOUT → DIN suivant, ≈ 75 cm au total) :
 **USB → BT → FN1 → FN2 → SW1 → SW2 → SW3 → SW4 → SW8 → SW7 → SW6 → SW5.**
@@ -164,7 +165,7 @@ Autres liaisons :
 | EXP1, EXP2 | câbles 4 fils à connecteur (3 fils utilisés : Tip, Ring = +3V3, Sleeve = GND) | courts : plaque près du panneau arrière |
 | KATANA | câble 4 fils à connecteur (Tip, Ring, Sleeve) | isolé du reste par les optocoupleurs |
 
-Embases sur la plaque : **4 × 2 × 3** (LEDs, switches A, switches B, OLED) et 3 embases pour les câbles des jacks.
+Embases sur la plaque : **3 × 2 × 3** (switches A, switches B, OLED) et 4 connecteurs pour les câbles 4 fils (KATANA, EXP2, EXP1, LEDS).
 
 ### USB
 
