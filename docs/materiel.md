@@ -130,14 +130,25 @@ Implantation : [PDF](fabrication/implantation-plaque.pdf) · câblage fil à fil
 
 La chaîne de LEDs est câblée **sur la façade**, LED à LED, et un seul câble 4 fils (même connecteur que les jacks) la relie à la plaque. Les switches partagent un **fil de masse commun** sur la façade et arrivent par 2 nappes de 5 signals + GND. Côté plaque, les nappes s'enfichent sur des embases 2 × 3 ; côté façade, elles sont coupées et les fils soudés.
 
+**Code couleur des câbles 4 fils** (connecteur blanc, fils dans l'ordre **jaune, blanc, rouge, noir**, comme le Grove) : même logique sur les 4 câbles, sur la plaque comme au bout des fils.
+
+| Fil | Rôle | Jacks (KATANA, EXP1, EXP2) | LEDS |
+|---|---|---|---|
+| jaune | signal | Tip | DIN (GPIO 40 via 330 Ω) |
+| blanc | libre | — (couper court, isoler) | — |
+| rouge | alimentation | Ring (+3V3 sur EXP ; contact isolé sur KATANA) | +VLED (≈ 4,6 V) |
+| noir | masse | Sleeve | GND |
+
+Les 4 connecteurs de la plaque ont donc le même brochage : **signal · libre · alim · masse**. Tous les jacks sont câblés de la même façon (jaune = Tip, rouge = Ring, noir = Sleeve). Sur le KATANA, le rouge et le noir ne sont ni du +3V3 ni la masse du pédalier : ce sont les contacts des optocoupleurs.
+
 **Câble LEDs** (4 fils)
 
-| Broche | Signal | Côté façade |
+| Fil | Signal | Côté façade |
 |---|---|---|
-| 1 | +VLED (≈ 4,6 V) | VDD de la première LED (témoin USB) |
-| 2 | GND | GND de la première LED |
-| 3 | DIN (GPIO 40 via 330 Ω) | DIN du témoin USB |
-| 4 | libre | — |
+| jaune | DIN (GPIO 40 via 330 Ω) | DIN du témoin USB |
+| blanc | libre | — |
+| rouge | +VLED (≈ 4,6 V) | VDD de la première LED (témoin USB) |
+| noir | GND | GND de la première LED |
 
 Chaîne sur la façade (fil 3 conducteurs : +VLED, GND, DOUT → DIN suivant, ≈ 75 cm au total) :
 **USB → BT → FN1 → FN2 → SW1 → SW2 → SW3 → SW4 → SW8 → SW7 → SW6 → SW5.**
@@ -165,8 +176,8 @@ Autres liaisons :
 | Liaison | Câble | Remarque |
 |---|---|---|
 | OLED | 6 fils détachés d'une nappe 12 fils + connecteur IDC 2 × 3 serti : GND, VCC (3V3), SCL, SDA, RES, DC | CS relié à GND sur le module |
-| EXP1, EXP2 | câbles 4 fils à connecteur (3 fils utilisés : Tip, Ring = +3V3, Sleeve = GND) | courts : plaque près du panneau arrière |
-| KATANA | câble 4 fils à connecteur (Tip, Ring, Sleeve) | isolé du reste par les optocoupleurs |
+| EXP1, EXP2 | câbles 4 fils à connecteur : jaune = Tip, rouge = Ring (+3V3), noir = Sleeve (GND), blanc libre | courts : plaque près du panneau arrière |
+| KATANA | câble 4 fils à connecteur : jaune = Tip, rouge = Ring, noir = Sleeve, blanc libre | isolé du reste par les optocoupleurs |
 
 Embases sur la plaque : **3 × 2 × 3** (switches A, switches B, OLED) et 4 connecteurs pour les câbles 4 fils (KATANA, EXP2, EXP1, LEDS).
 

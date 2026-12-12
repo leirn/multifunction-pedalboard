@@ -83,9 +83,9 @@ def render(WIRES):
         for i, l in enumerate(labels):
             pad(c + i, r)
             ax.text(c + i, r - 0.62, l, ha="center", fontsize=4.6)
-    conn(7, "KATANA", ["T", "R", "S", "–"], "kat")
-    conn(17, "EXP2", ["T", "R", "S", "–"], "exp")
-    conn(27, "EXP1", ["T", "R", "S", "–"], "exp")
+    conn(7, "KATANA", ["T", "–", "R", "S"], "kat")      # code couleur : jaune, blanc, rouge, noir
+    conn(17, "EXP2", ["T", "–", "R", "S"], "exp")
+    conn(27, "EXP1", ["T", "–", "R", "S"], "exp")
 
     def embase(c, r, name, labels, fc="#ffe082"):
         body(c, r, c + 2, r + 1, "", fc)
@@ -95,7 +95,7 @@ def render(WIRES):
             pad(x, y)
             ax.text(x + 0.28, y + (-0.33 if n % 2 == 0 else 0.42), l, fontsize=3.9, zorder=8, color="0.15")
     embase(34, 3, "OLED", ["1 GND", "2 VCC", "3 SCL", "4 SDA", "5 RES", "6 DC"], "#ce93d8")
-    conn(18, "LEDS", ["+V", "GND", "DIN", "–"], "led", r=11, fc="#ffe082")
+    conn(18, "LEDS", ["DIN", "–", "+V", "GND"], "led", r=11, fc="#ffe082")
     embase(32, 22, "SW A", ["1 FN1", "2 FN2", "3 SW1", "4 SW2", "5 SW5", "6 GND"])
     embase(36, 22, "SW B", ["1 SW3", "2 SW4", "3 SW6", "4 SW7", "5 SW8", "6 GND"])
 
@@ -115,37 +115,37 @@ def render(WIRES):
     ax.text(25.3, 15.55, "A", fontsize=4.8); ax.text(20.4, 15.55, "K", fontsize=4.8)
     lead2((21, 13), (23, 13), "470µF", "#80cbc4", fs=4.6)
     ax.text(20.6, 13.65, "+", fontsize=6, weight="bold"); ax.text(23.1, 13.65, "–", fontsize=6, weight="bold")
-    lead2((20, 14), (20, 17), "330", "#bdbdbd", fs=4.6)
+    lead2((18, 14), (18, 17), "330", "#bdbdbd", fs=4.6)
 
     # ---------------------------------------------------------------- masse
     rail([(14, 1), (41, 1), (41, 3), (42, 3)])
     rail([(2, 25), (42, 25), (42, 24)])
-    for p in ((19, 0), (29, 0), (15, 3), (16, 3), (25, 3), (26, 3), (34, 3)):
+    for p in ((20, 0), (30, 0), (15, 3), (16, 3), (25, 3), (26, 3), (34, 3)):
         wire([p, (p[0], 1)], "gnd", lw=1.3)
     for top in ((4, 6), (12, 6), (23, 13), (34, 23), (38, 23)):
         wire([top, (top[0], 25)], "gnd", lw=1.3)
-    wire([(19, 11), (19, 1)], "gnd", lw=1.3)                                              # GND LEDs → rail arrière
+    wire([(21, 11), (21, 1)], "gnd", lw=1.3)                                              # GND LEDs → rail arrière
 
     # ---------------------------------------------------------------- alimentations
     wire([(51, 4), (50.5, 4.5), (30.5, 4.5), (30.5, 15), (25, 15)], "5v")                # 5V → diode
     wire([(21, 15), (21, 13)], "5v")                                                       # +VLED → 470 µF
-    wire([(21, 13), (18, 13), (18, 11)], "5v")                                            # +VLED → connecteur
-    wire([(51, 23), (50.5, 23.5), (40.5, 23.5), (40.5, 2), (18, 2)], "3v3")                # 3V3
-    for x in (18, 28):
+    wire([(21, 13), (20, 13), (20, 11)], "5v")                                            # +VLED → connecteur
+    wire([(51, 23), (50.5, 23.5), (40.5, 23.5), (40.5, 2), (19, 2)], "3v3")                # 3V3
+    for x in (19, 29):
         wire([(x, 0), (x, 2)], "3v3", lw=1.3)
     wire([(33.5, 2), (33.5, 4), (34, 4)], "3v3", lw=1.3)
 
     # ---------------------------------------------------------------- LEDs
-    wire([(42, row_of(7)), (20, 17)], "led")                                              # GPIO40 → 330 Ω
-    wire([(20, 14), (20.5, 13.5), (20.5, 11.5), (20, 11)], "led")                          # 330 Ω → DIN
+    wire([(42, row_of(7)), (18, 17)], "led")                                              # GPIO40 → 330 Ω
+    wire([(18, 14), (18, 11)], "led")                                                     # 330 Ω → DIN
 
     # ---------------------------------------------------------------- Katana
     wire([(3, 6), (3, 8)], "kat", lw=1.3); wire([(11, 6), (11, 8)], "kat", lw=1.3)
     wire([(42, row_of(6)), (3, 18), (3, 12)], "kat")                                      # GPIO41
     wire([(42, row_of(5)), (11, 19), (11, 12)], "kat")                                    # GPIO42
     wire([(3, 3), (3, 1), (7, 1), (7, 0)], "kat")                                          # C1 → Tip
-    wire([(11, 3), (11, 1), (8, 1), (8, 0)], "kat")                                        # C2 → Ring
-    wire([(4, 3), (4, 2), (9, 2), (9, 0)], "kat"); wire([(12, 3), (12, 2), (9, 2)], "kat") # émetteurs → Sleeve
+    wire([(11, 3), (11, 1), (9, 1), (9, 0)], "kat")                                        # C2 → Ring
+    wire([(4, 3), (4, 2), (10, 2), (10, 0)], "kat"); wire([(12, 3), (12, 2), (10, 2)], "kat") # émetteurs → Sleeve
 
     # ---------------------------------------------------------------- pédales d'expression
     for base, tip, gpio_i in ((15, 17, 4), (25, 27, 3)):                                  # EXP2 ← GPIO2, EXP1 ← GPIO1
