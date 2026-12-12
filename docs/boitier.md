@@ -60,7 +60,7 @@ Vu de l'arrière, de gauche à droite (entre parenthèses : x vu de face) :
 
 - 3 mm minimum ; ajouter une **traverse bois entre les deux rangées** pour qu'elle ne fléchisse pas.
 - Trous de 12 mm au foret étagé, vitesse lente, film de protection laissé en place.
-- LEDs : Ø 6 pour les clips 5 mm (à confirmer sur les clips reçus).
+- LEDs : Ø 5, sans clip. Les WS2812D-F5 n'ont pas de collerette (corps Ø 4,74, rebord Ø 4,96) : elles passent par l'arrière, dépassent de 1 à 2 mm et sont collées côté intérieur (colle chaude ou époxy).
 - Fenêtre écran : avant-trou, scie sauteuse lame fine, finition à la lime ; plexi 2 mm derrière ; écran fixé par ses 4 trous (vis M2/M2,5 et entretoises) à travers la façade.
 
 ### Structure bois

@@ -10,7 +10,7 @@ FN_COLS = [40, 105]                   # FN1, FN2 sous l'écran
 COLS = [175, 240, 305, 370]           # bloc d'action, entraxe 65
 ROW_BACK, ROW_FRONT = 60, 155         # entraxe des rangées 95
 LED_OFF = 18                          # LED 18 mm derrière chaque switch
-SW_D, LED_D, SCREW_D, OLED_D = 12, 6, 3.5, 2.5
+SW_D, LED_D, SCREW_D, OLED_D = 12, 5, 3.5, 2.5
 
 # OLED 2,42" : trous 67 x 38,5 ; circuit ~71 x 42 ; fenêtre décalée de 2 mm vers l'avant
 OLED_C = (72.5, 43)            # circuit de y=20 à 62, hors du cadre bois arrière (18 mm)
@@ -107,7 +107,7 @@ def page(pdf, pw, ph, x0, x1, title, ox, oy):
     for t in ax.texts + [c for c in ax.get_children() if hasattr(c, 'arrow_patch')]:
         t.set_clip_on(True)
     fig.text(ox / pw, 1 - 6 / ph, title, fontsize=9, weight="bold", va="top")
-    fig.text(ox / pw, 1 - 11 / ph, "Imprimer à 100 % (« taille réelle »). Pointer chaque centre avant de percer. Ø12 (switches) et Ø6 (clips LED) à confirmer sur tes pièces.",
+    fig.text(ox / pw, 1 - 11 / ph, "Imprimer à 100 % (« taille réelle »). Pointer chaque centre avant de percer. Ø12 (switches) à confirmer ; Ø5 pour les LEDs (collées par l'arrière).",
              fontsize=6.5, va="top")
     scale_bar(fig, pw, ph, ox, 8)
     pdf.savefig(fig); plt.close(fig)
