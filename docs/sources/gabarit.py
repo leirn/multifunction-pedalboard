@@ -13,10 +13,10 @@ LED_OFF = 18                          # LED 18 mm derrière chaque switch
 SW_D, LED_D, SCREW_D, OLED_D = 12, 5, 3.5, 2.5
 
 # OLED 2,42" : trous 67 x 38,5 ; circuit ~71 x 42 ; fenêtre décalée de 2 mm vers l'avant
-OLED_C = (72.5, 43)            # circuit de y=20 à 62, hors du cadre bois arrière (18 mm)
+OLED_C = (72.5, 72)            # circuit de y=51 à 93, sous la ligne des LEDs arrière, au-dessus de la plaque
 OLED_HOLES = [(OLED_C[0] + sx * 33.5, OLED_C[1] + sy * 19.25) for sx in (-1, 1) for sy in (-1, 1)]
 WIN_C = (OLED_C[0], OLED_C[1] + 2.0)
-STATUS_Y = 76                          # 2 LEDs témoins (USB, BT) sous l'écran
+STATUS_Y = 42                          # 2 LEDs témoins (USB, BT) au-dessus de l'écran, alignées sur les LEDs SW5–SW8
 WIN_W, WIN_H = 58, 30
 
 FACADE_SCREWS = [(8, 8), (W - 8, 8), (8, D - 8), (W - 8, D - 8), (8, D / 2), (W - 8, D / 2), (150, 8), (270, 8), (150, D - 8), (270, D - 8)]
@@ -63,7 +63,7 @@ def draw(ax):
     for (x, y) in OLED_HOLES:
         cross(ax, x, y, OLED_D)
     ax.text(OLED_HOLES[0][0] - 2, OLED_HOLES[0][1] - 1.5, f"4 × Ø{OLED_D} (vis M2)", fontsize=5, ha="right")
-    for name, x in (("USB", OLED_C[0] - 15), ("BT", OLED_C[0] + 15)):
+    for name, x in (("USB", FN_COLS[0]), ("BT", FN_COLS[1])):
         cross(ax, x, STATUS_Y, LED_D, f"témoin {name} Ø{LED_D}", size=5)
 
     # Vis de façade (fraisées) et traverse

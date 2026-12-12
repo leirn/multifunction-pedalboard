@@ -14,7 +14,8 @@ BLUE = "#1f6fc4"
 SW = {"SW1": (175, 155), "SW2": (240, 155), "SW3": (305, 155), "SW4": (370, 155),
       "SW5": (175, 60), "SW6": (240, 60), "SW7": (305, 60), "SW8": (370, 60),
       "FN1": (40, 155), "FN2": (105, 155)}
-STAT = {"USB": (57.5, 76), "BT": (87.5, 76)}
+STAT = {"USB": (40, 42), "BT": (105, 42)}
+SCR = (72.5, 74)                      # centre de la fenêtre d'écran
 COL = {"blue": "#28acf8", "green": "#00fc40", "orange": "#f88c00", "violet": "#c800f8",
        "red": "#ff2020", "white": "#ffffff"}
 
@@ -41,10 +42,10 @@ def facade(name, leds, screen, callouts=None, labels=True, title=None):
     for (vx, vy) in ((9, 9), (200, 9), (391, 9), (9, 191), (200, 191), (391, 191), (9, 100), (391, 100)):
         ax.add_patch(Circle((vx, vy), 2.2, fc="#9a9da3", ec="#6d7076", lw=0.5, zorder=2))
     # écran
-    ax.add_patch(Rectangle((72.5 - 31, 45 - 17), 62, 34, fc="#050506", ec="#222", lw=1, zorder=2))
+    ax.add_patch(Rectangle((SCR[0] - 31, SCR[1] - 17), 62, 34, fc="#050506", ec="#222", lw=1, zorder=2))
     if screen:
         im = Image.open(os.path.join(SRC, screen + ".png"))
-        ax.imshow(im, extent=(72.5 - 29, 72.5 + 29, 45 + 15.3, 45 - 15.3), zorder=3, interpolation="nearest")
+        ax.imshow(im, extent=(SCR[0] - 29, SCR[0] + 29, SCR[1] + 15.3, SCR[1] - 15.3), zorder=3, interpolation="nearest")
     # switches
     for n, (x, y) in SW.items():
         ax.add_patch(Circle((x, y), 9.5, fc="#d9dbe0", ec="#7b7e84", lw=1, zorder=3))
@@ -74,7 +75,7 @@ dimall = lambda c: {n: (c, False) for n in SW}
 facade("facade-reperes", {"FN1": ("white", False), "FN2": ("white", False),
        **{f"SW{i}": ("blue", False) for i in range(1, 9)}, "SW6": ("blue", True), "USB": ("green", True), "BT": ("blue", True)},
        "pc-rigs1-bt",
-       callouts=[(1, (25, -4), (50, 30)), (2, (-2, 76), (53, 76)), (3, (130, 76), (92, 76)),
+       callouts=[(1, (-2, 100), (50, 80)), (2, (25, -4), (40, 36)), (3, (120, -4), (105, 36)),
                  (4, (40, 204), (40, 166)), (5, (105, 204), (105, 166)), (6, (212, 14), (237, 40)),
                  (7, (140, 118), (167, 148)), (8, (140, 24), (167, 54))])
 # menu

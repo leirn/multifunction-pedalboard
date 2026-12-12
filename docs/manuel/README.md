@@ -80,7 +80,7 @@ L'écran et les deux touches de fonction **FN1** et **FN2** sont à gauche. Le b
 | ⚪ Blanc | FN1 en page A, FN2 | FN2 |
 | 🟠 Orange vif sur FN1 | Page B active | — |
 
-**Témoins sous l'écran.**
+**Témoins au-dessus de l'écran.**
 
 | Mode | Témoin USB | Témoin BT |
 |---|---|---|

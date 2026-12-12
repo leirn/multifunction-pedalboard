@@ -27,12 +27,12 @@ FN_X = (40, 105)
 ACT_X = (175, 240, 305, 370)
 ROW_BACK, ROW_FRONT = 60, 155
 LED_BEHIND = 18
-OLED_C = (72.5, 43.0)
+OLED_C = (72.5, 72.0)
 OLED_PCB = (71.0, 42.0)
 OLED_HOLES = (67.0, 38.5)
 WIN = (58.0, 30.0)
 WIN_C = (OLED_C[0], OLED_C[1] + 2.0)
-STATUS = ((57.5, 76.0), (87.5, 76.0))
+STATUS = ((40.0, 42.0), (105.0, 42.0))
 BOARD = (20.0, 66.0, 132.0, 66.0)   # x, y, largeur, profondeur (plaque à pastilles)
 PITCH = 2.54
 
@@ -412,7 +412,7 @@ def under_fac(x, y, dz=-6):
     return Vector((x, yb, Z_FRONT_TOP + yb * math.tan(THETA) - T_FAC + dz))
 
 up = Vector((0, 0, 6))
-cable("Nappe LEDs", [emb["LEDS"], emb["LEDS"] + Vector((0, 4, 10)), under_fac(57.5, 76, -12)])
+cable("Nappe LEDs", [emb["LEDS"], emb["LEDS"] + Vector((0, 4, 10)), under_fac(40, 42, -12)])
 cable("Nappe switches A", [emb["SW A"], emb["SW A"] + Vector((10, -12, 6)), under_fac(150, 150, -40), under_fac(175, 142, -40)])
 cable("Nappe switches B", [emb["SW B"], emb["SW B"] + Vector((14, -14, 8)), under_fac(200, 135, -42), under_fac(240, 110, -42), under_fac(305, 78, -40)])
 cable("Nappe OLED", [emb["OLED"], emb["OLED"] + Vector((0, 10, 8)), under_fac(103, 43, -12)], material=M_WHITE)

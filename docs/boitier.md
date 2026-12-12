@@ -8,10 +8,10 @@ Gabarit de perçage à l'échelle 1:1 : [A3](fabrication/gabarit-facade-A3.pdf) 
 
 ```
  ┌──────────────────────────────────────────────────────┐  ← arrière
- │  ┌───────────┐                                        │
- │  │ OLED 2,42"│       ○        ○        ○        ○      │  LEDs SW5–8  y = 42
- │  └───────────┘       ●        ●        ●        ●      │  SW5–SW8     y = 60
- │  [plaque électronique]  - - - - traverse bois - - - - - -│              y ≈ 98
+ │    ○       ○         ○        ○        ○        ○      │  USB, BT, LEDs SW5–8  y = 42
+ │  ┌───────────┐       ●        ●        ●        ●      │  SW5–SW8     y = 60
+ │  │ OLED 2,42"│                                        │  écran       y = 51…93
+ │  └───────────┘  - - - - - traverse bois - - - - - - - -│              y ≈ 98
  │    ○       ○         ○        ○        ○        ○      │  LEDs        y = 137
  │    ●       ●         ●        ●        ●        ●      │  FN1 FN2 | SW1–SW4  y = 155
  └──────────────────────────────────────────────────────┘  ← avant (y = 200)
@@ -19,12 +19,12 @@ Gabarit de perçage à l'échelle 1:1 : [A3](fabrication/gabarit-facade-A3.pdf) 
 ```
 
 - **Bloc d'action 4 × 2 à droite** : 65 mm entre switches, **95 mm entre rangées**.
-- **2 témoins (USB, BT)** sous l'écran, y = 76, à x = 57,5 et 87,5.
-- **Écran en haut à gauche** (circuit x = 37…108, y = 22…64), **FN1 et FN2 dessous**, alignés sur la rangée avant.
+- **2 témoins (USB, BT)** au-dessus de l'écran, sur la même ligne que les LEDs de SW5–SW8 (y = 42), à l'aplomb de FN1 et FN2 (x = 40 et 105).
+- **Écran à gauche, sous les témoins** (circuit x = 37…108, y = 51…93, fenêtre centrée en y = 74), **FN1 et FN2 dessous**, alignés sur la rangée avant.
 - 70 mm entre FN2 et SW1 pour séparer visuellement les deux groupes.
 - LEDs **18 mm** derrière chaque switch.
 - Fenêtre d'écran **58 × 30 mm**, centrée 2 mm vers l'avant par rapport aux trous de fixation (estimé d'après photo : connecteur à droite, bande noire large vers l'arrière). **Vérifier avant découpe** : découper la fenêtre dans le papier, présenter le module derrière avec ses vis, contrôler que l'affichage est centré.
-- **Plaque électronique** (132 × 66 mm) sous la zone gauche : x = 20…152, y = 66…132, entre l'OLED et les LEDs de FN1/FN2. Rien n'y dépasse sous la façade, contrairement au bloc d'action où les corps des switches descendent de 30–35 mm.
+- **Plaque électronique** (132 × 66 mm) sous la zone gauche : x = 20…152, y = 66…132. L'écran (≈ 5 mm d'épaisseur, broches comprises) passe **au-dessus de sa partie arrière** (y = 66…93) : dans cette bande, rien sur la plaque ne doit dépasser ≈ 10 mm (optos, résistances, et les embases KATANA, EXP, LEDS et OLED **coudées**, nappes à l'horizontale). Le DevKit et le 470 µF sont hors de cette zone.
 - **Traverse bois** seulement sous le bloc d'action (x ≥ 158, le DevKit arrive à x = 152) : à gauche, la façade est tenue par le cadre et la plaque reste libre.
 - SW8 est à 30 mm du bord droit : avec un cadre de 18 mm, il reste ~2 mm autour du corps du switch.
 - **Contrainte : hauteur totale ≤ 80 mm** (rangement sous un meuble), patins et dessus des switches compris.

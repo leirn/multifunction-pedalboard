@@ -171,7 +171,7 @@ def render(WIRES):
     ax.text(-1, -6.2, ("CÂBLAGE" if WIRES else "IMPLANTATION") + " DE LA PLAQUE — vue côté composants · haut = arrière du boîtier · DevKit tourné, USB vers l'arrière",
             fontsize=10, weight="bold")
     ax.text(-1, -4.9, "Fils isolés côté soudures (rails de masse en fil nu). Les fils de J1 passent sous le DevKit, entre les pastilles (demi-rangées). "
-                      "Les croisements se font fil isolé par-dessus.\n"
+                      "Les croisements se font fil isolé par-dessus. Embases 2 × 3 coudées (l'écran passe au-dessus des rangées 0 à 10).\n"
                       "ATTENTION : en retournant la plaque pour souder, la gauche et la droite s'inversent. Ordre des broches J1/J3 et côté USB/COM à vérifier sur la sérigraphie.",
             fontsize=7, va="top")
 

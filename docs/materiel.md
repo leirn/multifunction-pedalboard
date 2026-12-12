@@ -15,7 +15,7 @@ Implantation sur plaque à pastilles 2,54 mm (132 × 66 mm, découpée dans une 
 | 1 | ESP32-S3-DevKitC-1 N16R8 | 16 Mo flash, 8 Mo PSRAM octale |
 | 10 | Footswitch SPST momentané 2 broches « soft touch » | perçage 12 mm (à vérifier) |
 | 1 | OLED 2,42" 128×64 SSD1309 (DIYmore) | SPI (configuration d'usine, R4) ; fixation par 4 trous à 67 × 38,5 mm |
-| 12 | LED WS2812D-F5 (5 mm, traversante, sans collerette) | 10 au-dessus des switches + 2 témoins USB/BT sous l'écran ; montées sans clip, collées dans des perçages Ø 5 |
+| 12 | LED WS2812D-F5 (5 mm, traversante, sans collerette) | 10 au-dessus des switches + 2 témoins USB/BT au-dessus de l'écran ; montées sans clip, collées dans des perçages Ø 5 |
 | 1 | Assortiment de gaines thermo 2:1 (DELOCK 86264 : Ø 1,5 à 13 mm) | isoler les pattes des LEDs (Ø 1,5) et les raccords |
 | 10 | Condensateur 100 nF | découplage, un par LED (assortiment en stock) |
 | 1 | Condensateur 470–1000 µF / 10 V | entrée alimentation LEDs |
@@ -28,7 +28,7 @@ Implantation sur plaque à pastilles 2,54 mm (132 × 66 mm, découpée dans une 
 | 2 | Optocoupleur PC817 | sortie Katana FOOT CONTROL |
 | 2 | Résistance 1 kΩ | LED des optocoupleurs |
 | 1 | Rallonge USB-C à embase panneau | vers le port « USB » de la carte |
-| 6 | Nappes 6 fils 30 cm à connecteur IDC 2 × 3 (10 en stock) + 6 embases 2 × 3 au pas de 2,54 mm | switches A et B, OLED, LEDs, EXP1 + EXP2, KATANA : voir « Liaisons » |
+| 6 | Nappes 6 fils 30 cm à connecteur IDC 2 × 3 (10 en stock) + 6 embases 2 × 3 au pas de 2,54 mm, **coudées à 90°** (au moins KATANA, EXP, LEDS et OLED, qui sont sous l'écran) | switches A et B, OLED, LEDs, EXP1 + EXP2, KATANA : voir « Liaisons » |
 
 ## Brochage
 
