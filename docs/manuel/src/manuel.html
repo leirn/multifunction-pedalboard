@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Benji's Pedalboard — Manuel d'utilisation</title>
+<style>
+@page {
+  size: A5;
+  margin: 19mm 22mm 17mm 16mm;
+  @bottom-center { content: "Manuel d'utilisation · Benji's Pedalboard"; font: bold 7.6pt "Liberation Sans Narrow"; color: #111; }
+}
+@page :left {
+  margin: 19mm 16mm 17mm 22mm;
+  @top-center { content: element(hdrL); width: 100%; vertical-align: bottom; padding-bottom: 3mm; }
+  @left-middle { content: element(tabL); text-align: left; vertical-align: top; padding-top: 2mm; }
+  @bottom-left { content: counter(page); font: 8pt "Liberation Sans Narrow"; }
+  @bottom-right { content: "BPB-MU-001 Rév. A"; font: 7.6pt "Liberation Sans Narrow"; }
+}
+@page :right {
+  @top-center { content: element(hdrR); width: 100%; vertical-align: bottom; padding-bottom: 3mm; }
+  @right-middle { content: element(tabR); text-align: right; vertical-align: top; padding-top: 2mm; }
+  @bottom-right { content: counter(page); font: 8pt "Liberation Sans Narrow"; }
+  @bottom-left { content: "BPB-MU-001 Rév. A"; font: 7.6pt "Liberation Sans Narrow"; }
+}
+@page cover { margin: 0; @top-center { content: none } @bottom-center { content: none } @bottom-left { content: none } @bottom-right { content: none } @left-middle { content: none } @right-middle { content: none } }
+@page front { @left-middle { content: none } @right-middle { content: none } }
+
+.tabL { position: running(tabL); }
+.tabR { position: running(tabR); }
+.tabL img, .tabR img { width: 16mm; height: 172.2mm; }
+.hdrL { position: running(hdrL); }
+.hdrR { position: running(hdrR); }
+.hdr { width: 100%; border-collapse: collapse; }
+.hdr td { padding: 0; vertical-align: bottom; }
+.hdr .t { font: bold 11pt "Liberation Sans Narrow"; color: #1f6fc4; white-space: nowrap; letter-spacing: 0.02em; }
+.hdr .rule { border-bottom: 1.3pt solid #1f6fc4; width: 100%; }
+.hdr .logo img { height: 6.2mm; }
+.hdr .gap { width: 3mm; }
+
+html { font-family: "Crimson Text", serif; font-size: 9.6pt; line-height: 1.32; color: #111; hyphens: auto; }
+p { margin: 0 0 2.2mm 0; text-align: justify; text-indent: 0; }
+p + p { text-indent: 1.2em; }
+b, strong { font-weight: bold; }
+.k { font-family: "Liberation Sans Narrow"; font-weight: bold; font-size: 0.98em; letter-spacing: 0.02em; }
+
+/* chapitres */
+body { counter-reset: chap; }
+section.chap { page-break-before: right; counter-increment: chap; counter-reset: sec fig tab; }
+h1 { font: bold 19pt "Liberation Sans Narrow"; color: #1f6fc4; margin: 4mm 0 1mm 0; letter-spacing: 0.02em; }
+h1::before { content: "SECTION " counter(chap); display: block; font-size: 9pt; color: #555; letter-spacing: 0.12em; margin-bottom: 1mm; }
+h1 + .chapintro { border-top: 1.3pt solid #1f6fc4; padding-top: 2.5mm; margin-bottom: 4mm; font-style: italic; }
+h2 { font: bold 13pt "Liberation Sans Narrow"; margin: 5mm 0 2mm 0; counter-increment: sec; break-after: avoid; }
+h2::before { content: counter(chap) "." counter(sec) "\2002"; }
+h3 { font: bold 11pt "Liberation Sans Narrow"; text-transform: uppercase; margin: 4mm 0 1.5mm 0; border-bottom: 0.6pt solid #9a9a9a; padding-bottom: 0.6mm; break-after: avoid; }
+h4 { font: bold 10pt "Liberation Sans Narrow"; margin: 3mm 0 1mm 0; break-after: avoid; }
+
+/* procédures */
+.proc { font-family: "Liberation Sans Narrow"; font-size: 9.6pt; margin: 2mm 0 3mm 6mm; break-inside: avoid; }
+.proc h5 { font: bold 10pt "Liberation Sans Narrow"; margin: 0 0 1.2mm 0; }
+.proc ol { margin: 0; padding-left: 6mm; }
+.proc li { margin-bottom: 1mm; padding-left: 1mm; }
+@counter-style paren { system: extends decimal; suffix: ")  "; }
+.proc ol { list-style-type: paren; }
+.proc li::marker { font-weight: bold; }
+.proc li b { letter-spacing: 0.02em; }
+
+/* notes */
+.note { display: table; width: 100%; margin: 2.5mm 0; break-inside: avoid; }
+.note .i { display: table-cell; width: 9mm; vertical-align: middle; }
+.note .i img { width: 6.6mm; }
+.note .x { display: table-cell; border-top: 0.6pt solid #111; border-bottom: 0.6pt solid #111; padding: 1.4mm 0;
+  font: italic 9.4pt "Liberation Sans Narrow"; vertical-align: middle; }
+.note .x b { font-style: italic; }
+
+/* figures */
+figure { margin: 3mm 0 4mm 0; text-align: center; break-inside: avoid; counter-increment: fig; }
+figure img { max-width: 100%; }
+figure.screen img { width: 62mm; }
+figure.screen.s { }
+figure.half img { width: 49mm; margin: 0 1.2mm; }
+figcaption { font: bold 8.6pt "Liberation Sans Narrow"; margin-top: 1.5mm; }
+figcaption::before { content: "Figure " counter(chap) "-" counter(fig) "\2003"; }
+
+/* tableaux */
+table.t { width: 100%; border-collapse: collapse; margin: 2mm 0 3.5mm 0; font: 8.6pt "Liberation Sans Narrow"; break-inside: avoid; }
+table.t th { background: #1f6fc4; color: #fff; text-align: left; padding: 1mm 1.5mm; font-weight: bold; }
+table.t td { border-bottom: 0.5pt solid #b9c4d2; padding: 0.9mm 1.5mm; vertical-align: top; }
+table.t tr:nth-child(even) td { background: #eef3f9; }
+table.t caption { caption-side: bottom; font: bold 8.6pt "Liberation Sans Narrow"; padding-top: 1.2mm; counter-increment: tab; }
+table.t caption::before { content: "Tableau " counter(chap) "-" counter(tab) "\2003"; }
+.dot { display: inline-block; width: 2.6mm; height: 2.6mm; border-radius: 50%; vertical-align: -0.3mm; margin-right: 1mm; border: 0.3pt solid #333; }
+
+ol.legend { font: 9pt "Liberation Sans Narrow"; padding-left: 0; list-style: none; counter-reset: lg; margin: 1mm 0 3mm 0; }
+ol.legend li { counter-increment: lg; margin-bottom: 1.4mm; padding-left: 7mm; position: relative; }
+ol.legend li::before { content: counter(lg); position: absolute; left: 0; top: -0.2mm; width: 4.4mm; height: 4.4mm; border: 0.7pt solid #111;
+  border-radius: 50%; text-align: center; font-size: 7.5pt; line-height: 4.4mm; }
+ol.legend li b { font-weight: bold; }
+
+pre { font: 7.4pt "DejaVu Sans Mono"; background: #f2f4f7; border-left: 2pt solid #1f6fc4; padding: 2mm 2.5mm; white-space: pre-wrap; break-inside: avoid; }
+code { font: 0.86em "DejaVu Sans Mono"; }
+
+/* page de garde */
+.cover { page: cover; position: relative; height: 210mm; width: 148mm; background: #0d1622; color: #fff; overflow: hidden; }
+.cover .band { position: absolute; left: 0; top: 0; width: 148mm; height: 58mm; background: #1f6fc4; }
+.cover .logo { position: absolute; left: 14mm; top: 14mm; width: 100mm; padding: 4mm 5mm; background: #fff; }
+.cover .logo img { width: 90mm; }
+.cover .h0 { position: absolute; left: 14mm; width: 125mm; top: 64mm; font: bold 23pt "Liberation Sans Narrow"; letter-spacing: 0.03em; }
+.cover .sub { position: absolute; left: 14mm; width: 125mm; top: 77mm; font: 11pt "Liberation Sans Narrow"; color: #b9cde6; }
+.cover .photo { position: absolute; left: 6mm; top: 90mm; width: 136mm; }
+.cover .scr { position: absolute; right: 12mm; top: 158mm; width: 60mm; border: 1.5mm solid #000; }
+.cover .ref { position: absolute; left: 14mm; width: 100mm; bottom: 12mm; font: 8.5pt "Liberation Sans Narrow"; color: #b9cde6; line-height: 1.5; }
+
+.front { page: front; }
+.front h1::before { content: none; }
+.toc { list-style: none; padding: 0; font: 9.6pt "Liberation Sans Narrow"; }
+.toc li.tc { font-weight: bold; margin-top: 2.6mm; color: #1f6fc4; }
+.toc li.ts { padding-left: 6mm; }
+.toc a { color: inherit; text-decoration: none; }
+.toc a::after { content: leader(".") target-counter(attr(href), page); }
+.small { font-size: 8.4pt; }
+.c { text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- =============================== PAGE DE GARDE =============================== -->
+<div class="cover">
+  <div class="band"></div>
+  <div class="logo"><img src="gen/logo.png"></div>
+  <div class="h0">Manuel d'utilisation</div>
+  <div class="sub">Pédalier MIDI multifonction · USB · Bluetooth · Boss Katana</div>
+  <img class="photo" src="../../3d/rendu-assemble.png">
+  <img class="scr" src="gen/ecrans/splash.png">
+  <div class="ref">Firmware v{{VERSION}}<br>BPB-MU-001 Rév. A — décembre 2026<br>github.com/leirn/multifunction-pedalboard</div>
+</div>
+
+<!-- =============================== PAGES LIMINAIRES =============================== -->
+<div class="front">
+<h1>À propos de ce manuel</h1>
+<p>Ce manuel décrit l'utilisation du Benji's Pedalboard équipé du firmware <b>v{{VERSION}}</b>. Toutes les vues d'écran sont produites par le firmware lui-même, compilé sur ordinateur : elles sont identiques, pixel pour pixel, à ce qu'affiche l'écran OLED du pédalier.</p>
+
+<h3>Conventions</h3>
+<p>Les noms des footswitches et des prises sont écrits en caractères gras : <span class="k">FN1</span>, <span class="k">SW5</span>, <span class="k">EXP 1</span>. Les textes affichés à l'écran sont reproduits tels quels : <span class="k">B:LOOPER</span>. Un <i>appui</i> est un appui bref ; un appui <i>maintenu</i> précise toujours sa durée.</p>
+<div class="note"><div class="i"><img src="gen/note.svg"></div><div class="x"><b>NOTE :</b> les notes donnent une précision utile ou une astuce.</div></div>
+<div class="note"><div class="i"><img src="gen/warn.svg"></div><div class="x"><b>ATTENTION :</b> les mises en garde signalent un risque de mauvais fonctionnement ou de dommage au matériel.</div></div>
+
+<h3>Historique des révisions</h3>
+<table class="t">
+<tr><th>Révision</th><th>Date</th><th>Firmware</th><th>Description</th></tr>
+<tr><td>A</td><td>12/2026</td><td>v{{VERSION}}</td><td>Première édition</td></tr>
+</table>
+
+<h1 style="page-break-before: always">Table des matières</h1>
+<ul class="toc">
+  <li class="tc"><a href="#c1">1 Présentation</a></li>
+  <li class="ts"><a href="#s11">1.1 Le pédalier</a></li>
+  <li class="ts"><a href="#s12">1.2 Façade</a></li>
+  <li class="ts"><a href="#s13">1.3 Panneau arrière</a></li>
+  <li class="ts"><a href="#s14">1.4 Écran et LEDs</a></li>
+  <li class="tc"><a href="#c2">2 Mise en route</a></li>
+  <li class="ts"><a href="#s21">2.1 Alimentation</a></li>
+  <li class="ts"><a href="#s22">2.2 Démarrage</a></li>
+  <li class="ts"><a href="#s23">2.3 Menu de démarrage</a></li>
+  <li class="ts"><a href="#s24">2.4 Retour au menu et veille</a></li>
+  <li class="tc"><a href="#c3">3 Mode USB MIDI + Bluetooth</a></li>
+  <li class="ts"><a href="#s31">3.1 Connexion</a></li>
+  <li class="ts"><a href="#s32">3.2 Écran d'état</a></li>
+  <li class="ts"><a href="#s33">3.3 Pages et banques</a></li>
+  <li class="ts"><a href="#s34">3.4 Types d'action</a></li>
+  <li class="ts"><a href="#s35">3.5 Banques d'origine</a></li>
+  <li class="ts"><a href="#s36">3.6 Pédales d'expression</a></li>
+  <li class="tc"><a href="#c4">4 Mode Katana</a></li>
+  <li class="ts"><a href="#s41">4.1 Principe et branchement</a></li>
+  <li class="ts"><a href="#s42">4.2 Commandes</a></li>
+  <li class="ts"><a href="#s43">4.3 Synchronisation avec l'ampli</a></li>
+  <li class="tc"><a href="#c5">5 Calibration des pédales</a></li>
+  <li class="tc"><a href="#c6">6 Gig Performer</a></li>
+  <li class="tc"><a href="#c7">7 Personnalisation et mise à jour</a></li>
+  <li class="tc"><a href="#c8">8 Annexes</a></li>
+  <li class="ts"><a href="#a1">A Caractéristiques techniques</a></li>
+  <li class="ts"><a href="#a2">B Implémentation MIDI</a></li>
+  <li class="ts"><a href="#a3">C Dépannage</a></li>
+  <li class="ts"><a href="#a4">D Aide-mémoire des commandes</a></li>
+</ul>
+</div>
+
+<!-- =============================== 1 PRÉSENTATION =============================== -->
+<section class="chap" id="c1">
+<div class="tabL"><img src="gen/tabs/c1-L.svg"></div><div class="tabR"><img src="gen/tabs/c1-R.svg"></div>
+<div class="hdrL"><table class="hdr"><tr><td class="t">PRÉSENTATION</td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="logo"><img src="gen/logo.png"></td></tr></table></div>
+<div class="hdrR"><table class="hdr"><tr><td class="logo"><img src="gen/logo.png"></td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="t">PRÉSENTATION</td></tr></table></div>
+<h1>PRÉSENTATION</h1>
+<div class="chapintro">Ce que fait le pédalier, et où se trouvent ses commandes, ses prises et ses voyants.</div>
+
+<h2 id="s11">LE PÉDALIER</h2>
+<p>Le Benji's Pedalboard est un pédalier de commande à dix footswitches. Il ne traite pas le son : il envoie des ordres. Selon le mode choisi au démarrage, il pilote un logiciel MIDI (Gig Performer, un séquenceur, une application iPad) par câble USB ou en Bluetooth, ou commande directement un amplificateur Boss Katana par sa prise FOOT CONTROL.</p>
+<p>Deux pédales d'expression du commerce peuvent s'y brancher ; leur course est convertie en messages MIDI. Un écran OLED et douze LEDs indiquent en permanence l'état du pédalier, lisibles depuis la position debout.</p>
+
+<table class="t">
+<tr><th>Mode</th><th>Usage</th></tr>
+<tr><td><b>USB MIDI + BT</b></td><td>Program Change et Control Change vers un ordinateur ou une tablette, en USB et en Bluetooth à la fois. 16 switches par page A / page B, banques configurables.</td></tr>
+<tr><td><b>KATANA</b></td><td>Remplace un footswitch Boss FS-6 / FS-7 branché sur la prise FOOT CONTROL de l'ampli : banques A/B et canaux 1/2.</td></tr>
+<tr><td><b>CALIBRATION</b></td><td>Mesure la course des pédales d'expression et l'enregistre.</td></tr>
+<caption>Modes de fonctionnement</caption>
+</table>
+
+<h2 id="s12">FAÇADE</h2>
+<p>Tous les organes de commande sont sur la façade. L'écran et les deux touches de fonction <span class="k">FN1</span> et <span class="k">FN2</span> occupent la partie gauche ; le bloc d'action de huit footswitches, à droite, est disposé sur deux rangées de quatre.</p>
+<figure><img src="gen/fig/facade-reperes.png"><figcaption>Façade (mode MIDI, rig FLOYD sélectionné)</figcaption></figure>
+<ol class="legend">
+  <li><b>Écran OLED</b> 2,42" — mode, banque, dernière action, état des switches (voir 1.4).</li>
+  <li><b>Témoin USB</b> — état de la liaison USB, ou de la liaison avec le Katana.</li>
+  <li><b>Témoin BT</b> — appareil Bluetooth connecté.</li>
+  <li><b>FN1</b> — dans les menus : faire défiler. En mode MIDI : basculer entre page A et page B.</li>
+  <li><b>FN2</b> — dans les menus : valider. En mode MIDI : banque suivante ; maintenu 0,6 s : banque précédente ; maintenu 3 s : retour au menu de démarrage.</li>
+  <li><b>LED d'état</b> — une au-dessus de chaque footswitch ; sa couleur indique le type d'action, son intensité l'état (voir 1.4).</li>
+  <li><b>Rangée avant du bloc d'action</b> : <span class="k">SW1</span> à <span class="k">SW4</span>, de gauche à droite.</li>
+  <li><b>Rangée arrière du bloc d'action</b> : <span class="k">SW5</span> à <span class="k">SW8</span>, de gauche à droite.</li>
+</ol>
+
+<h2 id="s13">PANNEAU ARRIÈRE</h2>
+<p>Les prises sont regroupées à l'arrière, côté droit lorsqu'on regarde le panneau arrière (côté gauche vu de face).</p>
+<figure><img src="gen/fig/panneau-arriere.png"><figcaption>Panneau arrière (vu de l'arrière)</figcaption></figure>
+<ol class="legend">
+  <li><b>COM</b> (USB-C) — alimentation par un chargeur USB et mise à jour du firmware.</li>
+  <li><b>USB</b> (USB-C) — liaison USB MIDI avec l'ordinateur ; alimente aussi le pédalier.</li>
+  <li><b>EXP 1</b> (jack 6,35 stéréo) — pédale d'expression 1.</li>
+  <li><b>EXP 2</b> (jack 6,35 stéréo) — pédale d'expression 2.</li>
+  <li><b>KATANA</b> (jack 6,35 stéréo) — vers la prise FOOT CONTROL du Boss Katana.</li>
+</ol>
+<div class="note"><div class="i"><img src="gen/note.svg"></div><div class="x"><b>NOTE :</b> la prise KATANA est isolée électriquement du reste du pédalier par deux optocoupleurs : elle ne crée pas de boucle de masse avec l'ampli.</div></div>
+
+<h2 id="s14">ÉCRAN ET LEDS</h2>
+<h3>Écran</h3>
+<p>L'écran monochrome de 128 × 64 points affiche le menu de démarrage, puis l'écran propre à chaque mode. Le contenu de chacun est détaillé dans la section correspondante. Après cinq minutes sans appui, sa luminosité baisse pour éviter le marquage ; le premier appui sur n'importe quel switch la rétablit, sans déclencher d'action supplémentaire autre que celle du switch.</p>
+
+<h3>LEDs des footswitches</h3>
+<p>Chaque LED a deux intensités : <b>faible</b> lorsque l'action est disponible mais inactive, <b>vive</b> lorsqu'elle est active (rig sélectionné, effet enclenché). Une LED éteinte signale un switch sans fonction dans le mode en cours. La couleur indique le type d'action :</p>
+<table class="t">
+<tr><th>Couleur</th><th>Mode MIDI</th><th>Mode Katana</th></tr>
+<tr><td><span class="dot" style="background:#28acf8"></span>Bleu</td><td>Program Change (rig, preset)</td><td>Bascules BANK et CH</td></tr>
+<tr><td><span class="dot" style="background:#00fc40"></span>Vert</td><td>CC bascule (effet marche/arrêt)</td><td>—</td></tr>
+<tr><td><span class="dot" style="background:#f88c00"></span>Orange</td><td>CC exclusif (un seul actif par groupe)</td><td>Sélection directe A1…B2</td></tr>
+<tr><td><span class="dot" style="background:#c800f8"></span>Violet</td><td>CC momentané (actif tant que le switch est enfoncé)</td><td>—</td></tr>
+<tr><td><span class="dot" style="background:#fff"></span>Blanc</td><td>FN1 (page A), FN2</td><td>FN2</td></tr>
+<tr><td><span class="dot" style="background:#f88c00"></span>Orange vif sur FN1</td><td>Page B active</td><td>—</td></tr>
+<caption>Couleurs des LEDs</caption>
+</table>
+
+<h3>Témoins sous l'écran</h3>
+<table class="t">
+<tr><th>Mode</th><th>Témoin USB</th><th>Témoin BT</th></tr>
+<tr><td>Menu, calibration</td><td>éteint</td><td>éteint</td></tr>
+<tr><td>USB MIDI + BT</td><td><span class="dot" style="background:#00fc40"></span>vert : ordinateur connecté<br><span class="dot" style="background:#ff2020"></span>rouge : pas de liaison USB</td><td><span class="dot" style="background:#1a4cff"></span>bleu : appareil connecté<br>éteint : aucun</td></tr>
+<tr><td>Katana</td><td><span class="dot" style="background:#f88c00;opacity:.5"></span>orange faible ; flash vif à chaque ordre envoyé</td><td>éteint</td></tr>
+<caption>Témoins de liaison</caption>
+</table>
+</section>
+
+<!-- =============================== 2 MISE EN ROUTE =============================== -->
+<section class="chap" id="c2">
+<div class="tabL"><img src="gen/tabs/c2-L.svg"></div><div class="tabR"><img src="gen/tabs/c2-R.svg"></div>
+<div class="hdrL"><table class="hdr"><tr><td class="t">MISE EN ROUTE</td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="logo"><img src="gen/logo.png"></td></tr></table></div>
+<div class="hdrR"><table class="hdr"><tr><td class="logo"><img src="gen/logo.png"></td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="t">MISE EN ROUTE</td></tr></table></div>
+<h1>MISE EN ROUTE</h1>
+<div class="chapintro">Alimenter le pédalier, le démarrer et choisir un mode.</div>
+
+<h2 id="s21">ALIMENTATION</h2>
+<p>Le pédalier n'a ni pile ni interrupteur : il démarre dès qu'il est alimenté par l'une de ses deux prises USB-C, et s'arrête lorsqu'on le débranche. Sa consommation reste inférieure à 300 mA, ce que fournit n'importe quel port USB d'ordinateur.</p>
+<table class="t">
+<tr><th>Utilisation</th><th>Brancher sur</th></tr>
+<tr><td>Avec un ordinateur (mode MIDI)</td><td><b>USB</b>, vers l'ordinateur. Un seul câble pour l'alimentation et le MIDI.</td></tr>
+<tr><td>Bluetooth seul, ou mode Katana</td><td><b>COM</b>, vers un chargeur USB-C (5 V) ou une batterie externe.</td></tr>
+<tr><td>Mise à jour du firmware</td><td><b>COM</b>, vers l'ordinateur (voir section 7).</td></tr>
+<caption>Choix de la prise USB-C</caption>
+</table>
+<div class="note"><div class="i"><img src="gen/note.svg"></div><div class="x"><b>NOTE :</b> les deux prises peuvent être branchées en même temps, par exemple un chargeur sur COM et l'ordinateur sur USB.</div></div>
+
+<h2 id="s22">DÉMARRAGE</h2>
+<p>À la mise sous tension, l'écran affiche pendant deux secondes l'écran d'accueil, avec le numéro de version du firmware en bas à droite. Le menu de démarrage apparaît ensuite.</p>
+<figure class="screen"><img src="gen/ecrans/splash.png" style="width:80mm"><figcaption>Écran d'accueil</figcaption></figure>
+
+<h2 id="s23">MENU DE DÉMARRAGE</h2>
+<p>Le menu propose les trois modes. Le mode en surbrillance est celui qui sera lancé par <span class="k">FN2</span> ; les LEDs de <span class="k">SW1</span> à <span class="k">SW3</span> prennent la couleur du mode qu'elles lancent, la LED du mode sélectionné en intensité vive.</p>
+<figure><img src="gen/fig/ecran-menu.png" style="width:104mm"><figcaption>Menu de démarrage</figcaption></figure>
+<div class="proc"><h5>Choisir un mode avec FN1 et FN2 :</h5><ol>
+<li>Appuyer sur <b>FN1</b> pour faire défiler les modes jusqu'au mode voulu.</li>
+<li>Appuyer brièvement sur <b>FN2</b> pour lancer le mode en surbrillance.</li>
+</ol></div>
+<div class="proc"><h5>Choisir un mode directement :</h5><ol>
+<li>Appuyer sur <b>SW1</b> (USB MIDI + BT), <b>SW2</b> (Katana) ou <b>SW3</b> (Calibration). Le mode démarre immédiatement.</li>
+</ol></div>
+<figure><img src="gen/fig/facade-menu.png" style="width:100mm"><figcaption>Façade au menu de démarrage</figcaption></figure>
+
+<h2 id="s24">RETOUR AU MENU ET VEILLE</h2>
+<div class="proc"><h5>Revenir au menu de démarrage :</h5><ol>
+<li>Maintenir <b>FN2</b> enfoncé pendant 3 secondes, quel que soit le mode.</li>
+<li>Le pédalier redémarre : écran d'accueil, puis menu.</li>
+</ol></div>
+<div class="note"><div class="i"><img src="gen/note.svg"></div><div class="x"><b>NOTE :</b> le retour au menu passe par un redémarrage complet, car la liaison USB ne peut pas changer de nature à chaud. L'ordinateur voit le pédalier se déconnecter puis se reconnecter.</div></div>
+<div class="note"><div class="i"><img src="gen/note.svg"></div><div class="x"><b>NOTE :</b> en mode MIDI, maintenir <b>FN2</b> passe d'abord à la banque précédente (à 0,6 s) avant le redémarrage (à 3 s). C'est sans conséquence, puisque le pédalier redémarre.</div></div>
+</section>
+
+<!-- =============================== 3 MODE MIDI =============================== -->
+<section class="chap" id="c3">
+<div class="tabL"><img src="gen/tabs/c3-L.svg"></div><div class="tabR"><img src="gen/tabs/c3-R.svg"></div>
+<div class="hdrL"><table class="hdr"><tr><td class="t">MODE USB MIDI + BLUETOOTH</td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="logo"><img src="gen/logo.png"></td></tr></table></div>
+<div class="hdrR"><table class="hdr"><tr><td class="logo"><img src="gen/logo.png"></td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="t">MODE USB MIDI + BLUETOOTH</td></tr></table></div>
+<h1>MODE USB MIDI + BLUETOOTH</h1>
+<div class="chapintro">Piloter un logiciel MIDI : rigs, effets, looper et pédales d'expression.</div>
+
+<h2 id="s31">CONNEXION</h2>
+<p>Dans ce mode, le pédalier est un périphérique MIDI standard nommé <b>« Pedalier S3 »</b>. Il ne demande aucun pilote. Chaque message part simultanément sur l'USB et sur le Bluetooth : il n'y a rien à choisir.</p>
+<h3>USB</h3>
+<p>Relier la prise <span class="k">USB</span> à l'ordinateur. Le pédalier apparaît dans la liste des entrées MIDI du logiciel. Sur iPad, utiliser un câble USB-C vers USB-C. Le témoin USB passe au vert lorsque l'ordinateur a reconnu le pédalier.</p>
+<h3>Bluetooth</h3>
+<p>Le pédalier est visible en Bluetooth MIDI dès que le mode est lancé. L'appairage ne se fait pas dans les réglages Bluetooth généraux, mais depuis l'outil MIDI du système ou de l'application.</p>
+<div class="proc"><h5>Appairer avec un Mac :</h5><ol>
+<li>Ouvrir <b>Configuration audio et MIDI</b>, puis <b>Fenêtre &gt; Afficher la fenêtre MIDI</b>.</li>
+<li>Cliquer sur l'icône <b>Bluetooth</b> de la barre d'outils.</li>
+<li>Cliquer sur <b>Se connecter</b> en face de « Pedalier S3 ». Le témoin BT s'allume en bleu.</li>
+</ol></div>
+<div class="proc"><h5>Appairer avec un iPad :</h5><ol>
+<li>Lancer le mode USB MIDI + BT sur le pédalier.</li>
+<li>Dans l'application musicale, ouvrir ses réglages MIDI et choisir l'option <b>Bluetooth MIDI</b>.</li>
+<li>Toucher « Pedalier S3 » dans la liste. Le témoin BT s'allume en bleu.</li>
+</ol></div>
+<div class="note"><div class="i"><img src="gen/note.svg"></div><div class="x"><b>NOTE :</b> Windows prend mal en charge le Bluetooth MIDI. Sous Windows, utiliser l'USB.</div></div>
+
+<h2 id="s32">ÉCRAN D'ÉTAT</h2>
+<p>L'écran d'état est conçu pour être lu de loin : la dernière action occupe le centre en grands caractères. En dessous, deux rangées de quatre cases reproduisent la disposition du bloc d'action ; une case pleine signale un switch actif.</p>
+<figure><img src="gen/fig/ecran-etat.png"><figcaption>Écran d'état du mode MIDI</figcaption></figure>
+<p>Après un changement de banque, la grande zone affiche <span class="k">---</span> jusqu'à la prochaine action. La mention <span class="k">USB</span> ou <span class="k">BT</span> en haut à droite n'apparaît que lorsque la liaison correspondante est établie.</p>
+<figure class="half"><img src="gen/ecrans/pc-rigs2-vide.png"><img src="gen/ecrans/pc-bt-seul.png"><figcaption>Après un changement de banque (à gauche) ; liaison Bluetooth seule (à droite)</figcaption></figure>
+
+<h2 id="s33">PAGES ET BANQUES</h2>
+<p>Les huit switches du bloc d'action changent de rôle selon la <b>banque</b> en cours. Les banques sont réparties sur deux <b>pages</b> :</p>
+<ul class="small">
+<li><b>Page A</b> : les banques de jeu (rigs, sons, effets) ;</li>
+<li><b>Page B</b> : des banques toujours à portée de pied, quel que soit le son en cours — par défaut le looper.</li>
+</ul>
+<p>On dispose ainsi de seize switches sans changer de banque. Chaque page mémorise sa banque : en revenant sur une page, on retrouve la banque qu'on y avait laissée. La page B utilise le canal MIDI 2, ce qui permet au logiciel de distinguer ses commandes de celles de la page A.</p>
+<figure><img src="gen/fig/facade-pagea.png" style="width:100mm"><figcaption>Page A, banque RIGS 1 : rig METAL actif</figcaption></figure>
+<div class="proc"><h5>Basculer entre page A et page B :</h5><ol>
+<li>Appuyer sur <b>FN1</b>.</li>
+<li>En page B, la LED de <b>FN1</b> passe à l'orange vif et le titre de l'écran commence par <b>B:</b>.</li>
+<li>Appuyer de nouveau sur <b>FN1</b> pour revenir à la page A.</li>
+</ol></div>
+<figure><img src="gen/fig/facade-pageb.png" style="width:100mm"><figcaption>Page B, banque LOOPER : enregistrement en cours sur la piste 1</figcaption></figure>
+<div class="proc"><h5>Changer de banque dans la page en cours :</h5><ol>
+<li>Appuyer brièvement sur <b>FN2</b> : banque suivante. Après la dernière banque, on revient à la première.</li>
+<li>Maintenir <b>FN2</b> 0,6 seconde : banque précédente.</li>
+</ol></div>
+<div class="note"><div class="i"><img src="gen/note.svg"></div><div class="x"><b>NOTE :</b> si un switch momentané (REC, TAP…) est encore enfoncé au moment d'un changement de page ou de banque, le pédalier envoie son relâchement : aucune commande ne reste bloquée dans le logiciel.</div></div>
+
+<h2 id="s34">TYPES D'ACTION</h2>
+<p>Chaque switch d'une banque a l'un des quatre comportements suivants. La couleur de sa LED l'indique.</p>
+<table class="t">
+<tr><th>Type</th><th>LED</th><th>À l'appui</th><th>Au relâchement</th></tr>
+<tr><td><b>Program Change</b></td><td><span class="dot" style="background:#28acf8"></span>bleu</td><td>PC n ; ce switch devient le seul actif parmi les PC de la banque</td><td>—</td></tr>
+<tr><td><b>CC bascule</b></td><td><span class="dot" style="background:#00fc40"></span>vert</td><td>CC = 127 puis 0 en alternance</td><td>—</td></tr>
+<tr><td><b>CC exclusif</b></td><td><span class="dot" style="background:#f88c00"></span>orange</td><td>CC = 127 ; les autres switches du même groupe passent à 0</td><td>—</td></tr>
+<tr><td><b>CC momentané</b></td><td><span class="dot" style="background:#c800f8"></span>violet</td><td>CC = 127</td><td>CC = 0</td></tr>
+<caption>Types d'action du mode MIDI</caption>
+</table>
+<figure><img src="gen/fig/facade-effets.png" style="width:100mm"><figcaption>Banque EFFETS : delay, reverb et looper enclenchés</figcaption></figure>
+
+<h2 id="s35">BANQUES D'ORIGINE</h2>
+<p>Le firmware est livré avec les banques suivantes. Elles se modifient librement (voir section 7). Le premier tableau concerne la page A, sur le canal MIDI 1.</p>
+<table class="t">
+<tr><th>Banque</th><th>SW1 – SW4 (rangée avant)</th><th>SW5 – SW8 (rangée arrière)</th></tr>
+<tr><td><b>RIGS 1</b></td><td>PC 0 à 3 : METAL, BODOM, MOORE, GREEN</td><td>PC 4 à 7 : GNR, FLOYD, OZZY, PANTRA</td></tr>
+<tr><td><b>RIGS 2</b></td><td>PC 8 à 11 : VAI, VHALEN, libres</td><td>PC 12 à 15 : libres</td></tr>
+<tr><td><b>DUO</b></td><td>Guitare 1 : clean, saturé, solo (CC 20 à 22, exclusifs), boost (CC 23)</td><td>Guitare 2 : CC 30 à 32 (exclusifs), boost (CC 33)</td></tr>
+<tr><td><b>EFFETS</b></td><td>Delay, reverb, chorus (CC 40 à 42), tap tempo (CC 43, momentané)</td><td>Wah, octave, looper, mute (CC 44 à 47)</td></tr>
+<caption>Page A</caption>
+</table>
+<table class="t">
+<tr><th>Banque</th><th>SW1 – SW4 (rangée avant)</th><th>SW5 – SW8 (rangée arrière)</th></tr>
+<tr><td><b>LOOPER</b></td><td>REC, PLAY, STOP, UNDO (CC 60 à 63, momentanés)</td><td>Pistes 1 à 3 (CC 64 à 66, exclusives), CLEAR (CC 67, momentané)</td></tr>
+<caption>Page B (canal MIDI 2)</caption>
+</table>
+<figure class="half"><img src="gen/ecrans/pc-duo.png"><img src="gen/ecrans/pc-pageb.png"><figcaption>Banque DUO (à gauche) ; page B, piste 2 (à droite)</figcaption></figure>
+
+<h2 id="s36">PÉDALES D'EXPRESSION</h2>
+<p>Les pédales branchées sur <span class="k">EXP 1</span> et <span class="k">EXP 2</span> envoient leur position en continu, de 0 à 127, sur le canal 1 :</p>
+<table class="t">
+<tr><th>Prise</th><th>Message</th><th>Usage courant</th></tr>
+<tr><td><b>EXP 1</b></td><td>CC 11</td><td>Expression, wah</td></tr>
+<tr><td><b>EXP 2</b></td><td>CC 7</td><td>Volume</td></tr>
+<caption>Messages des pédales d'expression</caption>
+</table>
+<p>Les pédales fonctionnent dans les deux pages et dans toutes les banques. Les valeurs extrêmes sont élargies de quelques pour cent, pour que les butées donnent sûrement 0 et 127.</p>
+<figure class="screen"><img src="gen/ecrans/pc-exp.png"><figcaption>Mouvement de la pédale EXP 1 : le dernier message est affiché en bas</figcaption></figure>
+<div class="note"><div class="i"><img src="gen/note.svg"></div><div class="x"><b>NOTE :</b> une pédale non calibrée n'envoie rien. Calibrer chaque pédale une fois, à sa première utilisation (section 5). Utiliser des pédales à jack stéréo (TRS), course sur la bague.</div></div>
+</section>
+
+<!-- =============================== 4 KATANA =============================== -->
+<section class="chap" id="c4">
+<div class="tabL"><img src="gen/tabs/c4-L.svg"></div><div class="tabR"><img src="gen/tabs/c4-R.svg"></div>
+<div class="hdrL"><table class="hdr"><tr><td class="t">MODE KATANA</td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="logo"><img src="gen/logo.png"></td></tr></table></div>
+<div class="hdrR"><table class="hdr"><tr><td class="logo"><img src="gen/logo.png"></td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="t">MODE KATANA</td></tr></table></div>
+<h1>MODE KATANA</h1>
+<div class="chapintro">Commander un Boss Katana sans ordinateur, par sa prise FOOT CONTROL.</div>
+
+<h2 id="s41">PRINCIPE ET BRANCHEMENT</h2>
+<p>En mode Katana, le pédalier se comporte comme un footswitch double Boss FS-6 ou FS-7 : il ferme brièvement l'un ou l'autre des deux contacts de la prise FOOT CONTROL, comme le ferait un appui sur le footswitch d'origine. Les contacts sont isolés du pédalier par des optocoupleurs.</p>
+<div class="proc"><h5>Brancher le Katana :</h5><ol>
+<li>Relier la prise <b>KATANA</b> du pédalier à la prise <b>FOOT CONTROL</b> de l'ampli, avec un câble jack 6,35 mm <b>stéréo</b> (TRS).</li>
+<li>Alimenter le pédalier par la prise <b>COM</b> (chargeur USB ou batterie).</li>
+<li>Au menu de démarrage, appuyer sur <b>SW2</b>.</li>
+</ol></div>
+<div class="note"><div class="i"><img src="gen/warn.svg"></div><div class="x"><b>ATTENTION :</b> un câble mono (TS) ne transmet qu'un seul des deux contacts : les bascules de canal ne fonctionneraient pas.</div></div>
+
+<h2 id="s42">COMMANDES</h2>
+<figure><img src="gen/fig/facade-katana.png" style="width:100mm"><figcaption>Façade en mode Katana : banque A, canal 1</figcaption></figure>
+<table class="t">
+<tr><th>Switch</th><th>Action</th></tr>
+<tr><td><b>SW1</b></td><td>Bascule BANK A / BANK B</td></tr>
+<tr><td><b>SW2</b></td><td>Bascule CH 1 / CH 2</td></tr>
+<tr><td><b>SW3, SW4</b></td><td>Sans fonction (LED éteinte)</td></tr>
+<tr><td><b>SW5 à SW8</b></td><td>Sélection directe : A1, A2, B1, B2</td></tr>
+<tr><td><b>FN2</b> maintenu 3 s</td><td>Retour au menu de démarrage</td></tr>
+<caption>Commandes du mode Katana</caption>
+</table>
+<p>L'écran affiche en grand la combinaison banque/canal en cours. Le témoin USB, orange faible, s'allume brièvement en orange vif à chaque ordre envoyé à l'ampli : c'est la confirmation qu'une impulsion est partie.</p>
+<figure class="half"><img src="gen/ecrans/katana-a1.png"><img src="gen/ecrans/katana-b2.png"><figcaption>Écran du mode Katana : A1 (à gauche), B2 (à droite)</figcaption></figure>
+<p>Pour une sélection directe, le pédalier envoie autant d'impulsions que nécessaire, l'une après l'autre ; passer de A1 à B2 en demande deux. Elles sont espacées de quelques dizaines de millisecondes, le changement reste instantané à l'oreille.</p>
+
+<h2 id="s43">SYNCHRONISATION AVEC L'AMPLI</h2>
+<p>La prise FOOT CONTROL ne renvoie aucune information : le pédalier ne connaît pas l'état réel de l'ampli. Il suppose <b>BANK A, CH 1</b> au démarrage et suit ensuite ses propres ordres. Si l'ampli a été manipulé directement, l'écran et l'ampli peuvent ne plus correspondre.</p>
+<div class="proc"><h5>Remettre l'écran et l'ampli d'accord :</h5><ol>
+<li>Observer l'ampli. Si sa banque ne correspond pas à l'écran, appuyer sur <b>SW1</b>.</li>
+<li>Si son canal ne correspond pas à l'écran, appuyer sur <b>SW2</b>.</li>
+<li>Les sélections directes <b>SW5</b> à <b>SW8</b> fonctionnent de nouveau normalement.</li>
+</ol></div>
+<div class="note"><div class="i"><img src="gen/note.svg"></div><div class="x"><b>NOTE :</b> le pilotage du Katana par USB, qui permettra de connaître son état réel et d'accéder à ses effets, est prévu dans une version ultérieure du firmware.</div></div>
+</section>
+
+<!-- =============================== 5 CALIBRATION =============================== -->
+<section class="chap" id="c5">
+<div class="tabL"><img src="gen/tabs/c5-L.svg"></div><div class="tabR"><img src="gen/tabs/c5-R.svg"></div>
+<div class="hdrL"><table class="hdr"><tr><td class="t">CALIBRATION</td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="logo"><img src="gen/logo.png"></td></tr></table></div>
+<div class="hdrR"><table class="hdr"><tr><td class="logo"><img src="gen/logo.png"></td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="t">CALIBRATION</td></tr></table></div>
+<h1 id="c5h">CALIBRATION DES PÉDALES</h1>
+<div class="chapintro">Mesurer la course réelle des pédales d'expression pour en tirer toute la plage MIDI.</div>
+<p>Toutes les pédales d'expression n'ont pas la même course électrique : certaines n'utilisent qu'une partie de leur potentiomètre. La calibration enregistre les butées réelles de chaque pédale, pour que la course complète donne exactement 0 à 127. Elle est conservée dans la mémoire du pédalier, même hors tension ; il suffit de la refaire lorsqu'on change de pédale.</p>
+<figure><img src="gen/fig/ecran-calib.png"><figcaption>Écran de calibration : EXP 1 calibrée, EXP 2 en cours</figcaption></figure>
+<div class="proc"><h5>Calibrer les pédales d'expression :</h5><ol>
+<li>Brancher les pédales sur <b>EXP 1</b> et/ou <b>EXP 2</b>, puis mettre le pédalier sous tension.</li>
+<li>Au menu de démarrage, appuyer sur <b>SW3</b>. Les LEDs de <b>FN1</b> (rouge) et <b>FN2</b> (vert) s'allument.</li>
+<li>Amener chaque pédale en butée basse, puis en butée haute. La zone hachurée s'étend à mesure que la course est parcourue.</li>
+<li>Vérifier que <b>OK</b> s'affiche en face de chaque pédale branchée.</li>
+<li>Appuyer sur <b>FN2</b> pour enregistrer, ou sur <b>FN1</b> pour annuler et conserver l'ancienne calibration. Le pédalier revient au menu.</li>
+</ol></div>
+<figure><img src="gen/fig/facade-calib.png" style="width:100mm"><figcaption>Façade en calibration</figcaption></figure>
+<div class="note"><div class="i"><img src="gen/note.svg"></div><div class="x"><b>NOTE :</b> une pédale dont la course n'a pas été parcourue, ou dont la course est trop courte (<b>--</b>), est désactivée à l'enregistrement : elle n'enverra aucun message. C'est aussi le cas d'une prise sans pédale.</div></div>
+<figure class="screen"><img src="gen/ecrans/calib-debut.png"><figcaption>Écran à l'entrée en calibration, avant tout mouvement</figcaption></figure>
+</section>
+
+<!-- =============================== 6 GIG PERFORMER =============================== -->
+<section class="chap" id="c6">
+<div class="tabL"><img src="gen/tabs/c6-L.svg"></div><div class="tabR"><img src="gen/tabs/c6-R.svg"></div>
+<div class="hdrL"><table class="hdr"><tr><td class="t">GIG PERFORMER</td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="logo"><img src="gen/logo.png"></td></tr></table></div>
+<div class="hdrR"><table class="hdr"><tr><td class="logo"><img src="gen/logo.png"></td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="t">GIG PERFORMER</td></tr></table></div>
+<h1>GIG PERFORMER</h1>
+<div class="chapintro">Associer les switches du pédalier aux rackspaces et aux widgets de Gig Performer.</div>
+<p>Le pédalier fonctionne avec tout logiciel MIDI ; cette section prend l'exemple de Gig Performer, pour lequel les banques d'origine ont été conçues. Le principe reste le même ailleurs : Program Change pour changer de son, Control Change pour les commandes.</p>
+
+<h3>Rackspaces : Program Change</h3>
+<p>Les switches bleus des banques RIGS envoient un Program Change. Gig Performer y répond en changeant de rackspace : PC 0 sélectionne le premier rackspace, PC 1 le deuxième, et ainsi de suite.</p>
+<div class="proc"><h5>Activer le changement de rackspace :</h5><ol>
+<li>Dans les options MIDI de Gig Performer, vérifier que l'entrée « Pedalier S3 » est active.</li>
+<li>Activer le changement de rackspace par Program Change pour cette entrée.</li>
+<li>Ranger les rackspaces dans l'ordre des switches : METAL en premier (PC 0), BODOM ensuite (PC 1)…</li>
+</ol></div>
+
+<h3>Widgets : MIDI Learn</h3>
+<p>Les switches verts, orange et violets envoient des Control Change. On les associe aux widgets (boutons, interrupteurs) d'un rackspace par apprentissage.</p>
+<div class="proc"><h5>Associer un switch à un widget :</h5><ol>
+<li>Passer en mode édition du panneau, puis sélectionner le widget.</li>
+<li>Dans l'onglet <b>MIDI</b> du widget, cliquer sur <b>Learn</b>.</li>
+<li>Appuyer sur le switch du pédalier. Le numéro de CC et le canal s'affichent.</li>
+<li>Pour un switch vert (bascule), régler le widget en mode bouton à bascule ; pour un switch violet (momentané), en mode momentané.</li>
+</ol></div>
+<div class="note"><div class="i"><img src="gen/note.svg"></div><div class="x"><b>NOTE :</b> les commandes de la page B arrivent sur le canal 2. Un même numéro de CC peut donc piloter deux widgets différents selon la page, à condition de filtrer le canal dans l'apprentissage.</div></div>
+
+<h3>Looper et pédales</h3>
+<p>Associer les switches de la banque LOOPER (page B) aux commandes du looper utilisé, de la même façon. Les pédales d'expression se règlent aussi par MIDI Learn : déplacer la pédale pendant l'apprentissage. Pour une pédale de volume, associer CC 7 (EXP 2) au widget de volume ; pour une wah, CC 11 (EXP 1) au paramètre de la wah.</p>
+<p>L'écran du pédalier aide au réglage : la ligne du bas affiche chaque message envoyé, avec son numéro et son canal.</p>
+</section>
+
+<!-- =============================== 7 PERSONNALISATION =============================== -->
+<section class="chap" id="c7">
+<div class="tabL"><img src="gen/tabs/c7-L.svg"></div><div class="tabR"><img src="gen/tabs/c7-R.svg"></div>
+<div class="hdrL"><table class="hdr"><tr><td class="t">PERSONNALISATION</td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="logo"><img src="gen/logo.png"></td></tr></table></div>
+<div class="hdrR"><table class="hdr"><tr><td class="logo"><img src="gen/logo.png"></td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="t">PERSONNALISATION</td></tr></table></div>
+<h1>PERSONNALISATION ET MISE À JOUR</h1>
+<div class="chapintro">Adapter les banques et les réglages, puis charger le nouveau firmware dans le pédalier.</div>
+
+<h3>Modifier les banques</h3>
+<p>Les banques sont décrites dans le fichier <code>firmware/pedalboard/banks.h</code> : tableau <code>BANKS</code> pour la page A, <code>BANKS_B</code> pour la page B. Chaque banque a un nom (affiché en titre), un canal MIDI et huit switches, dans l'ordre SW1 à SW8. Chaque switch précise son type, son numéro de PC ou de CC, son groupe (pour les CC exclusifs) et son libellé.</p>
+<pre>{ "EFFETS", 1, {
+  {CC_TOGGLE, 40, 0, "DELAY"},  {CC_TOGGLE, 41, 0, "REVERB"},
+  {CC_TOGGLE, 42, 0, "CHORUS"}, {CC_MOMENT, 43, 0, "TAP"},
+  {CC_TOGGLE, 44, 0, "WAH"},    {CC_TOGGLE, 45, 0, "OCTAVE"},
+  {CC_TOGGLE, 46, 0, "LOOPER"}, {CC_TOGGLE, 47, 0, "MUTE"} }},</pre>
+<table class="t">
+<tr><th>Champ</th><th>Valeurs</th></tr>
+<tr><td>Type</td><td><code>PC</code>, <code>CC_TOGGLE</code>, <code>CC_RADIO</code>, <code>CC_MOMENT</code></td></tr>
+<tr><td>Numéro</td><td>0 à 127 (numéro de programme ou de contrôleur)</td></tr>
+<tr><td>Groupe</td><td>pour <code>CC_RADIO</code> : switches exclusifs entre eux ; sinon 0</td></tr>
+<tr><td>Libellé</td><td>6 caractères au plus, affiché en grand à l'appui</td></tr>
+<caption>Description d'un switch</caption>
+</table>
+<p>Le nombre de banques par page est libre : <span class="k">FN2</span> les fait défiler toutes.</p>
+
+<h3>Autres réglages</h3>
+<p>Le fichier <code>config.h</code> regroupe les autres réglages :</p>
+<table class="t">
+<tr><th>Réglage</th><th>Origine</th><th>Rôle</th></tr>
+<tr><td><code>DEVICE_NAME</code></td><td>Pedalier S3</td><td>Nom USB et Bluetooth</td></tr>
+<tr><td><code>EXP_CC</code>, <code>EXP_CHANNEL</code></td><td>11 et 7, canal 1</td><td>Messages des pédales d'expression</td></tr>
+<tr><td><code>LONG_PRESS_MS</code></td><td>600 ms</td><td>Appui long de FN2 (banque précédente)</td></tr>
+<tr><td><code>MENU_HOLD_MS</code></td><td>3000 ms</td><td>Maintien de FN2 pour revenir au menu</td></tr>
+<tr><td><code>SPLASH_MS</code></td><td>2000 ms</td><td>Durée de l'écran d'accueil</td></tr>
+<tr><td><code>LED_LEVEL_ON</code>, <code>LED_LEVEL_OFF</code></td><td>90 et 8</td><td>Intensités vive et faible des LEDs</td></tr>
+<tr><td><code>OLED_DIM_AFTER_MS</code></td><td>5 min</td><td>Délai avant la baisse de luminosité de l'écran</td></tr>
+<caption>Principaux réglages de config.h</caption>
+</table>
+
+<h3>Mettre à jour le firmware</h3>
+<p>Le firmware se compile avec l'Arduino IDE 2 et le core ESP32 version 4 (Espressif), avec les bibliothèques <i>U8g2</i> et <i>Adafruit NeoPixel</i>.</p>
+<table class="t">
+<tr><th>Réglage de l'Arduino IDE</th><th>Valeur</th></tr>
+<tr><td>Carte</td><td>ESP32S3 Dev Module</td></tr>
+<tr><td>USB Mode</td><td>USB-OTG (TinyUSB)</td></tr>
+<tr><td>USB CDC On Boot</td><td>Disabled</td></tr>
+<tr><td>Flash Size / PSRAM</td><td>16 MB / OPI PSRAM</td></tr>
+<caption>Réglages de compilation</caption>
+</table>
+<div class="proc"><h5>Charger un nouveau firmware :</h5><ol>
+<li>Relier la prise <b>COM</b> du pédalier à l'ordinateur.</li>
+<li>Ouvrir <code>firmware/pedalboard/pedalboard.ino</code> et choisir le port série du pédalier.</li>
+<li>Cliquer sur <b>Téléverser</b>. Le pédalier redémarre sur le nouveau firmware.</li>
+<li>Vérifier le numéro de version sur l'écran d'accueil ou en haut du menu de démarrage.</li>
+</ol></div>
+<div class="note"><div class="i"><img src="gen/note.svg"></div><div class="x"><b>NOTE :</b> chaque modification publiée sur le dépôt GitHub est compilée automatiquement : une erreur dans <code>banks.h</code> est signalée avant même le téléversement.</div></div>
+<div class="note"><div class="i"><img src="gen/warn.svg"></div><div class="x"><b>ATTENTION :</b> le téléversement ne fonctionne que par la prise <b>COM</b>. La prise <b>USB</b> est réservée au MIDI.</div></div>
+</section>
+
+<!-- =============================== 8 ANNEXES =============================== -->
+<section class="chap" id="c8">
+<div class="tabL"><img src="gen/tabs/c8-L.svg"></div><div class="tabR"><img src="gen/tabs/c8-R.svg"></div>
+<div class="hdrL"><table class="hdr"><tr><td class="t">ANNEXES</td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="logo"><img src="gen/logo.png"></td></tr></table></div>
+<div class="hdrR"><table class="hdr"><tr><td class="logo"><img src="gen/logo.png"></td><td class="gap"></td><td class="rule"></td><td class="gap"></td><td class="t">ANNEXES</td></tr></table></div>
+<h1>ANNEXES</h1>
+<div class="chapintro">Caractéristiques, messages MIDI, dépannage et aide-mémoire.</div>
+
+<h3 id="a1">A — Caractéristiques techniques</h3>
+<table class="t">
+<tr><th>Élément</th><th>Caractéristique</th></tr>
+<tr><td>Processeur</td><td>ESP32-S3 (DevKitC-1 N16R8), 16 Mo de flash, 8 Mo de PSRAM</td></tr>
+<tr><td>Footswitches</td><td>10 contacts momentanés : bloc d'action 4 × 2, FN1 et FN2</td></tr>
+<tr><td>Écran</td><td>OLED 2,42" monochrome, 128 × 64 points (SSD1309)</td></tr>
+<tr><td>Voyants</td><td>12 LEDs RGB adressables (WS2812) : 10 switches, 2 témoins</td></tr>
+<tr><td>Liaisons MIDI</td><td>USB MIDI (classe standard) et Bluetooth LE MIDI, simultanées</td></tr>
+<tr><td>Entrées</td><td>2 × jack 6,35 stéréo pour pédales d'expression à potentiomètre (TRS)</td></tr>
+<tr><td>Sortie Katana</td><td>Jack 6,35 stéréo, 2 contacts isolés par optocoupleurs</td></tr>
+<tr><td>Alimentation</td><td>5 V par USB-C (COM ou USB), &lt; 300 mA</td></tr>
+<tr><td>Boîtier</td><td>Bois et façade aluminium composite, 400 × 200 mm, 49 à 59 mm de haut avec les patins (plus 20 mm de footswitches)</td></tr>
+<caption>Caractéristiques</caption>
+</table>
+
+<h3 id="a2">B — Implémentation MIDI</h3>
+<p>Le pédalier émet uniquement ; il ne réagit à aucun message reçu.</p>
+<table class="t">
+<tr><th>Message</th><th>Canal</th><th>Valeurs</th><th>Origine</th></tr>
+<tr><td>Program Change</td><td>1</td><td>0 à 15</td><td>Banques RIGS 1 et RIGS 2</td></tr>
+<tr><td>Control Change 20 à 23, 30 à 33</td><td>1</td><td>0 / 127</td><td>Banque DUO</td></tr>
+<tr><td>Control Change 40 à 47</td><td>1</td><td>0 / 127</td><td>Banque EFFETS</td></tr>
+<tr><td>Control Change 60 à 67</td><td>2</td><td>0 / 127</td><td>Banque LOOPER (page B)</td></tr>
+<tr><td>Control Change 11</td><td>1</td><td>0 à 127</td><td>Pédale EXP 1</td></tr>
+<tr><td>Control Change 7</td><td>1</td><td>0 à 127</td><td>Pédale EXP 2</td></tr>
+<caption>Messages émis avec les banques d'origine</caption>
+</table>
+
+<h3 id="a3">C — Dépannage</h3>
+<table class="t">
+<tr><th>Symptôme</th><th>Cause probable</th><th>Solution</th></tr>
+<tr><td>Témoin USB rouge en mode MIDI</td><td>Câble branché sur COM, ou câble de charge seule</td><td>Utiliser la prise USB et un câble de données</td></tr>
+<tr><td>Le pédalier n'apparaît pas dans le logiciel</td><td>Mode MIDI non lancé</td><td>Choisir SW1 au menu de démarrage</td></tr>
+<tr><td>Bluetooth introuvable</td><td>Recherche faite dans les réglages Bluetooth généraux</td><td>Appairer depuis l'outil MIDI (section 3.1)</td></tr>
+<tr><td>Une pédale n'envoie rien</td><td>Pédale non calibrée, ou désactivée à la calibration</td><td>Refaire la calibration (section 5)</td></tr>
+<tr><td>La pédale n'atteint pas 0 ou 127</td><td>Calibration faite sans aller en butée</td><td>Refaire la calibration en allant bien en butée</td></tr>
+<tr><td>L'ampli ne suit pas l'écran Katana</td><td>Ampli manipulé directement</td><td>Resynchroniser avec SW1 / SW2 (section 4.3)</td></tr>
+<tr><td>Aucun changement de canal sur le Katana</td><td>Câble jack mono</td><td>Utiliser un câble jack stéréo (TRS)</td></tr>
+<tr><td>Écran faiblement éclairé</td><td>Mise en veille après 5 minutes</td><td>Appuyer sur un switch</td></tr>
+<tr><td>Un widget ne réagit pas</td><td>Mauvais canal (page B sur canal 2)</td><td>Refaire le MIDI Learn depuis la bonne page</td></tr>
+<caption>Dépannage</caption>
+</table>
+
+<h3 id="a4">D — Aide-mémoire des commandes</h3>
+<table class="t">
+<tr><th>Où</th><th>Commande</th><th>Effet</th></tr>
+<tr><td rowspan="3">Menu</td><td>FN1</td><td>Faire défiler les modes</td></tr>
+<tr><td>FN2</td><td>Lancer le mode sélectionné</td></tr>
+<tr><td>SW1 / SW2 / SW3</td><td>Lancer directement MIDI / Katana / Calibration</td></tr>
+<tr><td rowspan="4">MIDI</td><td>SW1 à SW8</td><td>Actions de la banque en cours</td></tr>
+<tr><td>FN1</td><td>Page A ↔ page B</td></tr>
+<tr><td>FN2 bref</td><td>Banque suivante</td></tr>
+<tr><td>FN2 maintenu 0,6 s</td><td>Banque précédente</td></tr>
+<tr><td rowspan="3">Katana</td><td>SW1</td><td>BANK A ↔ B</td></tr>
+<tr><td>SW2</td><td>CH 1 ↔ 2</td></tr>
+<tr><td>SW5 à SW8</td><td>A1, A2, B1, B2</td></tr>
+<tr><td rowspan="2">Calibration</td><td>FN2</td><td>Enregistrer</td></tr>
+<tr><td>FN1</td><td>Annuler</td></tr>
+<tr><td>Partout</td><td>FN2 maintenu 3 s</td><td>Retour au menu (redémarrage)</td></tr>
+<caption>Aide-mémoire</caption>
+</table>
+</section>
+
+</body>
+</html>

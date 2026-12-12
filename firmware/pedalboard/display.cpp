@@ -105,7 +105,7 @@ namespace Display {
       oled.drawBox(max(bx, xr - 1), y - 2, 3, bh + 4);
       oled.drawStr(112, y + 7, Expression::calValid(i) ? "OK" : "--");
     }
-    oled.drawStr(0, 63, "FN2 enregistrer  FN1 annuler");
+    oled.drawStr(0, 63, "FN2 sauver  FN1 annuler");
     oled.sendBuffer();
   }
 }

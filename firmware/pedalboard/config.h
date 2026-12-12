@@ -2,14 +2,14 @@
 #pragma once
 #include <Arduino.h>
 
-#define FW_VERSION "0.9.0"
+#define FW_VERSION "0.9.1"
 
 constexpr const char* DEVICE_NAME = "Pedalier S3";   // nom USB et Bluetooth
 
 // ---------- Footswitches (SPST momentanés, entre GPIO et GND) ----------
 // Façade : écran en haut à gauche, FN1 et FN2 dessous ; bloc de 4 x 2 à droite.
 //   Bloc d'action : SW1-SW4 rangée avant (gauche → droite), SW5-SW8 rangée arrière.
-//   FN1 (gauche) : défiler / banque précédente. FN2 (droite) : valider / banque suivante.
+//   FN1 (gauche) : défiler / page A-B. FN2 (droite) : valider / banque suivante.
 constexpr uint8_t NUM_SWITCHES   = 10;
 constexpr uint8_t NUM_ACTION     = 8;     // switches du bloc 4 x 2 (index 0..7)
 constexpr uint8_t ACTION_PER_ROW = 4;

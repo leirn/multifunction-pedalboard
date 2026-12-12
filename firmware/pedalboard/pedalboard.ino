@@ -9,7 +9,7 @@
     - USB MIDI + Bluetooth (Gig Performer, DAW…)
     - Katana (prise FOOT CONTROL)
     - Calibration des pédales d'expression
-  En jeu : FN1 = banque précédente, FN2 = banque suivante.
+  En mode MIDI : FN1 = page A / page B, FN2 = banque suivante (maintenu 0,6 s : précédente).
   Dans tous les modes, FN2 maintenu 3 s ramène au menu.
 
   Réglages Arduino IDE et câblage : voir README.md et docs/.

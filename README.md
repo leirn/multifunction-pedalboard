@@ -20,9 +20,11 @@ Au démarrage, l'écran demande le mode : **FN1** fait défiler, **FN2** valide 
 | SW2 | **Katana** | Émule un footswitch Boss FS-6/FS-7 sur la prise FOOT CONTROL (BANK A/B, CH1/CH2) |
 | SW3 | **Calibration** | Mesure la course des pédales d'expression et l'enregistre en flash |
 
-En jeu, **FN1 / FN2** changent de banque. Dans tous les modes, **FN2 maintenu 3 s** ramène au menu.
+En mode MIDI, **FN1** bascule entre la page A et la page B (16 switches), **FN2** change de banque. Dans tous les modes, **FN2 maintenu 3 s** ramène au menu.
 
-Détail de l'utilisation : [docs/utilisation.md](docs/utilisation.md).
+Manuel d'utilisation complet (PDF) : [docs/manuel/manuel-utilisation.pdf](docs/manuel/manuel-utilisation.pdf) · résumé : [docs/utilisation.md](docs/utilisation.md).
+
+Les vues d'écran du manuel sont produites par le vrai code d'affichage, compilé sur PC (`tools/ecran`). Pour régénérer le manuel : `python3 docs/manuel/src/build.py`.
 
 ## Matériel
 

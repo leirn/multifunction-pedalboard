@@ -98,6 +98,6 @@ L'ampli ne renvoie pas son état. Le pédalier suppose **BANK A / CH1 au démarr
 
 1. Choisir SW3 au démarrage.
 2. Amener chaque pédale branchée en butée basse puis en butée haute.
-3. **FN2** enregistre, **FN1** annule. Une pédale dont la course n'a pas été parcourue (ou absente) est désactivée.
+3. **FN2** enregistre (« sauver »), **FN1** annule. Une pédale dont la course n'a pas été parcourue (ou absente) est désactivée.
 
 La calibration est conservée en flash.
