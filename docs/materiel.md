@@ -21,7 +21,7 @@ Implantation sur plaque à pastilles 2,54 mm (132 × 66 mm, découpée dans une 
 | 1 | Condensateur 470–1000 µF / 10 V | entrée alimentation LEDs |
 | 1 | Diode Schottky 1N5817 | abaisse l'alim LEDs à ~4,6 V |
 | 1 | Résistance 330 Ω | ligne de données LEDs |
-| 3 | Embase jack 6,35 mm stéréo (TRS) | 2 expression + 1 Katana |
+| 3 | Embase jack 6,35 mm stéréo Neutrik NRJ6HM-1 (nez fileté métal, pattes à souder) + 3 écrous NR-JNUT (vendus à part) | 2 expression + 1 Katana ; paroi de 3 mm max. : lamage à la Forstner dans le bois |
 | 2 | Résistance 1 kΩ | série entrées expression |
 | 2 | Résistance 100 kΩ | rappel à la masse, entrées expression |
 | 2 | Condensateur 100 nF | filtrage entrées expression |
