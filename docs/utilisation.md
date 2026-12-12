@@ -5,6 +5,14 @@
 L'OLED affiche en gros la dernière action (lisible depuis la position debout), la banque en haut, l'état des 8 switches du bloc en bas (deux rangées, comme sur le pédalier) et le dernier message MIDI.
 Après 5 minutes sans appui, la luminosité baisse pour éviter le marquage ; n'importe quel switch la rétablit.
 
+## Démarrage
+
+Au démarrage, l'écran affiche « Benji's pedalboard » et la version du firmware pendant 2 s, puis le menu.
+
+![Écran de démarrage](splash-ecran.png)
+
+L'image est générée par [`sources/splash.py`](sources/splash.py), qui produit aussi `firmware/pedalboard/splash.h`.
+
 ## Témoins sous l'écran
 
 | Mode | Témoin 1 (USB) | Témoin 2 (BT) |

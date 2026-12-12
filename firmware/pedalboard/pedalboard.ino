@@ -225,8 +225,10 @@ void setup() {
   buttons.begin();
   Leds::begin();
   Display::begin();
+  Display::drawSplash();
   Expression::begin();
   KatanaFC::begin();
+  delay(SPLASH_MS);
 }
 
 void loop() {

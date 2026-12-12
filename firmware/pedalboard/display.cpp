@@ -1,4 +1,5 @@
 #include "display.h"
+#include "splash.h"
 #include "expression.h"
 #include <SPI.h>
 #include <U8g2lib.h>
@@ -19,6 +20,15 @@ namespace Display {
     SPI.begin(PIN_OLED_SCLK, -1, PIN_OLED_MOSI, PIN_OLED_CS);
     oled.begin();
     oled.setContrast(OLED_CONTRAST);
+  }
+
+  void drawSplash() {
+    oled.clearBuffer();
+    oled.drawXBMP(0, 0, SPLASH_W, SPLASH_H, SPLASH_XBM);
+    oled.setFont(u8g2_font_4x6_tr);
+    const char* v = "v" FW_VERSION;
+    oled.drawStr(128 - oled.getStrWidth(v), 63, v);
+    oled.sendBuffer();
   }
 
   void setDim(bool dim) { oled.setContrast(dim ? OLED_CONTRAST_DIM : OLED_CONTRAST); }

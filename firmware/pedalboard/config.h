@@ -2,7 +2,7 @@
 #pragma once
 #include <Arduino.h>
 
-#define FW_VERSION "0.7.1"
+#define FW_VERSION "0.8.0"
 
 constexpr const char* DEVICE_NAME = "Pedalier S3";   // nom USB et Bluetooth
 
@@ -19,6 +19,7 @@ constexpr uint8_t SW_FN2 = 9;
 constexpr uint8_t SW_PINS[NUM_SWITCHES] = {   4,  5,  6,  7, 15, 16, 17, 18,  8,  9};
 constexpr uint16_t DEBOUNCE_MS   = 15;
 constexpr uint16_t LONG_PRESS_MS = 600;
+constexpr uint16_t SPLASH_MS     = 2000;   // durée de l'écran de démarrage
 constexpr uint16_t MENU_HOLD_MS  = 3000;   // FN2 maintenu : retour au menu (redémarrage)
 
 // ---------- Écran OLED 2,42" SSD1309 128x64 (SPI) ----------

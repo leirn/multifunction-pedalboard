@@ -7,6 +7,7 @@ namespace Display {
   struct MenuItem { const char* sw; const char* label; uint32_t color; };
 
   void begin();
+  void drawSplash();       // « Benji's pedalboard » + version en bas à droite
   void drawMenu(const MenuItem* items, uint8_t n, uint8_t selected);
   // title : banque / mode ; big : action en gros, lisible de loin ;
   // states : état des 8 switches du bloc (2 rangées comme sur le pédalier) ; footer : détail
