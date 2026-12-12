@@ -40,3 +40,12 @@ const Bank BANKS[] = {
     {CC_TOGGLE, 44, 0, "WAH"},   {CC_TOGGLE, 45, 0, "OCTAVE"}, {CC_TOGGLE, 46, 0, "LOOPER"}, {CC_TOGGLE, 47, 0, "MUTE"} }},
 };
 constexpr uint8_t NB_BANKS = sizeof(BANKS) / sizeof(BANKS[0]);
+
+// Page B : 8 switches supplémentaires, accessibles depuis n'importe quelle banque par FN1.
+// Canal MIDI distinct pour les séparer facilement dans Gig Performer. Plusieurs banques possibles (FN2 pour défiler).
+const Bank BANKS_B[] = {
+  { "LOOPER", 2, {
+    {CC_MOMENT, 60, 0, "REC"},   {CC_MOMENT, 61, 0, "PLAY"},  {CC_MOMENT, 62, 0, "STOP"},  {CC_MOMENT, 63, 0, "UNDO"},
+    {CC_RADIO, 64, 3, "TRK 1"},  {CC_RADIO, 65, 3, "TRK 2"},  {CC_RADIO, 66, 3, "TRK 3"},  {CC_MOMENT, 67, 0, "CLEAR"} }},
+};
+constexpr uint8_t NB_BANKS_B = sizeof(BANKS_B) / sizeof(BANKS_B[0]);

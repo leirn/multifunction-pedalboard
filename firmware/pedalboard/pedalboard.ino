@@ -74,14 +74,22 @@ void setFnLeds() {
 }
 
 // ======================= Mode USB MIDI + Bluetooth =======================
-uint8_t bankIdx = 0;
-bool active[NB_BANKS][NUM_ACTION] = {};
+// Deux pages : A = banques normales (BANKS), B = banques de la page B (BANKS_B, ex. looper).
+// FN1 bascule A ↔ B ; FN2 court = banque suivante, FN2 long (0,6 s) = banque précédente, dans la page en cours.
+uint8_t page = 0;
+uint8_t bankIdx[2] = {0, 0};
+bool activeA[NB_BANKS][NUM_ACTION] = {};
+bool activeB[NB_BANKS_B][NUM_ACTION] = {};
 const char* lastLabel = nullptr;   // dernière action, affichée en gros
 
+const Bank& curBank() { return page ? BANKS_B[bankIdx[1]] : BANKS[bankIdx[0]]; }
+bool* curState() { return page ? activeB[bankIdx[1]] : activeA[bankIdx[0]]; }
+uint8_t pageSize() { return page ? NB_BANKS_B : NB_BANKS; }
+
 void pcPress(uint8_t i) {
-  const Bank& b = BANKS[bankIdx];
+  const Bank& b = curBank();
   const Pad& p = b.pads[i];
-  bool* st = active[bankIdx];
+  bool* st = curState();
   lastLabel = p.label;
   switch (p.kind) {
     case PC:
@@ -110,15 +118,30 @@ void pcPress(uint8_t i) {
 }
 
 void pcRelease(uint8_t i) {
-  const Bank& b = BANKS[bankIdx];
-  if (b.pads[i].kind == CC_MOMENT && active[bankIdx][i]) {
-    active[bankIdx][i] = false;
+  const Bank& b = curBank();
+  bool* st = curState();
+  if (b.pads[i].kind == CC_MOMENT && st[i]) {
+    st[i] = false;
     MidiOut::cc(b.channel, b.pads[i].num, 0);
   }
 }
 
+// Avant de quitter une banque ou une page : relâcher les CC momentanés encore enfoncés
+void releaseMomentary() {
+  for (uint8_t i = 0; i < NUM_ACTION; i++) pcRelease(i);
+}
+
 void changeBank(int delta) {
-  bankIdx = (bankIdx + NB_BANKS + delta) % NB_BANKS;
+  releaseMomentary();
+  uint8_t n = pageSize();
+  bankIdx[page] = (bankIdx[page] + n + delta) % n;
+  lastLabel = nullptr;
+  dirty = true;
+}
+
+void togglePage() {
+  releaseMomentary();
+  page ^= 1;
   lastLabel = nullptr;
   dirty = true;
 }
@@ -128,8 +151,9 @@ void handlePc() {
     if (events[i] == BtnEvent::Press) pcPress(i);
     if (events[i] == BtnEvent::Release) pcRelease(i);
   }
-  if (shortPress(SW_FN1)) changeBank(-1);
+  if (shortPress(SW_FN1)) togglePage();
   if (shortPress(SW_FN2)) changeBank(+1);
+  if (events[SW_FN2] == BtnEvent::LongPress) changeBank(-1);
   for (uint8_t e = 0; e < NUM_EXP; e++) {
     uint8_t v;
     if (Expression::consume(e, v)) MidiOut::cc(EXP_CHANNEL, EXP_CC[e], v);
@@ -138,15 +162,20 @@ void handlePc() {
 }
 
 void renderPc() {
-  const Bank& b = BANKS[bankIdx];
+  const Bank& b = curBank();
+  bool* st = curState();
   bool states[NUM_ACTION];
   for (uint8_t i = 0; i < NUM_ACTION; i++) {
-    states[i] = active[bankIdx][i];
+    states[i] = st[i];
     Leds::set(i, kindColor(b.pads[i].kind), states[i]);
   }
-  setFnLeds();
+  // FN1 : blanc atténué en page A, orange vif en page B
+  if (page) Leds::set(SW_FN1, COL_ORANGE, true);
+  else      Leds::set(SW_FN1, COL_WHITE, false);
+  Leds::set(SW_FN2, COL_WHITE, false);
   char title[24];
-  snprintf(title, sizeof(title), "%s %u/%u", b.name, bankIdx + 1, NB_BANKS);
+  if (page) snprintf(title, sizeof(title), "B:%s %u/%u", b.name, bankIdx[1] + 1, NB_BANKS_B);
+  else      snprintf(title, sizeof(title), "%s %u/%u", b.name, bankIdx[0] + 1, NB_BANKS);
   Display::drawStatus(title, MidiOut::usbConnected(), MidiOut::bleConnected(),
                       lastLabel ? lastLabel : "---", states, MidiOut::lastMessage());
 }

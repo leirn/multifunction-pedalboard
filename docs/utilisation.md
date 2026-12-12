@@ -39,7 +39,13 @@ Le pédalier apparaît comme **« Pedalier S3 »** en USB MIDI et en Bluetooth M
 
 ### Banques
 
-**FN1** : banque précédente, **FN2** (appui court) : banque suivante. Les 8 switches du bloc d'action agissent selon la banque :
+- **FN1** : bascule entre la **page A** (banques normales) et la **page B** (8 switches de plus, par défaut le looper). LED de FN1 : blanc atténué en page A, **orange vif en page B** ; le titre de l'écran commence par « B: ».
+- **FN2 appui court** : banque suivante, **FN2 maintenu 0,6 s** : banque précédente (dans la page en cours). Maintenu 3 s : retour au menu.
+- En changeant de page ou de banque, un CC momentané encore enfoncé est relâché (envoi de 0).
+
+On dispose ainsi de 16 switches sans changer de banque : par exemple les rigs en page A et le looper en page B, un seul appui sur FN1 pour passer de l'un à l'autre.
+
+Page A — les 8 switches du bloc d'action agissent selon la banque :
 
 | Banque | SW1–SW4 (rangée avant) | SW5–SW8 (rangée arrière) |
 |---|---|---|
@@ -48,7 +54,13 @@ Le pédalier apparaît comme **« Pedalier S3 »** en USB MIDI et en Bluetooth M
 | DUO | Guitare 1 : Clean / Sat / Solo (CC20–22, exclusifs), Boost (CC23) | Guitare 2 : CC30–32, Boost CC33 |
 | EFFETS | Delay, Reverb, Chorus (CC40–42), Tap (CC43, momentané) | Wah, Octave, Looper, Mute (CC44–47) |
 
-Les banques se modifient dans `firmware/pedalboard/banks.h`.
+Page B (canal MIDI 2, pour la séparer facilement dans Gig Performer) :
+
+| Banque | SW1–SW4 (rangée avant) | SW5–SW8 (rangée arrière) |
+|---|---|---|
+| LOOPER | Rec, Play, Stop, Undo (CC60–63, momentanés) | Piste 1–3 (CC64–66, exclusifs), Clear (CC67, momentané) |
+
+Les banques des deux pages se modifient dans `firmware/pedalboard/banks.h` (`BANKS` et `BANKS_B`).
 
 Types d'action et couleur des LEDs / cases :
 
@@ -59,7 +71,7 @@ Types d'action et couleur des LEDs / cases :
 | `CC_RADIO` | orange | 127 sur ce switch, 0 sur les autres du même groupe |
 | `CC_MOMENT` | violet | 127 à l'appui, 0 au relâchement |
 
-Les LEDs de FN1 et FN2 restent en blanc atténué.
+La LED de FN2 reste en blanc atténué ; celle de FN1 indique la page.
 
 ### Gig Performer
 
