@@ -22,9 +22,9 @@ Au démarrage, l'écran demande le mode : **FN1** fait défiler, **FN2** valide 
 
 En mode MIDI, **FN1** bascule entre la page A et la page B (16 switches), **FN2** change de banque. Dans tous les modes, **FN2 maintenu 3 s** ramène au menu.
 
-Manuel d'utilisation complet (PDF) : [docs/manuel/manuel-utilisation.pdf](docs/manuel/manuel-utilisation.pdf) · résumé : [docs/utilisation.md](docs/utilisation.md).
+**Manuel d'utilisation complet : [docs/manuel](docs/manuel/README.md)**, avec les vues d'écran de chaque mode.
 
-Les vues d'écran du manuel sont produites par le vrai code d'affichage, compilé sur PC (`tools/ecran`). Pour régénérer le manuel : `python3 docs/manuel/src/build.py`.
+Les vues d'écran du manuel sont produites par le vrai code d'affichage, compilé sur PC (`tools/ecran`). Pour régénérer ses images : `python3 docs/manuel/src/build.py`.
 
 ## Matériel
 

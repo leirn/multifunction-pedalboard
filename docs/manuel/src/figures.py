@@ -65,7 +65,7 @@ def facade(name, leds, screen, callouts=None, labels=True, title=None):
             ax.add_patch(Circle((px, py), 1.2, fc="black", zorder=8))
             ax.add_patch(Circle((tx, ty), 6, fc="white", ec="black", lw=0.9, zorder=8))
             ax.text(tx, ty, str(num), ha="center", va="center", fontsize=8, zorder=9, family="DejaVu Sans")
-    fig.savefig(os.path.join(OUT, name + ".png"), dpi=220, bbox_inches="tight", pad_inches=0.02, transparent=True)
+    fig.savefig(os.path.join(OUT, name + ".png"), dpi=220, bbox_inches="tight", pad_inches=0.08, facecolor="white")
     plt.close(fig)
 
 dimall = lambda c: {n: (c, False) for n in SW}
@@ -126,7 +126,7 @@ def rear():
         ax.text(x, 70, str(n), ha="center", va="center", fontsize=7.5)
     ax.annotate("", xy=(20, -8), xytext=(80, -8), arrowprops=dict(arrowstyle="<->", lw=0.6))
     ax.text(50, -11, "côté droit vu de face", ha="center", fontsize=6, style="italic")
-    fig.savefig(os.path.join(OUT, "panneau-arriere.png"), dpi=220, bbox_inches="tight", pad_inches=0.02, transparent=True)
+    fig.savefig(os.path.join(OUT, "panneau-arriere.png"), dpi=220, bbox_inches="tight", pad_inches=0.08, facecolor="white")
     plt.close(fig)
 rear()
 
@@ -143,7 +143,7 @@ def annotated(name, screen, notes, left=False):
         ax.add_patch(Circle((px, py), 0.9, fc=BLUE, ec="none", zorder=5))
         ax.text(tx + (2 if side == "r" else -2), ty, text, ha="left" if side == "r" else "right", va="center",
                 fontsize=8, family="Liberation Sans Narrow", color="#111")
-    fig.savefig(os.path.join(OUT, name + ".png"), dpi=220, bbox_inches="tight", pad_inches=0.02, transparent=True)
+    fig.savefig(os.path.join(OUT, name + ".png"), dpi=220, bbox_inches="tight", pad_inches=0.08, facecolor="white")
     plt.close(fig)
 
 annotated("ecran-etat", "pc-rigs1-bt", [
