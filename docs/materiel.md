@@ -127,16 +127,16 @@ Implantation : [PDF](fabrication/implantation-plaque.pdf) · câblage fil à fil
 
 ### Liaisons
 
-Toutes les liaisons entre la plaque et le reste du boîtier passent par **6 nappes 6 fils** : côté plaque, elles s'enfichent sur des embases 2 × 3 au pas de 2,54 mm ; à l'autre bout, elles sont coupées et les fils soudés. Le fil n de la nappe correspond à la broche n du connecteur IDC (1, 3, 5 sur une rangée ; 2, 4, 6 sur l'autre ; le fil 1 est repéré, souvent en rouge). Sur les plans de la plaque, le triangle rouge ▶ marque la broche 1 de chaque embase (triangle moulé sur le capot), l'encoche du capot est côté broches 1-3-5 et la flèche indique le sens de sortie de la nappe. Les câbles 4 fils à connecteur JST de 2 mm ne sont pas utilisés : ils ne vont pas sur une plaque au pas de 2,54 mm.
+Toutes les liaisons entre la plaque et le reste du boîtier passent par **6 nappes 6 fils** : côté plaque, elles s'enfichent sur des embases 2 × 3 au pas de 2,54 mm ; à l'autre bout, elles sont coupées et les fils soudés. Le fil n de la nappe correspond à la broche n du connecteur IDC (1, 3, 5 sur une rangée ; 2, 4, 6 sur l'autre ; le fil 1 est repéré, souvent en rouge). Sur la fiche, le triangle moulé est sur la face de l'ergot de détrompage, au bout du fil rouge : la broche 1 est donc dans la rangée côté encoche de l'embase. Sur les plans de la plaque, le triangle rouge ◀ marque la broche 1 de chaque embase (à droite de la rangée côté encoche, encoche vers le haut du plan) et la flèche indique le sens de sortie de la nappe. Les câbles 4 fils à connecteur JST de 2 mm ne sont pas utilisés : ils ne vont pas sur une plaque au pas de 2,54 mm.
 
 | Nappe | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
-| SW A | FN1 | FN2 | SW1 | SW2 | SW5 | GND |
-| SW B | SW3 | SW4 | SW6 | SW7 | SW8 | GND |
-| OLED | GND | VCC (3V3) | SCL | SDA | RES | DC |
-| LEDS | DIN | — | +VLED | +VLED | GND | GND |
-| EXP | EXP2 Tip | EXP1 Tip | EXP2 Sleeve (GND) | EXP1 Sleeve (GND) | EXP2 Ring (3V3) | EXP1 Ring (3V3) |
-| KATANA | — | Tip | — | Sleeve | — | Ring |
+| SW A | SW5 | GND | SW1 | SW2 | FN1 | FN2 |
+| SW B | SW8 | GND | SW6 | SW7 | SW3 | SW4 |
+| OLED | RES | DC | SCL | SDA | GND | VCC (3V3) |
+| LEDS | GND | GND | +VLED | +VLED | DIN | — |
+| EXP | EXP2 Ring (3V3) | EXP1 Ring (3V3) | EXP2 Sleeve (GND) | EXP1 Sleeve (GND) | EXP2 Tip | EXP1 Tip |
+| KATANA | — | Ring | — | Sleeve | — | Tip |
 
 - **LEDS** : l'alimentation et la masse sont doublées (deux fils chacune, reliés sur la plaque et sur la première LED) pour limiter la chute de tension dans la nappe fine.
 - **EXP** : une seule nappe pour les deux pédales. Fils impairs vers EXP2, fils pairs vers EXP1. Les deux GND sont reliés sur la plaque, les deux 3V3 aussi.
@@ -147,7 +147,7 @@ Toutes les liaisons entre la plaque et le reste du boîtier passent par **6 napp
 Chaîne sur la façade (fil 3 conducteurs : +VLED, GND, DOUT → DIN suivant, ≈ 75 cm au total) :
 **USB → BT → FN1 → FN2 → SW1 → SW2 → SW3 → SW4 → SW8 → SW7 → SW6 → SW5.**
 
-**Nappes switches** : fils 1 à 5 vers les switches (GPIO dans le tableau « Brochage »), fil 6 = masse commune.
+**Nappes switches** : un fil par switch (voir le tableau ci-dessus, GPIO dans le tableau « Brochage »), fil 2 = masse commune.
 
 - Sur chaque switch : une cosse vers son fil de nappe, l'autre sur le **bus de masse** de la façade (un fil nu ou isolé qui passe de switch en switch). Chaque nappe ramène ce GND à la plaque.
 - La nappe B va le plus loin (SW8, ≈ 22 cm de la plaque) : séparer les fils en éventail sur les derniers centimètres.
