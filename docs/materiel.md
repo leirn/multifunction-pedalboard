@@ -28,7 +28,7 @@ Implantation sur plaque à pastilles 2,54 mm (132 × 66 mm, découpée dans une 
 | 2 | Optocoupleur PC817 | sortie Katana FOOT CONTROL |
 | 2 | Résistance 1 kΩ | LED des optocoupleurs |
 | 1 | Rallonge USB-C à embase panneau | vers le port « USB » de la carte |
-| 6 | Nappes 6 fils 30 cm à connecteur IDC 2 × 3 (10 en stock) + 6 embases 2 × 3 au pas de 2,54 mm, **coudées à 90°** (au moins KATANA, EXP, LEDS et OLED, qui sont sous l'écran) | switches A et B, OLED, LEDs, EXP1 + EXP2, KATANA : voir « Liaisons » |
+| 6 | Nappes 6 fils 30 cm à connecteur IDC 2 × 3 (10 en stock) + 6 embases 2 × 3 au pas de 2,54 mm (droites, à détrompeur) | switches A et B, OLED, LEDs, EXP1 + EXP2, KATANA : voir « Liaisons » |
 
 ## Brochage
 
@@ -156,7 +156,7 @@ Chaîne sur la façade (fil 3 conducteurs : +VLED, GND, DOUT → DIN suivant, �
 - Pattes espacées d'environ 1,25 mm : une gaine thermo Ø 1,5 sur chaque soudure.
 - **Tester la chaîne au fur et à mesure du soudage** : une LED morte ou une soudure ratée éteint toutes celles qui suivent.
 
-- **OLED** : nappe 6 fils sertie côté module ou soudée sur ses broches ; CS relié à GND sur le module.
+- **OLED** : broches du module coupées à 2–3 mm, nappe 6 fils soudée dessus à plat (fiche IDC côté plaque seulement) ; CS relié à GND sur le module.
 - **Jacks** : nappes EXP et KATANA courtes, la plaque est près du panneau arrière.
 
 Embases sur la plaque : **6 × 2 × 3** (KATANA, EXP, LEDS, OLED, switches A, switches B).
