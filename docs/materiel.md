@@ -20,7 +20,7 @@ Implantation sur plaque à pastilles 2,54 mm (132 × 66 mm, découpée dans une 
 | 10 | Condensateur 100 nF | découplage, un par LED (assortiment en stock) |
 | 1 | Condensateur 470–1000 µF / 10 V | entrée alimentation LEDs |
 | 1 | Diode Schottky 1N5817 | abaisse l'alim LEDs à ~4,6 V |
-| 1 | Résistance 330 Ω | ligne de données LEDs |
+| 1 | Résistance 220 Ω (330 Ω conviendrait aussi) | ligne de données LEDs |
 | 3 | Embase jack 6,35 mm stéréo Neutrik NRJ6HM-1 (nez fileté métal, pattes à souder) + 3 écrous NR-JNUT (vendus à part) | 2 expression + 1 Katana ; paroi de 3 mm max. : lamage à la Forstner dans le bois |
 | 2 | Résistance 1 kΩ | série entrées expression |
 | 2 | Résistance 100 kΩ | rappel à la masse, entrées expression |
@@ -42,7 +42,7 @@ Implantation sur plaque à pastilles 2,54 mm (132 × 66 mm, découpée dans une 
 | Écran SCL (CLK) | 12 | |
 | Écran DC | 13 | |
 | Écran RES | 14 | |
-| LEDs WS2812 (DIN) | 40 | via 330 Ω |
+| LEDs WS2812 (DIN) | 40 | via 220 Ω |
 | Expression 1 | 1 | ADC1 |
 | Expression 2 | 2 | ADC1 |
 | Katana contact A (Tip) | 41 | via optocoupleur |
@@ -84,7 +84,7 @@ Si l'image est décalée de quelques pixels, remplacer `NONAME0` par `NONAME2` d
                 │
 GND ────────────┴── GND LEDs
 
-GPIO 40 ── 330 Ω ── DIN LED1 → DOUT LED1 ── DIN LED2 → … (10 LEDs)
+GPIO 40 ── 220 Ω ── DIN LED1 → DOUT LED1 ── DIN LED2 → … (10 LEDs)
 ```
 
 - La chaîne est câblée sur la façade, en serpentin : USB → BT → FN1 → FN2 → SW1 → SW2 → SW3 → SW4 → SW8 → SW7 → SW6 → SW5 (ordre défini par `LED_CHAIN_POS` dans `config.h`).
