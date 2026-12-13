@@ -77,19 +77,29 @@ def render(WIRES):
     ax.text(JL, 25.9, "J3", ha="center", fontsize=7, weight="bold"); ax.text(JR, 25.9, "J1", ha="center", fontsize=7, weight="bold")
 
     # ---------------------------------------------------------------- connecteurs
-    def embase(c, r, name, labels, fc="#ffe082"):
+    def embase(c, r, name, labels, fc="#ffe082", out="up"):
         body(c, r, c + 2, r + 1, "", fc)
-        ax.text(c + 1, r - 0.95 if r < 10 else r + 1.95, name, ha="center", va="center", fontsize=6.5, weight="bold")
+        # capot de l'embase, avec son encoche de détrompage côté broches 1-3-5 (rangée r)
+        x0, x1, y0, y1 = c - 0.62, c + 2.62, r - 0.62, r + 1.62
+        ax.plot([x0, c + 0.55, c + 0.55, c + 1.45, c + 1.45, x1, x1, x0, x0],
+                [y0, y0, y0 + 0.28, y0 + 0.28, y0, y0, y1, y1, y0], color="black", lw=1.1, zorder=7)
+        ax.plot([c - 0.95, c - 0.68, c - 0.95, c - 0.95], [r - 0.18, r, r + 0.18, r - 0.18], color="#c62828", lw=1, zorder=8)
+        ax.fill([c - 0.95, c - 0.68, c - 0.95], [r - 0.18, r, r + 0.18], color="#c62828", zorder=8)   # ▶ broche 1
+        dy = -1 if out == "up" else 1                   # sortie de la nappe (embase coudée)
+        ya = (y0 if out == "up" else y1)
+        ax.annotate("", xy=(c + 1, ya + dy * 1.1), xytext=(c + 1, ya), zorder=8,
+                    arrowprops=dict(arrowstyle="-|>", color="#c62828", lw=0.9, mutation_scale=6))
+        ax.text(c + 2.75, r - 0.4 if r < 10 else r + 1.6, name, ha="left", va="center", fontsize=6.5, weight="bold")
         for n, l in enumerate(labels):                 # broches IDC : 1 3 5 sur la 1re rangée, 2 4 6 sur la 2e
             x, y = c + n // 2, r + n % 2
-            pad(x, y)
-            ax.text(x + 0.28, y + (-0.33 if n % 2 == 0 else 0.42), l, fontsize=3.9, zorder=8, color="0.15")
+            pad(x, y, s=5 if n == 0 else 4)
+            ax.text(x + 0.2, y + 0.45, l, fontsize=3.9, zorder=8, color="0.15")
     embase(8, 0, "KATANA", ["1 –", "2 T", "3 –", "4 S", "5 –", "6 R"], "#a5d6a7")
     embase(21, 4, "EXP", ["1 EXP2", "2 EXP1", "3 GND", "4 GND", "5 3V3", "6 3V3"], "#a5d6a7")
     embase(34, 3, "OLED", ["1 GND", "2 VCC", "3 SCL", "4 SDA", "5 RES", "6 DC"], "#ce93d8")
     embase(20, 10, "LEDS", ["1 DIN", "2 –", "3 +V", "4 +V", "5 GND", "6 GND"])
-    embase(32, 22, "SW A", ["1 FN1", "2 FN2", "3 SW1", "4 SW2", "5 SW5", "6 GND"])
-    embase(36, 22, "SW B", ["1 SW3", "2 SW4", "3 SW6", "4 SW7", "5 SW8", "6 GND"])
+    embase(32, 22, "SW A", ["1 FN1", "2 FN2", "3 SW1", "4 SW2", "5 SW5", "6 GND"], out="down")
+    embase(36, 22, "SW B", ["1 SW3", "2 SW4", "3 SW6", "4 SW7", "5 SW8", "6 GND"], out="down")
 
     # ---------------------------------------------------------------- composants
     for c, n in ((3, "#1"), (11, "#2")):
@@ -172,7 +182,8 @@ def render(WIRES):
             fontsize=10, weight="bold")
     ax.text(-1, -4.9, "Fils isolés côté soudures (rails de masse en fil nu). Les fils de J1 passent sous le DevKit, entre les pastilles (demi-rangées). "
                       "Les croisements se font fil isolé par-dessus. Embases 2 × 3 coudées (l'écran passe au-dessus des rangées 0 à 10).\n"
-                      "ATTENTION : en retournant la plaque pour souder, la gauche et la droite s'inversent. Ordre des broches J1/J3 et côté USB/COM à vérifier sur la sérigraphie.",
+                      "ATTENTION : en retournant la plaque pour souder, la gauche et la droite s'inversent. Ordre des broches J1/J3 et côté USB/COM à vérifier sur la sérigraphie.\n"
+                      "Embases IDC : ▶ rouge = broche 1 (triangle moulé sur le capot, fil rouge de la nappe) ; encoche du capot côté broches 1-3-5 ; flèche = sortie de la nappe.",
             fontsize=7, va="top")
 
     if WIRES:

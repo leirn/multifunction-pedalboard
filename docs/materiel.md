@@ -127,7 +127,7 @@ Implantation : [PDF](fabrication/implantation-plaque.pdf) · câblage fil à fil
 
 ### Liaisons
 
-Toutes les liaisons entre la plaque et le reste du boîtier passent par **6 nappes 6 fils** : côté plaque, elles s'enfichent sur des embases 2 × 3 au pas de 2,54 mm ; à l'autre bout, elles sont coupées et les fils soudés. Le fil n de la nappe correspond à la broche n du connecteur IDC (1, 3, 5 sur une rangée ; 2, 4, 6 sur l'autre ; le fil 1 est repéré, souvent en rouge). Les câbles 4 fils à connecteur JST de 2 mm ne sont pas utilisés : ils ne vont pas sur une plaque au pas de 2,54 mm.
+Toutes les liaisons entre la plaque et le reste du boîtier passent par **6 nappes 6 fils** : côté plaque, elles s'enfichent sur des embases 2 × 3 au pas de 2,54 mm ; à l'autre bout, elles sont coupées et les fils soudés. Le fil n de la nappe correspond à la broche n du connecteur IDC (1, 3, 5 sur une rangée ; 2, 4, 6 sur l'autre ; le fil 1 est repéré, souvent en rouge). Sur les plans de la plaque, le triangle rouge ▶ marque la broche 1 de chaque embase (triangle moulé sur le capot), l'encoche du capot est côté broches 1-3-5 et la flèche indique le sens de sortie de la nappe. Les câbles 4 fils à connecteur JST de 2 mm ne sont pas utilisés : ils ne vont pas sur une plaque au pas de 2,54 mm.
 
 | Nappe | 1 | 2 | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|---|---|
