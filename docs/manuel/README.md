@@ -153,7 +153,7 @@ Le mode en surbrillance est celui que lance **FN2**. Les LEDs de **SW1** à **SW
 
 ### 3.1 Connexion
 
-Dans ce mode, le pédalier est un périphérique MIDI standard nommé **« Pedalier S3 »**, sans pilote à installer. Chaque message part à la fois sur l'USB et sur le Bluetooth : il n'y a rien à choisir.
+Dans ce mode, le pédalier est un périphérique MIDI standard nommé **« Benji's pedalboard »**, sans pilote à installer. Chaque message part à la fois sur l'USB et sur le Bluetooth : il n'y a rien à choisir.
 
 **USB.** Relier la prise **USB** à l'ordinateur (sur iPad, câble USB-C vers USB-C). Le pédalier apparaît dans les entrées MIDI du logiciel et le témoin USB passe au vert.
 
@@ -163,13 +163,13 @@ Dans ce mode, le pédalier est un périphérique MIDI standard nommé **« Pedal
 
 1. Ouvrir **Configuration audio et MIDI**, puis **Fenêtre > Afficher la fenêtre MIDI**.
 2. Cliquer sur l'icône **Bluetooth** de la barre d'outils.
-3. Cliquer sur **Se connecter** en face de « Pedalier S3 ». Le témoin BT s'allume en bleu.
+3. Cliquer sur **Se connecter** en face de « Benji's pedalboard ». Le témoin BT s'allume en bleu.
 
 **Appairer avec un iPad :**
 
 1. Lancer le mode USB MIDI + BT sur le pédalier.
 2. Dans l'application musicale, ouvrir ses réglages MIDI et choisir **Bluetooth MIDI**.
-3. Toucher « Pedalier S3 ». Le témoin BT s'allume en bleu.
+3. Toucher « Benji's pedalboard ». Le témoin BT s'allume en bleu.
 
 > [!NOTE]
 > Windows prend mal en charge le Bluetooth MIDI : sous Windows, utiliser l'USB.
@@ -365,7 +365,7 @@ Les switches bleus des banques RIGS envoient un Program Change. Gig Performer y 
 
 **Activer le changement de rackspace :**
 
-1. Dans les options MIDI de Gig Performer, vérifier que l'entrée « Pedalier S3 » est active.
+1. Dans les options MIDI de Gig Performer, vérifier que l'entrée « Benji's pedalboard » est active.
 2. Activer le changement de rackspace par Program Change pour cette entrée.
 3. Ranger les rackspaces dans l'ordre des switches : METAL en premier (PC 0), BODOM ensuite (PC 1)…
 
@@ -420,7 +420,7 @@ Le fichier [`config.h`](../../firmware/pedalboard/config.h) regroupe les autres 
 
 | Réglage | Valeur d'origine | Rôle |
 |---|---|---|
-| `DEVICE_NAME` | Pedalier S3 | Nom USB et Bluetooth |
+| `DEVICE_NAME` | Benji's pedalboard | Nom USB et Bluetooth |
 | `EXP_CC`, `EXP_CHANNEL` | 11 et 7, canal 1 | Messages des pédales d'expression |
 | `LONG_PRESS_MS` | 600 ms | Appui long de FN2 (banque précédente) |
 | `MENU_HOLD_MS` | 3000 ms | Maintien de FN2 pour revenir au menu |

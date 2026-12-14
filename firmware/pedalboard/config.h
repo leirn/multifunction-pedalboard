@@ -4,7 +4,7 @@
 
 #define FW_VERSION "0.9.1"
 
-constexpr const char* DEVICE_NAME = "Pedalier S3";   // nom USB et Bluetooth
+constexpr const char* DEVICE_NAME = "Benji's pedalboard";   // nom USB et Bluetooth
 
 // ---------- Footswitches (SPST momentanés, entre GPIO et GND) ----------
 // Façade : écran en haut à gauche, FN1 et FN2 dessous ; bloc de 4 x 2 à droite.
