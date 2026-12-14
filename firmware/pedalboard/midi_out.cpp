@@ -9,7 +9,7 @@
 #endif
 
 namespace {
-  USBMIDI usbMidi;
+  USBMIDI usbMidi(DEVICE_NAME);   // nom du port MIDI (sinon « TinyUSB MIDI »)
   volatile bool usbUp = false, bleUp = false, changed = true;
   char lastMsg[24] = "Pret";
 
