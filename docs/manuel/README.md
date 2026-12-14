@@ -424,7 +424,7 @@ Le fichier [`config.h`](../../firmware/pedalboard/config.h) regroupe les autres 
 | `EXP_CC`, `EXP_CHANNEL` | 11 et 7, canal 1 | Messages des pédales d'expression |
 | `LONG_PRESS_MS` | 600 ms | Appui long de FN2 (banque précédente) |
 | `MENU_HOLD_MS` | 3000 ms | Maintien de FN2 pour revenir au menu |
-| `SPLASH_MS` | 2000 ms | Durée de l'écran d'accueil |
+| `SPLASH_MS` | 7000 ms | Durée de l'écran d'accueil |
 | `LED_LEVEL_ON`, `LED_LEVEL_OFF` | 90 et 8 | Intensités vive et faible des LEDs |
 | `OLED_DIM_AFTER_MS` | 5 min | Délai avant la baisse de luminosité de l'écran |
 
