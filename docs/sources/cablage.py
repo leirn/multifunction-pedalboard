@@ -61,7 +61,7 @@ def render(WIRES):
                                 fill=False, ec="#1565c0", lw=1.2, ls=(0, (5, 3)), zorder=2))
     ax.text((JL + JR) / 2, 24.9, "ESP32-S3-DevKitC-1 (au-dessus)", ha="center", va="center",
             fontsize=6.3, color="#1565c0", weight="bold", zorder=2)
-    for dx, n in ((-1.1, "USB ?"), (4.3, "COM ?")):
+    for dx, n in ((-1.1, "COM"), (4.3, "USB")):
         ax.add_patch(Rectangle((JL + 2.6 + dx, -2.4), 2.4, 1.4, fc="#bdbdbd", ec="black", lw=0.6, zorder=3))
         ax.text(JL + 3.8 + dx, -2.9, n, ha="center", fontsize=6)
     USED = {"GND": "gnd", "1": "exp", "2": "exp", "40": "led", "41": "kat", "42": "kat", "3V3": "3v3", "5V": "5v",
@@ -187,7 +187,7 @@ def render(WIRES):
             fontsize=10, weight="bold")
     ax.text(-1, -4.9, "Fils isolés côté soudures (rails de masse en fil nu). Les fils de J1 passent sous le DevKit, entre les pastilles (demi-rangées). "
                       "Les croisements se font fil isolé par-dessus. L'écran passe au-dessus des rangées 0 à 10 (embases droites : ≈ 15 mm avec la fiche).\n"
-                      "ATTENTION : en retournant la plaque pour souder, la gauche et la droite s'inversent. Ordre des broches J1/J3 et côté USB/COM à vérifier sur la sérigraphie.\n"
+                      "ATTENTION : en retournant la plaque pour souder, la gauche et la droite s'inversent. Ordre des broches J1/J3 à vérifier sur la sérigraphie.\n"
                       "Embases IDC : ◀ rouge = broche 1 (fil rouge de la nappe, triangle moulé sur la fiche côté ergot) ; encoche du capot côté broches 1-3-5 ; flèche = sortie de la nappe.",
             fontsize=7, va="top")
 
