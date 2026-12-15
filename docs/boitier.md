@@ -26,11 +26,13 @@ Gabarit de perçage à l'échelle 1:1 : [A3](fabrication/gabarit-facade-A3.pdf) 
 - Fenêtre d'écran **58 × 30 mm**, centrée 2 mm vers l'avant par rapport aux trous de fixation (estimé d'après photo : connecteur à droite, bande noire large vers l'arrière). **Vérifier avant découpe** : découper la fenêtre dans le papier, présenter le module derrière avec ses vis, contrôler que l'affichage est centré.
 - **Plaque électronique** (132 × 66 mm) sous la zone gauche : x = 20…152, y = 66…132. L'écran passe **au-dessus de sa partie arrière** (y = 66…93). Module ≈ 5 mm (verre, circuit, nappe souple repliée) **sans sa barrette de broches** : les broches d'origine dépassent de ≈ 1 cm vers l'intérieur, au bout droit du module, juste au-dessus de l'embase OLED. Les couper à 2–3 mm et y souder la nappe à plat (ou dessouder la barrette). Hauteur libre entre le fond de 10 mm et le dessous de l'écran ≈ 32 mm, plaque sur entretoises ≈ 7 mm : il reste ≈ 25 mm au-dessus de la plaque, assez pour des embases droites avec leur fiche (≈ 15 mm). Le DevKit et le 470 µF sont hors de cette zone.
 - **Traverse bois** seulement sous le bloc d'action (x ≥ 158, le DevKit arrive à x = 152) : à gauche, la façade est tenue par le cadre et la plaque reste libre.
-- SW8 est à 30 mm du bord droit : avec un cadre de 18 mm, il reste ~2 mm autour du corps du switch.
+- SW8 est à 30 mm du bord droit : avec un cadre de 18 mm, il reste 12 mm entre le cadre et l'axe du switch. **Orienter tous les switches avec la face de 13 mm de gauche à droite** (22 mm dans la profondeur) : il reste ≈ 5,5 mm entre le corps de SW8 et le cadre.
 - **Contrainte : hauteur totale ≤ 80 mm** (rangement sous un meuble), patins et dessus des switches compris.
 - Façade à peine inclinée : ~45 mm à l'avant, ~55 mm à l'arrière (hors patins de 4 mm).
-- Budget en hauteur à la rangée arrière : patins 4 + caisse ~52 + switch au-dessus de la façade ~22 ≈ 78 mm. **À revérifier avec la hauteur réelle des switches** au-dessus de l'écrou.
-- Hauteur intérieure ≥ 40 mm sous la façade (corps + cosses des switches ≈ 30–35 mm, à vérifier).
+- **Footswitches mesurés** : filetage Ø 12 × 14 mm, bouton qui dépasse de 11 mm au bout du filetage, corps de 14 mm sous le filetage, section ≈ 22 × 13 mm. Perçage Ø 12 (foret étagé).
+- Montage de référence : écrou intérieur (≈ 2 mm) contre le corps, façade 3 mm, il reste ≈ 9 mm de filetage au-dessus de la façade → **le switch dépasse de ≈ 20 mm** (9 + 11). Sous la façade : ≈ 16 mm + cosses.
+- Budget en hauteur : façade à ≈ 56 mm du sol à la rangée arrière (y = 60), ≈ 51 mm à la rangée avant (y = 155), patins compris → **≈ 76 mm au sommet des switches arrière**, ≈ 71 mm à l'avant. Sous la limite de 80 mm.
+- Pour plus de marge, descendre les switches en remontant l'écrou intérieur sur le filetage : jusqu'à ≈ 6 mm (il faut garder ≈ 2,5 mm de filetage au-dessus de la façade pour l'écrou extérieur). Descendus de 4 mm : ≈ 72 mm à l'arrière. La place sous la façade le permet (≥ 34 mm à la rangée avant, ≈ 41 mm à l'arrière).
 - Écran : OLED 2,42", partie écran 63 × 40 mm, 4 trous de fixation à **67 × 38,5 mm** d'entraxe, percés Ø 2,5 (vis M2).
 
 ## Panneau arrière
