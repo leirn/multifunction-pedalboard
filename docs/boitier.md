@@ -70,7 +70,14 @@ Vu de l'arrière, de gauche à droite (entre parenthèses : x vu de face) :
 - Côtés en contreplaqué ou tasseau 15–18 mm, coupés en biais.
 - Façade vissée (vis fraisées) pour rester démontable.
 - Fond en contreplaqué 5 mm, **364 × 164 mm, logé entre les parois** (au ras du bas), collé et tenu par un **quart de rond de 7 mm** collé à l'intérieur sur le pourtour. **Pas de quart de rond sur la paroi gauche entre y = 60 et 135** (entretoises de la plaque électronique). Patins caoutchouc sous le fond.
-- Hauteurs des parois (fond compris, façade de 3 mm posée dessus, pente 2,86°) : **côtés 42 mm à l'avant → 52 mm à l'arrière** ; paroi avant 42,0 (face extérieure) / 42,9 (face intérieure) ; paroi arrière 51,1 (intérieure) / 52,0 (extérieure) ; traverse posée sur le fond : 41,6 → 42,6 mm.
+- Assemblage : **parois avant et arrière de 400 mm, par-dessus les côtés de 164 mm** (épaisseur 18 mm). Hauteurs (fond compris, façade de 3 mm posée dessus, pente 2,86°, biais coupé à la scie circulaire inclinée à 87°) :
+
+  | Pièce | Longueur | Côté bas | Côté haut |
+  |---|---|---|---|
+  | Paroi avant | 400 | 42,0 (face extérieure) | 42,9 (face intérieure) |
+  | Paroi arrière | 400 | 51,1 (face intérieure) | 52,0 (face extérieure) |
+  | Côtés gauche et droit | 164 | 42,9 (bout avant) | 51,1 (bout arrière), dessus en pente droite |
+  | Traverse (posée sur le fond) | 224 (x = 158…382) | 41,6 (avant) | 42,6 (arrière) |
 
 ### Électronique
 
