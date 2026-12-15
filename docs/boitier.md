@@ -33,7 +33,8 @@ Gabarit de perçage à l'échelle 1:1 : [A3](fabrication/gabarit-facade-A3.pdf) 
 - Montage de référence : écrou intérieur (≈ 2 mm) contre le corps, façade 3 mm, il reste ≈ 9 mm de filetage au-dessus de la façade → **le switch dépasse de ≈ 20 mm** (9 + 11). Sous la façade : ≈ 16 mm + cosses.
 - Budget en hauteur : façade à ≈ 56 mm du sol à la rangée arrière (y = 60), ≈ 51 mm à la rangée avant (y = 155), patins compris → **≈ 76 mm au sommet des switches arrière**, ≈ 71 mm à l'avant. Sous la limite de 80 mm.
 - Pour plus de marge, descendre les switches en remontant l'écrou intérieur sur le filetage : jusqu'à ≈ 6 mm (il faut garder ≈ 2,5 mm de filetage au-dessus de la façade pour l'écrou extérieur). Descendus de 4 mm : ≈ 72 mm à l'arrière. La place sous la façade le permet (≥ 34 mm à la rangée avant, ≈ 41 mm à l'arrière).
-- Écran : OLED 2,42", partie écran 63 × 40 mm, 4 trous de fixation à **67 × 38,5 mm** d'entraxe, percés Ø 2,5 (vis M2).
+- Écran (mesuré) : circuit **72,4 × 42,7 mm**, 4 trous Ø 3 à **68,5 × 38,7 mm** d'entraxe (perçage Ø 3, vis M2,5), verre 62,3 mm de large et 2,2 mm d'épaisseur, zone active **57 × 30 mm**, décalée de 1,85 mm vers l'avant (bande noire large vers l'arrière, connecteur à droite vu de face).
+- Montage affleurant : **évidement côté intérieur de 63 × 39,5 mm, profond de ≈ 2,7 mm** (on garde la peau alu avant), plexi 1 mm au fond, puis le verre. Fenêtre traversante **58 × 31 mm** dans la peau avant, centrée sur la zone active. Plexi 1 + verre 2,2 = 3,2 mm pour 2,7 mm d'évidement : le circuit reste à ≈ 0,5 mm du dos de la façade, une rondelle de 0,5 mm sous chaque vis. Le meilleur repère : présenter l'écran vissé dans ses 4 trous et tracer le contour réel du verre au dos de la façade avant de creuser. Il reste ≈ 1,2 mm de pleine épaisseur entre l'évidement et chaque trou de vis : creuser cette zone à la lime, pas à la fraise.
 
 ## Panneau arrière
 

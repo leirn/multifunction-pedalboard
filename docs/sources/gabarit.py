@@ -10,14 +10,16 @@ FN_COLS = [40, 105]                   # FN1, FN2 sous l'écran
 COLS = [175, 240, 305, 370]           # bloc d'action, entraxe 65
 ROW_BACK, ROW_FRONT = 60, 155         # entraxe des rangées 95
 LED_OFF = 18                          # LED 18 mm derrière chaque switch
-SW_D, LED_D, SCREW_D, OLED_D = 12, 5, 3.5, 2.5
+SW_D, LED_D, SCREW_D, OLED_D = 12, 5, 3.5, 3
 
-# OLED 2,42" : trous 67 x 38,5 ; circuit ~71 x 42 ; fenêtre décalée de 2 mm vers l'avant
+# OLED 2,42" (mesuré) : circuit 72,4 x 42,7 ; trous Ø3 à 68,5 x 38,7 ; verre 62,3 large, 2,2 épais ;
+# zone active 57 x 30, décalée de 1,85 mm vers l'avant
 OLED_C = (72.5, 72)            # circuit de y=51 à 93, sous la ligne des LEDs arrière, au-dessus de la plaque
-OLED_HOLES = [(OLED_C[0] + sx * 33.5, OLED_C[1] + sy * 19.25) for sx in (-1, 1) for sy in (-1, 1)]
-WIN_C = (OLED_C[0], OLED_C[1] + 2.0)
+OLED_HOLES = [(OLED_C[0] + sx * 34.25, OLED_C[1] + sy * 19.35) for sx in (-1, 1) for sy in (-1, 1)]
+WIN_C = (OLED_C[0], OLED_C[1] + 1.85)
+POCKET_W, POCKET_H = 63, 39.5            # évidement côté intérieur (verre + jeu), profondeur ≈ 2,7
 STATUS_Y = 42                          # 2 LEDs témoins (USB, BT) au-dessus de l'écran, alignées sur les LEDs SW5–SW8
-WIN_W, WIN_H = 58, 30
+WIN_W, WIN_H = 58, 31
 
 FACADE_SCREWS = [(8, 8), (W - 8, 8), (8, D - 8), (W - 8, D - 8), (8, D / 2), (W - 8, D / 2), (150, 8), (270, 8), (150, D - 8), (270, D - 8)]
 TRAVERSE_Y = (ROW_BACK + ROW_FRONT - LED_OFF) / 2
@@ -55,14 +57,15 @@ def draw(ax):
         cross(ax, x, y - LED_OFF, LED_D, f"LED {name} Ø{LED_D}", size=5)
 
     # OLED
-    ax.add_patch(Rectangle((OLED_C[0] - 35.5, OLED_C[1] - 21), 71, 42, fill=False, lw=0.35, ls=(0, (2, 2)), color="0.4"))
-    ax.text(OLED_C[0] + 37, OLED_C[1] - 21, "circuit OLED ~71×42\n(derrière la façade)", fontsize=5, color="0.4", va="top")
+    ax.add_patch(Rectangle((OLED_C[0] - 36.2, OLED_C[1] - 21.35), 72.4, 42.7, fill=False, lw=0.35, ls=(0, (2, 2)), color="0.4"))
+    ax.add_patch(Rectangle((OLED_C[0] - POCKET_W / 2, OLED_C[1] - POCKET_H / 2), POCKET_W, POCKET_H, fill=False, lw=0.5, ls=(0, (4, 1.5)), color="#1f6fc4"))
+    ax.text(OLED_C[0] + 43, OLED_C[1] - 16, "circuit OLED 72,4×42,7\n(derrière la façade)\n\névidement côté\nintérieur 63×39,5\nprof. 2,7 (tirets bleus)", fontsize=5, color="0.4", va="top")
     ax.add_patch(Rectangle((WIN_C[0] - WIN_W / 2, WIN_C[1] - WIN_H / 2), WIN_W, WIN_H, fill=True, fc="0.88", lw=0.8, ec="black"))
     ax.text(WIN_C[0], WIN_C[1] - 3, f"FENÊTRE À DÉCOUPER\n{WIN_W} × {WIN_H}", ha="center", va="center", fontsize=6.5, weight="bold")
     ax.text(WIN_C[0], WIN_C[1] + 7.5, "connecteur à droite, bande noire large vers l'arrière", ha="center", va="center", fontsize=4.6)
     for (x, y) in OLED_HOLES:
         cross(ax, x, y, OLED_D)
-    ax.text(OLED_HOLES[0][0] - 2, OLED_HOLES[0][1] - 1.5, f"4 × Ø{OLED_D} (vis M2)", fontsize=5, ha="right")
+    ax.text(OLED_HOLES[0][0] - 2, OLED_HOLES[0][1] - 1.5, f"4 × Ø{OLED_D} (vis M2,5)", fontsize=5, ha="right")
     for name, x in (("USB", FN_COLS[0]), ("BT", FN_COLS[1])):
         cross(ax, x, STATUS_Y, LED_D, f"témoin {name} Ø{LED_D}", size=5)
 
@@ -85,10 +88,10 @@ def draw(ax):
     dim_v(ax, 140, ROW_BACK, ROW_FRONT, f"{ROW_FRONT - ROW_BACK}")
     dim_v(ax, 140, ROW_FRONT, D, f"{D - ROW_FRONT}")
     dim_v(ax, 130, ROW_BACK - LED_OFF, ROW_BACK, f"{LED_OFF}")
-    dim_h(ax, OLED_HOLES[0][0], OLED_HOLES[2][0], OLED_C[1] - 25, "67")
+    dim_h(ax, OLED_HOLES[0][0], OLED_HOLES[2][0], OLED_C[1] - 25, "68,5")
     dim_v(ax, 140, 0, ROW_BACK, f"{ROW_BACK}")
     dim_v(ax, 24, 0, OLED_HOLES[0][1], f"{OLED_HOLES[0][1]:g}".replace(".", ","))
-    dim_v(ax, OLED_C[0] + 41, OLED_HOLES[0][1], OLED_HOLES[1][1], "38,5")
+    dim_v(ax, OLED_C[0] + 41, OLED_HOLES[0][1], OLED_HOLES[1][1], "38,7")
 
 def scale_bar(fig, pw, ph, x, y):
     ax = fig.add_axes([x / pw, y / ph, 102 / pw, 8 / ph]); ax.set_xlim(-1, 101); ax.set_ylim(0, 8); ax.axis("off")

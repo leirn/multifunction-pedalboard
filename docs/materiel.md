@@ -14,7 +14,7 @@ Implantation sur plaque à pastilles 2,54 mm (132 × 66 mm, découpée dans une 
 |---|---|---|
 | 1 | ESP32-S3-DevKitC-1 N16R8 | 16 Mo flash, 8 Mo PSRAM octale |
 | 10 | Footswitch SPST momentané 2 broches « soft touch » | perçage 12 mm (à vérifier) |
-| 1 | OLED 2,42" 128×64 SSD1309 (DIYmore) | SPI (configuration d'usine, R4) ; fixation par 4 trous à 67 × 38,5 mm |
+| 1 | OLED 2,42" 128×64 SSD1309 (DIYmore) | SPI (configuration d'usine, R4) ; fixation par 4 trous Ø 3 à 68,5 × 38,7 mm (vis M2,5) |
 | 12 | LED WS2812D-F5 (5 mm, traversante, sans collerette) | 10 au-dessus des switches + 2 témoins USB/BT au-dessus de l'écran ; montées sans clip, collées dans des perçages Ø 5 |
 | 1 | Assortiment de gaines thermo 2:1 (DELOCK 86264 : Ø 1,5 à 13 mm) | isoler les pattes des LEDs (Ø 1,5) et les raccords |
 | 10 | Condensateur 100 nF | découplage, un par LED (assortiment en stock) |
